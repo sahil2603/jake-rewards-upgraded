@@ -15,7 +15,7 @@
   <meta name="description" content="Hit every Stake VIP rank under code JAKE and claim a one-time cash bonus. Bronze $30 all the way to Obsidian $500,000."/>
   <meta property="og:title" content="Rank-Up Rewards — JakeRewards"/>
   <meta property="og:description" content="Hit every Stake VIP rank under code JAKE and claim a one-time cash bonus."/>
-  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=17"/>
+  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=18"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta property="og:type" content="website"/>
@@ -23,11 +23,13 @@
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Rank-Up Rewards — JakeRewards"/>
   <meta name="twitter:description" content="Hit every Stake VIP rank under code JAKE and claim a one-time cash bonus."/>
-  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=17"/>
+  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=18"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=21"/>
-  <link rel="stylesheet" href="motion.css?v=12"/>
+  <link rel="stylesheet" href="style.css?v=22"/>
+  <link rel="stylesheet" href="motion.css?v=13"/>
+  <script>/* Christmas theme: on 1 Dec - 6 Jan (US Eastern). Preview: ?xmas=1, switch off: ?xmas=0 */(function(){try{var q=location.search,s=sessionStorage;if(/[?&]xmas=1/.test(q))s.setItem('xmas','1');if(/[?&]xmas=0/.test(q))s.setItem('xmas','0');var f=s.getItem('xmas'),p=new Date().toLocaleString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).split('/'),m=+p[0],d=+p[1];if(f==='1'||(f!=='0'&&(m===12||(m===1&&d<=6)))){var h=document.documentElement;h.classList.add('xmas');var g=+s.getItem('xm-go')||0;if(g&&Date.now()-g<5000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('xm-arrive','xm-came')}}catch(e){}})();</script>
+  <link rel="stylesheet" href="christmas.css?v=8"/>
   <style>
     .tiers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;max-width:1100px;margin:0 auto;}
     .tier-card{position:relative;overflow:hidden;background:linear-gradient(165deg,rgba(255,255,255,0.045),rgba(255,255,255,0.01) 60%);border:1px solid var(--border);border-radius:18px;padding:1.8rem 1.2rem 1.5rem;text-align:center;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .25s;opacity:0;transform:translateY(16px);}
@@ -121,8 +123,6 @@
 .tier-card.jm-flash{animation:jmFlash 1.4s ease}
 @keyframes jmFlash{25%{box-shadow:0 0 0 2px rgba(252,194,0,.9),0 0 40px rgba(252,194,0,.5)}}
 /* icons turn in 3D on hover; the top tier gets a permanent light ring + ribbon */
-.tier-icon svg{transition:rotate .9s cubic-bezier(.16,1,.3,1)}
-.tier-card:hover .tier-icon svg{rotate:y 360deg}
 .tier-card.obsidian>.jm-beam{opacity:1!important;animation:jmBeam 3s linear infinite!important}
 .tier-card.obsidian{box-shadow:0 0 40px -12px rgba(144,64,224,.6)}
 .jm-ribbon{position:absolute;top:10px;left:50%;translate:-50% 0;border-radius:999px;padding:.22rem .7rem;font:800 .5rem var(--font-head);letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#6b21d8,#b06bff);box-shadow:0 4px 12px rgba(144,64,224,.6);z-index:3}
@@ -135,6 +135,47 @@
   .jm-rail-head{font-size:.55rem;letter-spacing:1.6px}
   .jm-rail-head span{display:none}
 }
+/* rank icons: polished art, a light sweep across each one, numerals for the sub-levels */
+.rk-ic{position:relative;display:block;height:64px;aspect-ratio:1;transition:rotate .9s cubic-bezier(.16,1,.3,1)}
+.rk-ic img{display:block;width:100%;height:100%}
+.tier-card:hover .rk-ic{rotate:y 360deg}
+.rk-shine{position:absolute;inset:0;overflow:hidden;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;pointer-events:none}
+.rk-shine::before{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.75) 50%,transparent);transform:translateX(-120%);will-change:transform;animation:rkShine 5s ease-in-out infinite}
+@keyframes rkShine{0%,62%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
+.tier-card:nth-child(3n+2) .rk-shine::before{animation-delay:-1.6s}.tier-card:nth-child(3n) .rk-shine::before{animation-delay:-3.2s}
+.rk-num{position:absolute;left:0;right:0;top:50%;transform:translateY(-34%);text-align:center;font:900 .86rem/1 Georgia,'Times New Roman',serif;letter-spacing:.5px;color:#fff;
+  text-shadow:0 1px 0 rgba(0,0,0,.55),0 0 6px rgba(0,40,60,.85),0 0 2px rgba(0,30,50,.9);pointer-events:none}
+.rk-diamond .rk-num{transform:translateY(-58%)}
+.tiers-grid .tier-icon{height:64px}
+@media (max-width:560px){.tiers-grid .tier-icon{height:52px!important}.rk-ic{height:52px}.rk-num{font-size:.72rem}}
+@media (prefers-reduced-motion:reduce){.rk-shine{display:none}.tier-card:hover .rk-ic{rotate:none}}
+/* live climb: a glowing climber runs the ladder, lighting each rank and banking its bonus */
+.jm-rail .jm-rail-head{margin-bottom:2.5rem}
+.jm-rail-head{align-items:center}
+.jm-rail-total{display:inline-flex;align-items:baseline;gap:.5rem;color:var(--muted);letter-spacing:1.4px}
+.jm-rail-total b{font:400 1.25rem var(--font-display);letter-spacing:1px;color:#fff;min-width:7ch;text-align:right;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(252,194,0,.45)}
+.jm-rail-fill{transition:none;background-size:100% 100%}
+.jm-rail-fill::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85) 50%,transparent) 0 0/120px 100% repeat-x;mix-blend-mode:overlay;animation:jmFlow 1.1s linear infinite}
+@keyframes jmFlow{to{background-position:120px 0}}
+.jm-orb{position:absolute;top:50%;left:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;z-index:2;opacity:0;
+  background:radial-gradient(circle,#fff 0 25%,var(--oc,#FCC200) 55%,transparent 72%);box-shadow:0 0 18px 6px color-mix(in srgb,var(--oc,#FCC200) 60%,transparent);transition:opacity .4s}
+.jm-rail.jm-live .jm-orb{opacity:1}
+.jm-orb::before{content:"";position:absolute;right:50%;top:50%;width:90px;height:3px;margin-top:-1.5px;border-radius:3px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--oc,#FCC200) 80%,#fff));opacity:.8}
+.jm-node{z-index:1}
+.jm-node.lit{box-shadow:0 0 0 2px rgba(255,255,255,.12),0 0 14px var(--nc)}
+.jm-node.hit{animation:jmHit .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes jmHit{0%{scale:1}35%{scale:1.6}100%{scale:1}}
+.jm-node::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--nc);opacity:0;pointer-events:none}
+.jm-node.hit::after{animation:jmRing .9s ease-out}
+@keyframes jmRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+.jm-chip{position:absolute;bottom:16px;translate:-50% 0;white-space:nowrap;padding:.18rem .5rem;border-radius:999px;font:400 .85rem var(--font-display);letter-spacing:.8px;color:#0a0a0a;background:var(--cc);
+  box-shadow:0 4px 14px color-mix(in srgb,var(--cc) 50%,transparent);pointer-events:none;animation:jmChip 1.3s cubic-bezier(.2,.9,.3,1) forwards;z-index:3}
+@keyframes jmChip{0%{opacity:0;transform:translateY(8px) scale(.7)}18%{opacity:1;transform:translateY(0) scale(1)}70%{opacity:1;transform:translateY(-10px)}100%{opacity:0;transform:translateY(-18px)}}
+.jm-rail.jm-done .jm-node.top{animation:jmTopPulse 1s ease-in-out 3}
+.jm-burst{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--bc);pointer-events:none;animation:jmBurst .9s ease-out forwards;z-index:2}
+@keyframes jmBurst{to{transform:translate(var(--bx),var(--by)) scale(.3);opacity:0}}
+@media (max-width:560px){.jm-rail-total{display:none}.jm-chip{font-size:.7rem;padding:.12rem .4rem}.jm-orb::before{width:50px}}
+@media (prefers-reduced-motion:reduce){.jm-rail-fill{transform:none!important}.jm-rail-fill::after,.jm-orb{display:none}}
 @media (prefers-reduced-motion:reduce){.jm-rail-fill{transform:none}.jm-node{scale:1;opacity:1}.jm-node.top{animation:none}}
 </style>
 <script>
@@ -145,11 +186,12 @@
     var cards=[].slice.call(grid.querySelectorAll('.tier-card')); if(!cards.length) return;
     var COL={bronze:'#e8a24a',silver:'#d8e4f0',gold:'#FCC200',plat:'#20c0d8',diamond:'#96dcff',obsidian:'#b06bff'};
     var rail=document.createElement('div'); rail.className='jm-rail';
-    rail.innerHTML='<div class="jm-rail-head">Your climb<span>Tap a step to jump to it</span></div><div class="jm-rail-track"><div class="jm-rail-fill"></div><div class="jm-rail-nodes"></div></div><div class="jm-rail-labels"></div>';
-    var nodes=rail.querySelector('.jm-rail-nodes'), labels=rail.querySelector('.jm-rail-labels'), seen={};
+    rail.innerHTML='<div class="jm-rail-head">Your climb<span class="jm-rail-total">Banked <b>$0</b></span><span>Tap a step to jump to it</span></div><div class="jm-rail-track"><div class="jm-rail-fill"></div><div class="jm-rail-nodes"></div><i class="jm-orb"></i></div><div class="jm-rail-labels"></div>';
+    var nodes=rail.querySelector('.jm-rail-nodes'), labels=rail.querySelector('.jm-rail-labels'), seen={}, steps=[];
     cards.forEach(function(c,i){
       var kind=['bronze','silver','gold','plat','diamond','obsidian'].filter(function(k){return c.classList.contains(k);})[0]||'gold';
-      var name=(c.querySelector('.tier-name')||{}).textContent||'', amt=(c.querySelector('.tier-reward')||{}).textContent||'';
+      var rw=c.querySelector('.tier-reward'), name=(c.querySelector('.tier-name')||{}).textContent||'', amt=rw?(rw.getAttribute('data-jm-orig')||rw.textContent):'';
+      /* the cards count up from $0 when they scroll into view, so always prefer the real amount */
       var pct=cards.length>1?i/(cards.length-1)*100:0;
       var n=document.createElement('button'); n.type='button'; n.className='jm-node'+(i===cards.length-1?' top':'');
       n.style.left=pct+'%'; n.style.setProperty('--nc',COL[kind]); n.style.setProperty('--nd',(0.25+i*0.15)+'s');
@@ -159,14 +201,46 @@
         if(window.jmLenis) jmLenis.scrollTo(c,{offset:-160,duration:1.2}); else c.scrollIntoView({behavior:'smooth',block:'center'});
         c.classList.remove('jm-flash'); void c.offsetWidth; c.classList.add('jm-flash');
       });
-      nodes.appendChild(n);
+      nodes.appendChild(n); steps.push({el:n,rw:rw,pct:pct,col:COL[kind],amt:amt,val:parseFloat(amt.replace(/[^0-9.]/g,''))||0});
       if(!seen[kind]){ seen[kind]=1; var l=document.createElement('span'); l.className='k-'+kind; l.style.setProperty('--lc',COL[kind]); l.textContent={bronze:'Bronze',silver:'Silver',gold:'Gold',plat:'Platinum',diamond:'Diamond',obsidian:'Obsidian'}[kind]; labels.appendChild(l); }
     });
     grid.parentNode.insertBefore(rail,grid);
     var ob=grid.querySelector('.tier-card.obsidian'); if(ob){ var r=document.createElement('span'); r.className='jm-ribbon'; r.textContent='Top tier'; ob.appendChild(r); }
-    if(!('IntersectionObserver' in window)){rail.classList.add('jm-go');return;}
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){rail.classList.add('jm-go');io.disconnect();}});},{threshold:.5});
-    io.observe(rail);
+    /* the live climb */
+    var fill=rail.querySelector('.jm-rail-fill'), orb=rail.querySelector('.jm-orb'), track=rail.querySelector('.jm-rail-track'), totEl=rail.querySelector('.jm-rail-total b');
+    var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, vis=false, t0=0, idx=-1, banked=0, shown=0, raf=0;
+    var SEG=520, DWELL=260, HOLD=2600, N=steps.length, RUN=(N-1)*(SEG+DWELL);
+    function fmt(v){return '$'+Math.round(v).toLocaleString('en-US');}
+    function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+    function hit(i){
+      var st=steps[i];
+      if(st.rw){ var real=st.rw.getAttribute('data-jm-orig'); if(real && real!==st.amt){ st.amt=real; st.val=parseFloat(real.replace(/[^0-9.]/g,''))||st.val; var tb=st.el.querySelector('.jm-node-tip b'); if(tb) tb.textContent=real; } }
+      st.el.classList.add('lit'); st.el.classList.remove('hit'); void st.el.offsetWidth; st.el.classList.add('hit');
+      banked+=st.val; orb.style.setProperty('--oc',st.col);
+      var c=document.createElement('span'); c.className='jm-chip'; c.style.left=st.pct+'%'; c.style.setProperty('--cc',st.col); c.textContent='+'+st.amt.trim(); track.appendChild(c);
+      setTimeout(function(){c.remove();},1400);
+      if(i===N-1){ rail.classList.add('jm-done');
+        for(var k=0;k<14;k++){var b=document.createElement('i'); b.className='jm-burst'; var a=k/14*6.283, r=26+Math.random()*22; b.style.left='100%'; b.style.top='50%'; b.style.setProperty('--bc',k%2?'#b06bff':'#FCC200'); b.style.setProperty('--bx',Math.cos(a)*r+'px'); b.style.setProperty('--by',Math.sin(a)*r+'px'); track.appendChild(b); (function(b){setTimeout(function(){b.remove();},950);})(b);} }
+    }
+    function reset(){ idx=-1; banked=0; shown=0; rail.classList.remove('jm-done'); steps.forEach(function(s){s.el.classList.remove('lit','hit');}); totEl.textContent='$0'; }
+    function frame(t){
+      raf=requestAnimationFrame(frame);
+      if(!vis||document.hidden){ t0=0; return; }
+      if(!t0) t0=t-((idx<0?0:idx)*(SEG+DWELL));
+      var e=t-t0;
+      if(e>RUN+HOLD){ reset(); t0=t; e=0; }
+      var seg=Math.min(N-1,Math.floor(e/(SEG+DWELL))), inSeg=e-seg*(SEG+DWELL), p;
+      if(e>=RUN) p=1; else { var f=Math.min(1,inSeg/SEG); p=(seg+ease(f))/(N-1); }
+      var reached=e>=RUN?N-1:(inSeg>=SEG?seg+1:seg);
+      while(idx<reached){ idx++; hit(idx); }
+      fill.style.transform='scaleX('+p+')'; orb.style.left=(p*100)+'%';
+      shown+=(banked-shown)*.12; if(Math.abs(banked-shown)<1) shown=banked; totEl.textContent=fmt(shown);
+    }
+    rail.classList.add('jm-go');
+    if(RM){ steps.forEach(function(s){s.el.classList.add('lit');}); totEl.textContent=fmt(steps.reduce(function(a,s){return a+s.val;},0)); return; }
+    rail.classList.add('jm-live'); fill.style.transform='scaleX(0)';
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){vis=es[0].isIntersecting;},{threshold:.3}).observe(rail); else vis=true;
+    raf=requestAnimationFrame(frame);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
 })();
@@ -219,121 +293,21 @@
 
 <section style="padding:2rem 2.5rem 6rem;">
               <div class="tiers-grid">
-    <div class="tier-card bronze"><div class="tier-icon"><svg viewBox="0 0 44 44" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="brig" cx="38%" cy="30%"><stop offset="0%" stop-color="#f0b060"/><stop offset="55%" stop-color="#c07828"/><stop offset="100%" stop-color="#7a4010"/></radialGradient><filter id="brif"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="rgba(200,120,30,0.55)"/></filter></defs><path d="M22.00,3.00 L27.88,13.91 L40.07,16.13 L31.51,25.09 L33.17,37.37 L22.00,32.00 L10.83,37.37 L12.49,25.09 L3.93,16.13 L16.12,13.91Z" fill="url(#brig)" stroke="#d4903a" stroke-width=".8" filter="url(#brif)"/></svg></div><div class="tier-name">Bronze VIP</div><div class="tier-reward">$30</div></div>
-    <div class="tier-card silver"><div class="tier-icon"><svg viewBox="0 0 44 44" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="srig" cx="38%" cy="30%"><stop offset="0%" stop-color="#eef4fa"/><stop offset="55%" stop-color="#9ab0c4"/><stop offset="100%" stop-color="#506070"/></radialGradient><filter id="srif"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="rgba(140,170,200,0.45)"/></filter></defs><path d="M22.00,3.00 L27.88,13.91 L40.07,16.13 L31.51,25.09 L33.17,37.37 L22.00,32.00 L10.83,37.37 L12.49,25.09 L3.93,16.13 L16.12,13.91Z" fill="url(#srig)" stroke="rgba(200,220,240,0.8)" stroke-width="1.2" filter="url(#srif)"/></svg></div><div class="tier-name">Silver VIP</div><div class="tier-reward">$60</div></div>
-    <div class="tier-card gold"><div class="tier-icon"><svg viewBox="0 0 44 44" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="grig" cx="38%" cy="30%"><stop offset="0%" stop-color="#fff080"/><stop offset="45%" stop-color="#fcc200"/><stop offset="100%" stop-color="#a06800"/></radialGradient><filter id="grif"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(252,194,0,0.55)"/></filter></defs><path d="M22.00,3.00 L27.88,13.91 L40.07,16.13 L31.51,25.09 L33.17,37.37 L22.00,32.00 L10.83,37.37 L12.49,25.09 L3.93,16.13 L16.12,13.91Z" fill="url(#grig)" stroke="#e8b000" stroke-width=".8" filter="url(#grif)"/></svg></div><div class="tier-name">Gold VIP</div><div class="tier-reward">$110</div></div>
-    <div class="tier-card plat"><div class="tier-icon"><svg viewBox="0 0 44 44" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="pgp1" cx="38%" cy="30%"><stop offset="0%" stop-color="#c0f4ff"/><stop offset="45%" stop-color="#20c0d8"/><stop offset="100%" stop-color="#0870a0"/></radialGradient><filter id="pfp1"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="rgba(32,192,216,0.65)"/></filter></defs><path d="M22.00,2.00 L28.47,13.10 L41.02,15.82 L32.46,25.40 L33.76,38.18 L22.00,33.00 L10.24,38.18 L11.54,25.40 L2.98,15.82 L15.53,13.10Z" fill="url(#pgp1)" stroke="rgba(180,245,255,0.8)" stroke-width="1" filter="url(#pfp1)"/><text x="22" y="26" text-anchor="middle" font-size="10" font-weight="900" fill="rgba(0,55,75,0.92)" font-family="Georgia,serif">I</text></svg></div><div class="tier-name">Platinum I</div><div class="tier-reward">$225</div></div>
-    <div class="tier-card plat"><div class="tier-icon"><svg viewBox="0 0 44 44" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="pgp2" cx="38%" cy="30%"><stop offset="0%" stop-color="#c0f4ff"/><stop offset="45%" stop-color="#20c0d8"/><stop offset="100%" stop-color="#0870a0"/></radialGradient><filter id="pfp2"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="rgba(32,192,216,0.65)"/></filter></defs><path d="M22.00,2.00 L28.47,13.10 L41.02,15.82 L32.46,25.40 L33.76,38.18 L22.00,33.00 L10.24,38.18 L11.54,25.40 L2.98,15.82 L15.53,13.10Z" fill="url(#pgp2)" stroke="rgba(180,245,255,0.8)" stroke-width="1" filter="url(#pfp2)"/><text x="22" y="26" text-anchor="middle" font-size="10" font-weight="900" fill="rgba(0,55,75,0.92)" font-family="Georgia,serif">II</text></svg></div><div class="tier-name">Platinum II</div><div class="tier-reward">$400</div></div>
-    <div class="tier-card plat"><div class="tier-icon"><svg viewBox="0 0 44 44" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="pgp3" cx="38%" cy="30%"><stop offset="0%" stop-color="#c0f4ff"/><stop offset="45%" stop-color="#20c0d8"/><stop offset="100%" stop-color="#0870a0"/></radialGradient><filter id="pfp3"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="rgba(32,192,216,0.65)"/></filter></defs><path d="M22.00,2.00 L28.47,13.10 L41.02,15.82 L32.46,25.40 L33.76,38.18 L22.00,33.00 L10.24,38.18 L11.54,25.40 L2.98,15.82 L15.53,13.10Z" fill="url(#pgp3)" stroke="rgba(180,245,255,0.8)" stroke-width="1" filter="url(#pfp3)"/><text x="22" y="26" text-anchor="middle" font-size="10" font-weight="900" fill="rgba(0,55,75,0.92)" font-family="Georgia,serif">III</text></svg></div><div class="tier-name">Platinum III</div><div class="tier-reward">$800</div></div>
-    <div class="tier-card plat"><div class="tier-icon"><svg viewBox="0 0 44 44" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="pgp4" cx="38%" cy="30%"><stop offset="0%" stop-color="#c0f4ff"/><stop offset="45%" stop-color="#20c0d8"/><stop offset="100%" stop-color="#0870a0"/></radialGradient><filter id="pfp4"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="rgba(32,192,216,0.65)"/></filter></defs><path d="M22.00,2.00 L28.47,13.10 L41.02,15.82 L32.46,25.40 L33.76,38.18 L22.00,33.00 L10.24,38.18 L11.54,25.40 L2.98,15.82 L15.53,13.10Z" fill="url(#pgp4)" stroke="rgba(180,245,255,0.8)" stroke-width="1" filter="url(#pfp4)"/><text x="22" y="26" text-anchor="middle" font-size="10" font-weight="900" fill="rgba(0,55,75,0.92)" font-family="Georgia,serif">IV</text></svg></div><div class="tier-name">Platinum IV</div><div class="tier-reward">$1,600</div></div>
-    <div class="tier-card plat"><div class="tier-icon"><svg viewBox="0 0 44 44" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="pgp5" cx="38%" cy="30%"><stop offset="0%" stop-color="#c0f4ff"/><stop offset="45%" stop-color="#20c0d8"/><stop offset="100%" stop-color="#0870a0"/></radialGradient><filter id="pfp5"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="rgba(32,192,216,0.65)"/></filter></defs><path d="M22.00,2.00 L28.47,13.10 L41.02,15.82 L32.46,25.40 L33.76,38.18 L22.00,33.00 L10.24,38.18 L11.54,25.40 L2.98,15.82 L15.53,13.10Z" fill="url(#pgp5)" stroke="rgba(180,245,255,0.8)" stroke-width="1" filter="url(#pfp5)"/><text x="22" y="26" text-anchor="middle" font-size="10" font-weight="900" fill="rgba(0,55,75,0.92)" font-family="Georgia,serif">V</text></svg></div><div class="tier-name">Platinum V</div><div class="tier-reward">$3,200</div></div>
-    <div class="tier-card plat"><div class="tier-icon"><svg viewBox="0 0 44 44" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="pgp6" cx="38%" cy="30%"><stop offset="0%" stop-color="#c0f4ff"/><stop offset="45%" stop-color="#20c0d8"/><stop offset="100%" stop-color="#0870a0"/></radialGradient><filter id="pfp6"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="rgba(32,192,216,0.65)"/></filter></defs><path d="M22.00,2.00 L28.47,13.10 L41.02,15.82 L32.46,25.40 L33.76,38.18 L22.00,33.00 L10.24,38.18 L11.54,25.40 L2.98,15.82 L15.53,13.10Z" fill="url(#pgp6)" stroke="rgba(180,245,255,0.8)" stroke-width="1" filter="url(#pfp6)"/><text x="22" y="26" text-anchor="middle" font-size="10" font-weight="900" fill="rgba(0,55,75,0.92)" font-family="Georgia,serif">VI</text></svg></div><div class="tier-name">Platinum VI</div><div class="tier-reward">$6,400</div></div>
-    <div class="tier-card diamond"><div class="tier-icon"><svg viewBox="0 0 64 66" width="44" height="46" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="dfd1"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="rgba(40,192,224,0.65)"/></filter>
-  </defs>
-  <polygon points="10,4 54,4 63,22 50,44 32,64 14,44 1,22" fill="#1a8fb8" stroke="rgba(160,240,255,0.7)" stroke-width="1.2" filter="url(#dfd1)"/>
-  <polygon points="10,4 54,4 44,22 20,22" fill="#9ee4f8"/>
-  <polygon points="10,4 20,22 1,22" fill="#c8f0ff"/>
-  <polygon points="54,4 63,22 44,22" fill="#7dd0ec"/>
-  <polygon points="1,22 20,22 14,44 32,64" fill="#2ca8d0" opacity="0.85"/>
-  <polygon points="63,22 44,22 50,44 32,64" fill="#1880a8" opacity="0.85"/>
-  <polygon points="20,22 44,22 50,44 14,44" fill="#3bbce0" opacity="0.9"/>
-  <line x1="20" y1="22" x2="10" y2="4" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
-  <line x1="44" y1="22" x2="54" y2="4" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
-  <line x1="20" y1="22" x2="44" y2="22" stroke="rgba(255,255,255,0.35)" stroke-width="0.7"/>
-  <line x1="20" y1="22" x2="14" y2="44" stroke="rgba(255,255,255,0.2)" stroke-width="0.6"/>
-  <line x1="44" y1="22" x2="50" y2="44" stroke="rgba(255,255,255,0.2)" stroke-width="0.6"/>
-  <text x="32" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="rgba(0,50,80,0.85)" font-family="Georgia,serif">I</text>
-</svg></div><div class="tier-name">Diamond I</div><div class="tier-reward">$12,800</div></div>
-    <div class="tier-card diamond"><div class="tier-icon"><svg viewBox="0 0 64 66" width="44" height="46" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="dfd2"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="rgba(40,192,224,0.65)"/></filter>
-  </defs>
-  <polygon points="10,4 54,4 63,22 50,44 32,64 14,44 1,22" fill="#1a8fb8" stroke="rgba(160,240,255,0.7)" stroke-width="1.2" filter="url(#dfd2)"/>
-  <polygon points="10,4 54,4 44,22 20,22" fill="#9ee4f8"/>
-  <polygon points="10,4 20,22 1,22" fill="#c8f0ff"/>
-  <polygon points="54,4 63,22 44,22" fill="#7dd0ec"/>
-  <polygon points="1,22 20,22 14,44 32,64" fill="#2ca8d0" opacity="0.85"/>
-  <polygon points="63,22 44,22 50,44 32,64" fill="#1880a8" opacity="0.85"/>
-  <polygon points="20,22 44,22 50,44 14,44" fill="#3bbce0" opacity="0.9"/>
-  <line x1="20" y1="22" x2="10" y2="4" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
-  <line x1="44" y1="22" x2="54" y2="4" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
-  <line x1="20" y1="22" x2="44" y2="22" stroke="rgba(255,255,255,0.35)" stroke-width="0.7"/>
-  <line x1="20" y1="22" x2="14" y2="44" stroke="rgba(255,255,255,0.2)" stroke-width="0.6"/>
-  <line x1="44" y1="22" x2="50" y2="44" stroke="rgba(255,255,255,0.2)" stroke-width="0.6"/>
-  <text x="32" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="rgba(0,50,80,0.85)" font-family="Georgia,serif">II</text>
-</svg></div><div class="tier-name">Diamond II</div><div class="tier-reward">$25,600</div></div>
-    <div class="tier-card diamond"><div class="tier-icon"><svg viewBox="0 0 64 66" width="44" height="46" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="dfd3"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="rgba(40,192,224,0.65)"/></filter>
-  </defs>
-  <polygon points="10,4 54,4 63,22 50,44 32,64 14,44 1,22" fill="#1a8fb8" stroke="rgba(160,240,255,0.7)" stroke-width="1.2" filter="url(#dfd3)"/>
-  <polygon points="10,4 54,4 44,22 20,22" fill="#9ee4f8"/>
-  <polygon points="10,4 20,22 1,22" fill="#c8f0ff"/>
-  <polygon points="54,4 63,22 44,22" fill="#7dd0ec"/>
-  <polygon points="1,22 20,22 14,44 32,64" fill="#2ca8d0" opacity="0.85"/>
-  <polygon points="63,22 44,22 50,44 32,64" fill="#1880a8" opacity="0.85"/>
-  <polygon points="20,22 44,22 50,44 14,44" fill="#3bbce0" opacity="0.9"/>
-  <line x1="20" y1="22" x2="10" y2="4" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
-  <line x1="44" y1="22" x2="54" y2="4" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
-  <line x1="20" y1="22" x2="44" y2="22" stroke="rgba(255,255,255,0.35)" stroke-width="0.7"/>
-  <line x1="20" y1="22" x2="14" y2="44" stroke="rgba(255,255,255,0.2)" stroke-width="0.6"/>
-  <line x1="44" y1="22" x2="50" y2="44" stroke="rgba(255,255,255,0.2)" stroke-width="0.6"/>
-  <text x="32" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="rgba(0,50,80,0.85)" font-family="Georgia,serif">III</text>
-</svg></div><div class="tier-name">Diamond III</div><div class="tier-reward">$51,200</div></div>
-    <div class="tier-card diamond"><div class="tier-icon"><svg viewBox="0 0 64 66" width="44" height="46" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="dfd4"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="rgba(40,192,224,0.65)"/></filter>
-  </defs>
-  <polygon points="10,4 54,4 63,22 50,44 32,64 14,44 1,22" fill="#1a8fb8" stroke="rgba(160,240,255,0.7)" stroke-width="1.2" filter="url(#dfd4)"/>
-  <polygon points="10,4 54,4 44,22 20,22" fill="#9ee4f8"/>
-  <polygon points="10,4 20,22 1,22" fill="#c8f0ff"/>
-  <polygon points="54,4 63,22 44,22" fill="#7dd0ec"/>
-  <polygon points="1,22 20,22 14,44 32,64" fill="#2ca8d0" opacity="0.85"/>
-  <polygon points="63,22 44,22 50,44 32,64" fill="#1880a8" opacity="0.85"/>
-  <polygon points="20,22 44,22 50,44 14,44" fill="#3bbce0" opacity="0.9"/>
-  <line x1="20" y1="22" x2="10" y2="4" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
-  <line x1="44" y1="22" x2="54" y2="4" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
-  <line x1="20" y1="22" x2="44" y2="22" stroke="rgba(255,255,255,0.35)" stroke-width="0.7"/>
-  <line x1="20" y1="22" x2="14" y2="44" stroke="rgba(255,255,255,0.2)" stroke-width="0.6"/>
-  <line x1="44" y1="22" x2="50" y2="44" stroke="rgba(255,255,255,0.2)" stroke-width="0.6"/>
-  <text x="32" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="rgba(0,50,80,0.85)" font-family="Georgia,serif">IV</text>
-</svg></div><div class="tier-name">Diamond IV</div><div class="tier-reward">$102,400</div></div>
-    <div class="tier-card diamond"><div class="tier-icon"><svg viewBox="0 0 64 66" width="44" height="46" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="dfd5"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="rgba(40,192,224,0.65)"/></filter>
-  </defs>
-  <polygon points="10,4 54,4 63,22 50,44 32,64 14,44 1,22" fill="#1a8fb8" stroke="rgba(160,240,255,0.7)" stroke-width="1.2" filter="url(#dfd5)"/>
-  <polygon points="10,4 54,4 44,22 20,22" fill="#9ee4f8"/>
-  <polygon points="10,4 20,22 1,22" fill="#c8f0ff"/>
-  <polygon points="54,4 63,22 44,22" fill="#7dd0ec"/>
-  <polygon points="1,22 20,22 14,44 32,64" fill="#2ca8d0" opacity="0.85"/>
-  <polygon points="63,22 44,22 50,44 32,64" fill="#1880a8" opacity="0.85"/>
-  <polygon points="20,22 44,22 50,44 14,44" fill="#3bbce0" opacity="0.9"/>
-  <line x1="20" y1="22" x2="10" y2="4" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
-  <line x1="44" y1="22" x2="54" y2="4" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
-  <line x1="20" y1="22" x2="44" y2="22" stroke="rgba(255,255,255,0.35)" stroke-width="0.7"/>
-  <line x1="20" y1="22" x2="14" y2="44" stroke="rgba(255,255,255,0.2)" stroke-width="0.6"/>
-  <line x1="44" y1="22" x2="50" y2="44" stroke="rgba(255,255,255,0.2)" stroke-width="0.6"/>
-  <text x="32" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="rgba(0,50,80,0.85)" font-family="Georgia,serif">V</text>
-</svg></div><div class="tier-name">Diamond V</div><div class="tier-reward">$204,800</div></div>
-    <div class="tier-card obsidian"><div class="tier-icon"><svg viewBox="0 0 64 66" width="44" height="46" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="ofo1"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="rgba(160,60,255,0.65)"/></filter>
-  </defs>
-  <polygon points="10,4 54,4 63,22 50,44 32,64 14,44 1,22" fill="#3a0878" stroke="rgba(200,100,255,0.75)" stroke-width="1.4" filter="url(#ofo1)"/>
-  <polygon points="10,4 54,4 44,22 20,22" fill="#9040d0" opacity="0.9"/>
-  <polygon points="10,4 20,22 1,22" fill="#c070ff" opacity="0.7"/>
-  <polygon points="54,4 63,22 44,22" fill="#7020b0" opacity="0.7"/>
-  <polygon points="1,22 20,22 14,44 32,64" fill="#280060" opacity="0.85"/>
-  <polygon points="63,22 44,22 50,44 32,64" fill="#1a0050" opacity="0.85"/>
-  <polygon points="20,22 44,22 50,44 14,44" fill="#4010a0" opacity="0.9"/>
-  <line x1="20" y1="22" x2="10" y2="4" stroke="rgba(220,160,255,0.5)" stroke-width="0.8"/>
-  <line x1="44" y1="22" x2="54" y2="4" stroke="rgba(220,160,255,0.4)" stroke-width="0.8"/>
-  <line x1="20" y1="22" x2="44" y2="22" stroke="rgba(220,160,255,0.35)" stroke-width="0.7"/>
-  <text x="32" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="rgba(230,190,255,0.92)" font-family="Georgia,serif">I</text>
-</svg></div><div class="tier-name">Obsidian I</div><div class="tier-reward">$500,000</div></div>
+    <div class="tier-card bronze"><div class="tier-icon"><span class="rk-ic rk-bronze"><img src="rank-bronze.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-bronze.webp?v=1);mask-image:url(rank-bronze.webp?v=1)"></i></span></div><div class="tier-name">Bronze VIP</div><div class="tier-reward">$30</div></div>
+    <div class="tier-card silver"><div class="tier-icon"><span class="rk-ic rk-silver"><img src="rank-silver.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-silver.webp?v=1);mask-image:url(rank-silver.webp?v=1)"></i></span></div><div class="tier-name">Silver VIP</div><div class="tier-reward">$60</div></div>
+    <div class="tier-card gold"><div class="tier-icon"><span class="rk-ic rk-gold"><img src="rank-gold.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-gold.webp?v=1);mask-image:url(rank-gold.webp?v=1)"></i></span></div><div class="tier-name">Gold VIP</div><div class="tier-reward">$110</div></div>
+    <div class="tier-card plat"><div class="tier-icon"><span class="rk-ic rk-plat"><img src="rank-plat.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-plat.webp?v=1);mask-image:url(rank-plat.webp?v=1)"></i><b class="rk-num">I</b></span></div><div class="tier-name">Platinum I</div><div class="tier-reward">$225</div></div>
+    <div class="tier-card plat"><div class="tier-icon"><span class="rk-ic rk-plat"><img src="rank-plat.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-plat.webp?v=1);mask-image:url(rank-plat.webp?v=1)"></i><b class="rk-num">II</b></span></div><div class="tier-name">Platinum II</div><div class="tier-reward">$400</div></div>
+    <div class="tier-card plat"><div class="tier-icon"><span class="rk-ic rk-plat"><img src="rank-plat.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-plat.webp?v=1);mask-image:url(rank-plat.webp?v=1)"></i><b class="rk-num">III</b></span></div><div class="tier-name">Platinum III</div><div class="tier-reward">$800</div></div>
+    <div class="tier-card plat"><div class="tier-icon"><span class="rk-ic rk-plat"><img src="rank-plat.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-plat.webp?v=1);mask-image:url(rank-plat.webp?v=1)"></i><b class="rk-num">IV</b></span></div><div class="tier-name">Platinum IV</div><div class="tier-reward">$1,600</div></div>
+    <div class="tier-card plat"><div class="tier-icon"><span class="rk-ic rk-plat"><img src="rank-plat.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-plat.webp?v=1);mask-image:url(rank-plat.webp?v=1)"></i><b class="rk-num">V</b></span></div><div class="tier-name">Platinum V</div><div class="tier-reward">$3,200</div></div>
+    <div class="tier-card plat"><div class="tier-icon"><span class="rk-ic rk-plat"><img src="rank-plat.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-plat.webp?v=1);mask-image:url(rank-plat.webp?v=1)"></i><b class="rk-num">VI</b></span></div><div class="tier-name">Platinum VI</div><div class="tier-reward">$6,400</div></div>
+    <div class="tier-card diamond"><div class="tier-icon"><span class="rk-ic rk-diamond"><img src="rank-diamond.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-diamond.webp?v=1);mask-image:url(rank-diamond.webp?v=1)"></i><b class="rk-num">I</b></span></div><div class="tier-name">Diamond I</div><div class="tier-reward">$12,800</div></div>
+    <div class="tier-card diamond"><div class="tier-icon"><span class="rk-ic rk-diamond"><img src="rank-diamond.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-diamond.webp?v=1);mask-image:url(rank-diamond.webp?v=1)"></i><b class="rk-num">II</b></span></div><div class="tier-name">Diamond II</div><div class="tier-reward">$25,600</div></div>
+    <div class="tier-card diamond"><div class="tier-icon"><span class="rk-ic rk-diamond"><img src="rank-diamond.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-diamond.webp?v=1);mask-image:url(rank-diamond.webp?v=1)"></i><b class="rk-num">III</b></span></div><div class="tier-name">Diamond III</div><div class="tier-reward">$51,200</div></div>
+    <div class="tier-card diamond"><div class="tier-icon"><span class="rk-ic rk-diamond"><img src="rank-diamond.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-diamond.webp?v=1);mask-image:url(rank-diamond.webp?v=1)"></i><b class="rk-num">IV</b></span></div><div class="tier-name">Diamond IV</div><div class="tier-reward">$102,400</div></div>
+    <div class="tier-card diamond"><div class="tier-icon"><span class="rk-ic rk-diamond"><img src="rank-diamond.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-diamond.webp?v=1);mask-image:url(rank-diamond.webp?v=1)"></i><b class="rk-num">V</b></span></div><div class="tier-name">Diamond V</div><div class="tier-reward">$204,800</div></div>
+    <div class="tier-card obsidian"><div class="tier-icon"><span class="rk-ic rk-obsidian"><img src="rank-obsidian.webp?v=1" alt="" width="64" height="64" decoding="async"><i class="rk-shine" style="-webkit-mask-image:url(rank-obsidian.webp?v=1);mask-image:url(rank-obsidian.webp?v=1)"></i></span></div><div class="tier-name">Obsidian I</div><div class="tier-reward">$500,000</div></div>
   </div>
 <div class="vt-wrap vt-in-section">
 <div class="vt-soon">
@@ -397,7 +371,9 @@
         <a href="https://kick.com/itsjakeuwu" target="_blank" class="fs-kick" title="Kick"><svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" rx="40" fill="currentColor" style="color:#53FC18"/><path transform="translate(61,28) scale(0.82)" fill="#0a0d0e" d="M0 0h54v54h27v-27h27v-27h54v81h-27v27h-27v27h27v27h27v81h-54v-27h-27v-27h-27v54h-54Z"/></svg></a>
         <a href="https://www.youtube.com/@itsjakex" target="_blank" class="fs-youtube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color:#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
         <a href="https://www.youtube.com/@jakeplaysbj" target="_blank" class="fs-youtube" title="YouTube (BJ)"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color:#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a data-tg class="fs-telegram" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color:#29A9EB"><path d="M9.78 15.27l-.4 5.62c.57 0 .82-.25 1.12-.54l2.69-2.57 5.58 4.08c1.02.57 1.75.27 2.02-.94l3.66-17.15c.33-1.51-.54-2.1-1.53-1.73L1.4 9.76C-.07 10.33-.05 11.15 1.15 11.52l5.48 1.71L19.37 5.2c.6-.4 1.14-.18.69.22"/></svg></a>
       </div>
+      <a class="tg-note" data-tg>Not a fan of Discord? <b>Message me on Telegram!</b></a>
     </div>
     <div class="footer-col"><h4>Platform</h4><a href="index.html">Home</a><a href="leaderboard.html">Leaderboard</a><a href="rankrewards.html">Rank-Up Rewards</a><a href="lossback.html">Lossback</a><a href="free100.html">Free $100</a><a href="refer.html">Refer-a-Friend</a><a href="giveaway.html">Daily Giveaway</a><a href="bonuses.html">Bonuses</a><a href="rewards.html">Rewards Hub</a></div>
     <div class="footer-col"><h4>Legal</h4><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
@@ -539,6 +515,7 @@ document.querySelectorAll('.tier-card').forEach(el=>clearDelay.observe(el,{attri
   }
 })();
 </script>
-<script src="motion.js?v=10"></script>
+<script src="motion.js?v=11"></script>
+<script src="christmas.js?v=8"></script>
 </body>
 </html>
