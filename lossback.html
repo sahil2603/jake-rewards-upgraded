@@ -12,23 +12,25 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Lossback | JakeRewards</title>
-  <meta name="description" content="Claim up to 10% monthly lossback on your gameplay, every month. Code JAKE. Handled privately in a Discord ticket."/>
+  <meta name="description" content="Claim up to 15% monthly lossback on your gameplay, every month. Code JAKE. Handled privately in a Discord ticket."/>
   <meta property="og:title" content="Lossback | JakeRewards"/>
-  <meta property="og:description" content="Claim up to 10% monthly lossback on your gameplay, every month. Code JAKE. Handled privately in a Discord ticket."/>
-  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=17"/>
+  <meta property="og:description" content="Claim up to 15% monthly lossback on your gameplay, every month. Code JAKE. Handled privately in a Discord ticket."/>
+  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=18"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://jakerewards.com/lossback.html"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Lossback | JakeRewards"/>
-  <meta name="twitter:description" content="Claim up to 10% monthly lossback on your gameplay, every month. Code JAKE. Handled privately in a Discord ticket."/>
-  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=17"/>
+  <meta name="twitter:description" content="Claim up to 15% monthly lossback on your gameplay, every month. Code JAKE. Handled privately in a Discord ticket."/>
+  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=18"/>
   <link rel="icon" href="logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=21"/>
-  <link rel="stylesheet" href="motion.css?v=12"/>
+  <link rel="stylesheet" href="style.css?v=22"/>
+  <link rel="stylesheet" href="motion.css?v=13"/>
+  <script>/* Christmas theme: on 1 Dec - 6 Jan (US Eastern). Preview: ?xmas=1, switch off: ?xmas=0 */(function(){try{var q=location.search,s=sessionStorage;if(/[?&]xmas=1/.test(q))s.setItem('xmas','1');if(/[?&]xmas=0/.test(q))s.setItem('xmas','0');var f=s.getItem('xmas'),p=new Date().toLocaleString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).split('/'),m=+p[0],d=+p[1];if(f==='1'||(f!=='0'&&(m===12||(m===1&&d<=6)))){var h=document.documentElement;h.classList.add('xmas');var g=+s.getItem('xm-go')||0;if(g&&Date.now()-g<5000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('xm-arrive','xm-came')}}catch(e){}})();</script>
+  <link rel="stylesheet" href="christmas.css?v=8"/>
   <style>
 .lx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lx-hero{padding-bottom:40px}
@@ -147,7 +149,13 @@
   .lx-steps::before{transform:none!important;transition:none}
 }
 
-  </style>
+  
+/* ===== Payout Receipt: a printer prints this month's lossback, then stamps it ===== */
+.lx-dial{display:none!important}
+.lx-receipt{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:340/400;cursor:pointer}
+.lx-receipt svg{width:100%;height:100%;display:block;overflow:visible}
+.lr-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
 </head>
 <body class="pg-lossback">
 <div id="jm-veil" aria-hidden="true"></div>
@@ -184,21 +192,25 @@
 <div class="page-hero lx-hero">
   <div class="section-tag">Exclusive rewards</div>
   <h1>LOSSBACK</h1>
-  <div class="lx-stub" id="lxStub" role="img" aria-label="Up to 10% lossback every month">
-    <span class="lx-stub-pct" aria-hidden="true"><span class="lx-odo"><span class="lx-col lx-c1"><i>1</i><i>0</i></span><span class="lx-col lx-c2"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span>%</span>
+  <div class="lx-stub" id="lxStub" role="img" aria-label="Up to 15% lossback every month">
+    <span class="lx-stub-pct" aria-hidden="true"><span class="lx-odo"><span class="lx-col lx-c1"><i>1</i><i>0</i></span><span class="lx-col lx-c2"><i>5</i><i>4</i><i>3</i><i>2</i><i>1</i><i>0</i><i>9</i><i>8</i><i>7</i><i>6</i></span></span>%</span>
     <span class="lx-stub-txt" aria-hidden="true"><small>Up to</small>lossback,<br>every month</span>
   </div>
-  <p>Claim up to 10% monthly lossback on your gameplay, every month!</p>
+  <p>Claim up to 15% monthly lossback on your gameplay, every month!</p>
   <div class="lx-btns">
     <a href="https://discord.com/channels/1291278858125049877/1304974006478180372" target="_blank" rel="noopener" class="btn-primary">Apply for lossback</a>
     <a href="https://discord.com/invite/jakethedegen" target="_blank" rel="noopener" class="btn-ghost">Join Discord</a>
   </div>
+  <a class="tg-note tg-note-c" data-tg>Not a fan of Discord? <b>Message me on Telegram!</b></a>
   <button type="button" class="pg-code" onclick="pgCopy(this)" aria-label="Copy code JAKE"><span class="pg-code-k">Code</span><b>JAKE</b><span class="pg-code-c">Copy Code</span></button>
 </div>
 
 <main class="lx-wrap">
   <section class="lx-dial-card jr-rv" aria-labelledby="lxDialT">
     <h2 id="lxDialT" class="lx-sr">This month's lossback cycle</h2>
+    <div class="lx-receipt" id="lxRcpt" role="img" aria-label="Example lossback receipt: $2,000 lost this month, up to 15% back, $300 paid back, claim at month end">
+      <svg viewBox="0 0 340 400" aria-hidden="true"></svg>
+    </div>
     <div class="lx-dial" id="lxDial">
       <svg viewBox="0 0 320 320" aria-hidden="true">
         <defs>
@@ -219,7 +231,7 @@
       </svg>
       <div class="lx-core">
         <span class="lx-upto">up to</span>
-        <span class="lx-pct"><b id="lxPct">10</b>%</span>
+        <span class="lx-pct"><b id="lxPct">15</b>%</span>
         <span class="lx-back">back every month</span>
       </div>
     </div>
@@ -234,8 +246,8 @@
     <div class="lx-grid">
       <article class="lx-tile jr-rv jr-tilt">
         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M30 13a12 12 0 1 0 2.6 9"/><path d="M31 6v7h-7"/><path d="M15.5 25.5l9-11"/><circle cx="16" cy="16" r="2"/><circle cx="24" cy="24" r="2"/></svg>
-        <h3>Up to 10% lossback</h3>
-        <p>Get up to 10% back on your gameplay, every single month.</p>
+        <h3>Up to 15% lossback</h3>
+        <p>Get up to 15% back on your gameplay, every single month.</p>
       </article>
       <article class="lx-tile jr-rv jr-tilt">
         <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="24" rx="4"/><path d="M7 16h26M14 6v6M26 6v6"/><path d="M25 26.5l2 2 3.5-4"/></svg>
@@ -292,7 +304,9 @@
         <a href="https://kick.com/itsjakeuwu" target="_blank" class="fs-kick" title="Kick"><svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" rx="40" fill="currentColor" style="color:#53FC18"/><path transform="translate(61,28) scale(0.82)" fill="#0a0d0e" d="M0 0h54v54h27v-27h27v-27h54v81h-27v27h-27v27h27v27h27v81h-54v-27h-27v-27h-27v54h-54Z"/></svg></a>
         <a href="https://www.youtube.com/@itsjakex" target="_blank" class="fs-youtube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color:#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
         <a href="https://www.youtube.com/@jakeplaysbj" target="_blank" class="fs-youtube" title="YouTube (BJ)"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color:#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a data-tg class="fs-telegram" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color:#29A9EB"><path d="M9.78 15.27l-.4 5.62c.57 0 .82-.25 1.12-.54l2.69-2.57 5.58 4.08c1.02.57 1.75.27 2.02-.94l3.66-17.15c.33-1.51-.54-2.1-1.53-1.73L1.4 9.76C-.07 10.33-.05 11.15 1.15 11.52l5.48 1.71L19.37 5.2c.6-.4 1.14-.18.69.22"/></svg></a>
       </div>
+      <a class="tg-note" data-tg>Not a fan of Discord? <b>Message me on Telegram!</b></a>
     </div>
     <div class="footer-col"><h4>Platform</h4><a href="index.html">Home</a><a href="leaderboard.html">Leaderboard</a><a href="rankrewards.html">Rank-Up Rewards</a><a href="lossback.html">Lossback</a><a href="free100.html">Free $100</a><a href="refer.html">Refer-a-Friend</a><a href="giveaway.html">Daily Giveaway</a><a href="bonuses.html">Bonuses</a><a href="rewards.html">Rewards Hub</a></div>
     <div class="footer-col"><h4>Legal</h4><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
@@ -417,7 +431,7 @@ function toggleMobile(){var m=document.getElementById('mobile-nav');var o=m.clas
     pct.textContent = '0';
     (function step(t){
       var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
-      pct.textContent = Math.round(e * 10);
+      pct.textContent = Math.round(e * 15);
       if(k < 1) requestAnimationFrame(step);
     })(t0);
   }
@@ -441,6 +455,72 @@ function toggleMobile(){var m=document.getElementById('mobile-nav');var o=m.clas
 })();
 
 </script>
-<script src="motion.js?v=10"></script>
+<script src="motion.js?v=11"></script>
+<script src="christmas.js?v=8"></script>
+<script>
+/* Payout Receipt: prints line by line, gets stamped, tears off, repeats */
+(function(){
+  var R=document.getElementById('lxRcpt'); if(!R) return;
+  var svg=R.querySelector('svg'), RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var month=new Date().toLocaleString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}).toUpperCase();
+  var NS='http://www.w3.org/2000/svg';
+  var PW=220, PX=60, TOP=72, PH=298;          /* paper width, x, slot y, full paper height */
+  var rows=[['JAKE REWARDS','', 'c',13,800,'#111'],['LOSSBACK RECEIPT','','c',10.5,600,'#666'],['dash'],
+            ['MONTH',month,'',10.5,600,'#333'],['Losses this month','$2,000','',11.5,600,'#222'],['Lossback rate','up to 15%','',11.5,600,'#222'],['dash'],
+            ['PAID BACK','$300','big',16,800,'#111'],['Example amounts','','c',9,500,'#888']];
+  var h='<defs><linearGradient id="lrP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#efe9da"/></linearGradient>'+
+        '<linearGradient id="lrG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a1c"/><stop offset=".5" stop-color="#f3d27a"/><stop offset="1" stop-color="#8a6a1c"/></linearGradient>'+
+        '<clipPath id="lrClip"><rect id="lrCR" x="'+(PX-10)+'" y="'+TOP+'" width="'+(PW+20)+'" height="0"/></clipPath></defs>';
+  /* printer */
+  h+='<rect x="36" y="30" width="268" height="50" rx="14" fill="#16213b" stroke="url(#lrG)" stroke-width="2"/>'+
+     '<rect x="52" y="66" width="236" height="9" rx="4.5" fill="#05080f"/><circle id="lrLed" cx="282" cy="46" r="4" fill="#1ed98a"/>'+
+     '<text x="52" y="52" fill="#9aa8c4" style="font:700 10px system-ui;letter-spacing:2px">LOSSBACK</text>';
+  /* paper */
+  h+='<g clip-path="url(#lrClip)"><g id="lrPaper">';
+  var zig='M'+PX+' 0H'+(PX+PW)+'V'+PH; for(var i=0;i<=22;i++){ h+=''; }
+  var z='M'+PX+' 0H'+(PX+PW)+'V'+PH; for(var k=PW;k>=0;k-=10) z+='L'+(PX+k)+' '+(PH+((PW-k)/10%2?7:0)); z+='Z';
+  h+='<path d="'+z+'" transform="translate(4 5)" fill="rgba(0,0,0,.35)"/><path d="'+z+'" fill="url(#lrP)"/>';
+  var y=34;
+  rows.forEach(function(r){
+    if(r[0]==='dash'){ h+='<line x1="'+(PX+14)+'" y1="'+(y-6)+'" x2="'+(PX+PW-14)+'" y2="'+(y-6)+'" stroke="#b9b2a2" stroke-dasharray="5 4"/>'; y+=16; return; }
+    var big=r[2]==='big';
+    if(r[2]==='c') h+='<text class="lr-mono" x="'+(PX+PW/2)+'" y="'+y+'" text-anchor="middle" fill="'+r[5]+'" style="font-size:'+r[3]+'px;font-weight:'+r[4]+';letter-spacing:1px">'+r[0]+'</text>';
+    else { h+='<text class="lr-mono" x="'+(PX+14)+'" y="'+y+'" fill="'+r[5]+'" style="font-size:'+r[3]+'px;font-weight:'+r[4]+'">'+r[0]+'</text>';
+           h+='<text class="lr-mono" x="'+(PX+PW-14)+'" y="'+y+'" text-anchor="end" fill="'+(big?'#b07a10':r[5])+'" style="font-size:'+(big?24:r[3])+'px;font-weight:800">'+r[1]+'</text>'; }
+    y+= big?34:(r[2]==='c'&&r[3]<10?22:24);
+  });
+  h+='</g></g>';
+  /* stamp */
+  h+='<g id="lrStamp" opacity="0"><g transform="rotate(-12)"><rect x="-74" y="-24" width="148" height="48" rx="9" fill="rgba(30,217,138,.08)" stroke="#1ed98a" stroke-width="3.5"/>'+
+     '<text y="-3" text-anchor="middle" fill="#1ed98a" style="font:900 13px system-ui;letter-spacing:1px">CLAIM AT</text><text y="14" text-anchor="middle" fill="#1ed98a" style="font:900 13px system-ui;letter-spacing:1px">MONTH END</text></g></g>';
+  svg.innerHTML=h;
+  var CR=svg.querySelector('#lrCR'), P=svg.querySelector('#lrPaper'), ST=svg.querySelector('#lrStamp'), LED=svg.querySelector('#lrLed');
+  function E(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2} function C(x){return Math.max(0,Math.min(1,x))}
+  var LEN=7000;
+  function draw(t){
+    var p=E(C(t/.5)), out=p*(PH+10);                       /* printing */
+    var tear=C((t-.88)/.1);                                  /* tear off and drop */
+    CR.setAttribute('height', tear>0?400:out);
+    P.setAttribute('transform','translate(0 '+(TOP+tear*tear*300)+')');
+    P.style.opacity=1-tear;
+    var s=C((t-.54)/.07);                                    /* stamp thump */
+    ST.setAttribute('opacity', s*(1-tear));
+    ST.setAttribute('transform','translate(170 '+(TOP+262+tear*tear*300)+') scale('+(1.7-.7*E(s))+')');
+    LED.setAttribute('fill', t<.5&&((t*40)|0)%2? '#7dffc4':'#1ed98a');
+  }
+  if(RM){ draw(.8); return; }
+  var vis=false, start=0, off=0;
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis=es[0].isIntersecting; },{threshold:.2}).observe(R); else vis=true;
+  R.addEventListener('click',function(){ start=performance.now(); off=0; });
+  var last=0;
+  (function loop(n){
+    requestAnimationFrame(loop);
+    if(!vis||document.hidden){ if(last) off+=n-last; last=n; return; }
+    last=n; if(!start) start=n;
+    var t=((n-start-off)%LEN)/LEN; draw(t);
+  })(0);
+  draw(0);
+})();
+</script>
 </body>
 </html>
