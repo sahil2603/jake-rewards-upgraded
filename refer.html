@@ -12,22 +12,24 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Refer a Friend — JakeRewards</title>
-  <meta name="description" content="Refer friends to Jake&#39;s community: get $200 when your referral reaches Bronze VIP, plus a $1,300 high-roller bounty if they wager $1,000,000+ within 90 days."/>
+  <meta name="description" content="Refer friends to Jake&#39;s community and get paid every time your referral ranks up on Stake: $25 at Bronze up to $1,000 at Platinum 4, up to $2,000 per referral."/>
   <meta property="og:title" content="Refer a Friend — JakeRewards"/>
-  <meta property="og:description" content="Get $200 when your referral reaches Bronze VIP, plus a $1,300 high-roller bounty. November 2026 at JakeRewards."/>
-  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=17"/>
+  <meta property="og:description" content="Get paid every time your referral ranks up: up to $2,000 per referral. December 2026 at JakeRewards."/>
+  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=18"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://jakerewards.com/"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Refer a Friend — JakeRewards"/>
-  <meta name="twitter:description" content="Get $200 when your referral reaches Bronze VIP, plus a $1,300 high-roller bounty. November 2026 at JakeRewards."/>
-  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=17"/>
+  <meta name="twitter:description" content="Get paid every time your referral ranks up: up to $2,000 per referral. December 2026 at JakeRewards."/>
+  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=18"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=21"/>
-  <link rel="stylesheet" href="motion.css?v=12"/>
+  <link rel="stylesheet" href="style.css?v=22"/>
+  <link rel="stylesheet" href="motion.css?v=13"/>
+  <script>/* Christmas theme: on 1 Dec - 6 Jan (US Eastern). Preview: ?xmas=1, switch off: ?xmas=0 */(function(){try{var q=location.search,s=sessionStorage;if(/[?&]xmas=1/.test(q))s.setItem('xmas','1');if(/[?&]xmas=0/.test(q))s.setItem('xmas','0');var f=s.getItem('xmas'),p=new Date().toLocaleString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).split('/'),m=+p[0],d=+p[1];if(f==='1'||(f!=='0'&&(m===12||(m===1&&d<=6)))){var h=document.documentElement;h.classList.add('xmas');var g=+s.getItem('xm-go')||0;if(g&&Date.now()-g<5000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('xm-arrive','xm-came')}}catch(e){}})();</script>
+  <link rel="stylesheet" href="christmas.css?v=8"/>
   <style>
     .refer-wrap{max-width:1000px;margin:0 auto;padding:2rem 2.5rem 6rem;}
 
@@ -464,6 +466,59 @@
 @media (max-width:600px){.rf-meter-total{text-align:left}.rf-meter-total b{font-size:2.2rem}.rf-step .tc-reward{font-size:1.8rem!important}.rf-slot{width:50px;height:66px}.rf-spree{padding:1.5rem}.rf-max-head b{font-size:2.6rem}.rf-bat.b3,.rf-bat.b4{display:none}}
 @media (prefers-reduced-motion:reduce){.rf-bat,.rf-bat svg,.rf-oct-pumpkin,.rf-spree-beam{animation:none}.rf-bats{display:none}.rf-fill,.rf-orb,.rf-max-bar i{transition:none}}
 </style>
+<style id="rfc-css">
+/* ── December payout ladder: the referral climbs, every rank pays ── */
+.rfc{position:relative;margin:0 0 1rem;padding:1.6rem 1.6rem 1.2rem;border-radius:22px;overflow:hidden;border:1px solid rgba(252,194,0,.18);
+  background:radial-gradient(120% 90% at 100% 0%,rgba(150,90,255,.14),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(200,110,50,.12),transparent 60%),linear-gradient(180deg,rgba(18,24,36,.96),rgba(10,14,22,.98))}
+.rfc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.rfc-head p{margin:0;font-family:var(--font-head);font-size:.95rem;color:var(--muted)}
+.rfc-head p b{color:#fff}
+.rfc-total{text-align:right;line-height:1}
+.rfc-total span{display:block;font-family:var(--font-head);font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.rfc-total b{display:block;font-family:var(--font-display);font-size:3rem;letter-spacing:1px;color:var(--gold);text-shadow:0 0 28px rgba(252,194,0,.45);font-variant-numeric:tabular-nums;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+.rfc-total b.bump{transform:scale(1.14)}
+.rfc-total small{font-family:var(--font-head);font-size:.68rem;color:rgba(255,255,255,.45)}
+.rfc-stairs{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem;align-items:end;height:370px;padding-top:44px}
+.rfc-step{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:100%}
+.rfc-card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.55rem .3rem .5rem;margin-bottom:.45rem;border-radius:14px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);transition:background .4s,border-color .4s,box-shadow .4s,transform .4s cubic-bezier(.2,1.4,.4,1)}
+.rfc-ico{position:relative;width:52px;height:52px;filter:grayscale(.85) brightness(.6);transition:filter .45s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.rfc-ico img{width:100%;height:100%;object-fit:contain;display:block}
+.rfc-ico em{position:absolute;right:-6px;bottom:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;font:800 .72rem/20px var(--font-head);font-style:normal;color:#160b33;background:linear-gradient(180deg,#e2d4ff,#a98bff);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.rfc-amt{font-family:var(--font-display);font-size:1.55rem;letter-spacing:.5px;line-height:1;margin-top:.35rem;color:rgba(255,255,255,.5);transition:color .4s,text-shadow .4s}
+.rfc-rank{font-family:var(--font-head);font-size:.58rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:.25rem;white-space:nowrap}
+.rfc-block{display:block;height:calc(18px + var(--k)*27px);border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.06);border-bottom:0;transition:background .45s,box-shadow .45s}
+.rfc-step{--c:252,194,0}
+.rfc-step.r-bronze{--c:226,140,70}.rfc-step.r-silver{--c:200,220,232}.rfc-step.r-gold{--c:252,194,0}.rfc-step.r-plat{--c:170,130,255}
+.rfc-step.paid .rfc-card{background:linear-gradient(180deg,rgba(var(--c),.2),rgba(var(--c),.05));border-color:rgba(var(--c),.55);box-shadow:0 14px 30px -14px rgba(var(--c),.7),0 0 0 1px rgba(var(--c),.15) inset;transform:translateY(-4px)}
+.rfc-step.paid .rfc-ico{filter:none;transform:scale(1.08)}
+.rfc-step.paid .rfc-amt{color:rgb(var(--c));text-shadow:0 0 18px rgba(var(--c),.5)}
+.rfc-step.paid .rfc-rank{color:rgba(255,255,255,.85)}
+.rfc-step.paid .rfc-block{background:linear-gradient(180deg,rgba(var(--c),.45),rgba(var(--c),.06));box-shadow:0 0 24px -6px rgba(var(--c),.6)}
+.rfc-step.hit .rfc-card{animation:rfcHit .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes rfcHit{0%{transform:translateY(-4px) scale(1)}30%{transform:translateY(-10px) scale(1.1)}100%{transform:translateY(-4px) scale(1)}}
+.rfc-runner{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s}
+.rfc-runner i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#ffe27a 30%,#f5a400 70%,#a86400 100%);box-shadow:0 0 0 3px rgba(255,255,255,.15),0 0 22px 6px rgba(252,194,0,.55)}
+.rfc-tag{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font:700 .56rem/1 var(--font-head);letter-spacing:1.2px;text-transform:uppercase;color:#0b0f17;background:var(--gold);padding:.28rem .45rem;border-radius:6px}
+.rfc-tag::after{content:'';position:absolute;left:50%;top:100%;margin-left:-4px;border:4px solid transparent;border-top-color:var(--gold)}
+.rfc-pop{position:absolute;z-index:4;pointer-events:none;font-family:var(--font-display);font-size:1.6rem;color:var(--gold);text-shadow:0 0 14px rgba(252,194,0,.8),0 2px 0 #000;white-space:nowrap}
+.rfc-done{position:absolute;left:50%;top:46%;z-index:5;transform:translate(-50%,-50%) rotate(-6deg) scale(1.6);opacity:0;pointer-events:none;white-space:nowrap;
+  font-family:var(--font-display);font-size:clamp(1.8rem,4.6vw,3.2rem);letter-spacing:1px;color:#fff;padding:.25rem 1rem;border:3px solid var(--gold);border-radius:12px;background:rgba(10,14,22,.82);box-shadow:0 0 40px rgba(252,194,0,.35)}
+.rfc-done b{color:var(--gold)}
+.rfc-done.on{animation:rfcStamp 2.6s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes rfcStamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(1.8)}14%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}82%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(.94)}}
+@media (max-width:760px){
+  .rfc{padding:1.2rem .8rem 1rem}
+  .rfc-stairs{gap:.25rem;height:260px;padding-top:34px}
+  .rfc-card{padding:.4rem .1rem .35rem;border-radius:10px}
+  .rfc-ico{width:30px;height:30px}.rfc-ico em{min-width:15px;height:15px;font-size:.55rem;line-height:15px;right:-5px;padding:0 3px}
+  .rfc-amt{font-size:.92rem}.rfc-rank{font-size:0;letter-spacing:0}.rfc-rank::after{content:attr(data-s);font-size:.44rem;letter-spacing:.3px}
+  .rfc-block{height:calc(14px + var(--k)*20px)}
+  .rfc-total b{font-size:2.3rem}
+  .rfc-runner{width:22px;height:22px;margin:-11px 0 0 -11px}.rfc-tag{font-size:.48rem}
+}
+@media (prefers-reduced-motion:reduce){.rfc-step .rfc-card,.rfc-step .rfc-ico{transition:none}}
+</style>
 </head>
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
@@ -498,12 +553,11 @@
 </div>
 
 <div class="page-hero">
-  <div class="section-tag">Community Program · November</div>
+  <div class="section-tag">Community Program · December</div>
   <h1>REFER A FRIEND</h1>
   <p>Bring your friends, family, or anyone into Jake's community and stack up some serious rewards.</p>
   <div class="pg-strip">
-    <div class="pg-stat"><b>$200</b><span>When they hit Bronze</span></div><i></i>
-    <div class="pg-stat"><b>+$1,300</b><span>High-roller bounty</span></div><i></i>
+    <div class="pg-stat"><b>$2,000</b><span>Per referral, up to</span></div><i></i>
     <div class="pg-stat"><b>$25</b><span>Welcome bonus for them</span></div>
   </div>
   <a class="pg-code pg-code-link" href="https://discord.com/invite/jakethedegen" target="_blank" rel="noopener"><span class="pg-code-k">Start in</span><b>DISCORD</b><span class="pg-code-c">Join now →</span></a>
@@ -513,7 +567,7 @@
 
   <!-- Update Banner -->
   <div class="refer-update-banner">
-    <span><strong>November 2026 Program</strong> · Get <strong>$200</strong> when your referral reaches <strong>Bronze VIP</strong>, plus <strong>$1,300</strong> more if they wager <strong>$1,000,000+</strong> within 90 days.</span>
+    <span><strong>December 2026 Program</strong> · Get paid <strong>every time your referral ranks up</strong>, from <strong>$25 at Bronze</strong> to <strong>$1,000 at Platinum 4</strong>. That&#39;s up to <strong>$2,000</strong> per referral.</span>
   </div>
 
   <!-- Hero Cards -->
@@ -523,7 +577,7 @@
       <span class="rh-icon">🎉</span>
       <div class="rh-title">BRING ANYONE IN</div>
       <p class="rh-desc">Bring your <strong>friends, family, or anyone</strong> into Jake's Discord server and stack up serious rewards. Every referral counts.</p>
-      <div class="rh-badge">Active Now · November 2026</div>
+      <div class="rh-badge">Active Now · December 2026</div>
     </div>
     <div class="refer-hero-card purple">
       <h3>Requirements</h3>
@@ -540,7 +594,7 @@
     <div class="rf-node" style="--n:0"><span class="rf-ico">🏷️</span><b>Code Jake Role</b><small>You hold the role</small></div>
     <div class="rf-node" style="--n:1"><span class="rf-ico">🤝</span><b>Friend joins</b><small>Through your invite</small></div>
     <div class="rf-node" style="--n:2"><span class="rf-ico">🎫</span><b>They mention you</b><small>In their first ticket</small></div>
-    <div class="rf-node" style="--n:3"><span class="rf-ico">💰</span><b>You get paid</b><small>When they hit Bronze</small></div>
+    <div class="rf-node" style="--n:3"><span class="rf-ico">💰</span><b>You get paid</b><small>At every rank they hit</small></div>
   </div>
 
   <div class="refer-section-label">What your referral receives</div>
@@ -559,198 +613,24 @@
         <div class="rg-val">Safe access to Stake.com</div>
       </div>
     </div>
-    <div class="rg-card">
-      <span class="rg-icon">🔄</span>
-      <div class="rg-text">
-        <div class="rg-label">Lossback</div>
-        <div class="rg-val">10% on their first rank-up (Bronze)</div>
-        <div class="rg-note" style="margin-top:.3rem;font-size:.74rem;line-height:1.45;color:var(--muted)">Lossback is unique to every player. Must discuss in discord tickets prior to claiming.</div>
-      </div>
-    </div>
   </div>
 
-  <!-- What You Receive (November 2026): one payout when the referral reaches Bronze -->
-  <div class="refer-section-label">What you receive · when your referral ranks up</div>
-  <div class="rf-one">
-    <div class="tier-card t-bronze"><div class="tc-glow"></div><span class="tc-icon"><svg viewBox="0 0 44 44" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="rf0brig" cx="38%" cy="30%"><stop offset="0%" stop-color="#f0b060"/><stop offset="55%" stop-color="#c07828"/><stop offset="100%" stop-color="#7a4010"/></radialGradient><filter id="rf0brif"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="rgba(200,120,30,0.55)"/></filter></defs><path d="M22.00,3.00 L27.88,13.91 L40.07,16.13 L31.51,25.09 L33.17,37.37 L22.00,32.00 L10.83,37.37 L12.49,25.09 L3.93,16.13 L16.12,13.91Z" fill="url(#rf0brig)" stroke="#d4903a" stroke-width=".8" filter="url(#rf0brif)"/></svg></span><div class="tc-rank">Bronze VIP</div><div class="tc-reward">$200</div><div class="tc-per">when your referral reaches Bronze VIP</div></div>
+  <!-- What You Receive (December 2026): a payout at every rank the referral reaches -->
+  <div class="refer-section-label">What you receive · every time your referral ranks up</div>
+  <div class="rfc" id="rfc" aria-label="Payouts per rank: Bronze $25, Silver $50, Gold $75, Platinum 1 $150, Platinum 2 $200, Platinum 3 $500, Platinum 4 $1,000. Up to $2,000 per referral.">
+    <div class="rfc-head">
+      <p>Your referral climbs. <b>You get paid at every rank.</b></p>
+      <div class="rfc-total"><span>You&#39;ve earned</span><b id="rfcTotal">$0</b><small>of up to $2,000</small></div>
+    </div>
+    <div class="rfc-stairs" id="rfcStairs">
+      <div class="rfc-step r-bronze" style="--k:0" data-v="25"><div class="rfc-card"><span class="rfc-ico"><img src="rank-bronze.webp" alt="" width="64" height="64" loading="lazy"></span><b class="rfc-amt">$25</b><span class="rfc-rank" data-s="Bronze">Bronze</span></div><i class="rfc-block"></i></div><div class="rfc-step r-silver" style="--k:1" data-v="50"><div class="rfc-card"><span class="rfc-ico"><img src="rank-silver.webp" alt="" width="64" height="64" loading="lazy"></span><b class="rfc-amt">$50</b><span class="rfc-rank" data-s="Silver">Silver</span></div><i class="rfc-block"></i></div><div class="rfc-step r-gold" style="--k:2" data-v="75"><div class="rfc-card"><span class="rfc-ico"><img src="rank-gold.webp" alt="" width="64" height="64" loading="lazy"></span><b class="rfc-amt">$75</b><span class="rfc-rank" data-s="Gold">Gold</span></div><i class="rfc-block"></i></div><div class="rfc-step r-plat" style="--k:3" data-v="150"><div class="rfc-card"><span class="rfc-ico"><img src="rank-plat.webp" alt="" width="64" height="64" loading="lazy"><em>1</em></span><b class="rfc-amt">$150</b><span class="rfc-rank" data-s="Plat 1">Platinum 1</span></div><i class="rfc-block"></i></div><div class="rfc-step r-plat" style="--k:4" data-v="200"><div class="rfc-card"><span class="rfc-ico"><img src="rank-plat.webp" alt="" width="64" height="64" loading="lazy"><em>2</em></span><b class="rfc-amt">$200</b><span class="rfc-rank" data-s="Plat 2">Platinum 2</span></div><i class="rfc-block"></i></div><div class="rfc-step r-plat" style="--k:5" data-v="500"><div class="rfc-card"><span class="rfc-ico"><img src="rank-plat.webp" alt="" width="64" height="64" loading="lazy"><em>3</em></span><b class="rfc-amt">$500</b><span class="rfc-rank" data-s="Plat 3">Platinum 3</span></div><i class="rfc-block"></i></div><div class="rfc-step r-plat" style="--k:6" data-v="1000"><div class="rfc-card"><span class="rfc-ico"><img src="rank-plat.webp" alt="" width="64" height="64" loading="lazy"><em>4</em></span><b class="rfc-amt">$1,000</b><span class="rfc-rank" data-s="Plat 4">Platinum 4</span></div><i class="rfc-block"></i></div>
+      <div class="rfc-runner" id="rfcRunner" aria-hidden="true"><span class="rfc-tag">Your referral</span><i></i></div>
+    </div>
+    <div class="rfc-done" id="rfcDone" aria-hidden="true">Up to <b>$2,000</b> per referral</div>
   </div>
   <p class="rf-note">Paid on top of anything your referral earns themselves.</p>
 
-  <!-- High Roller Bounty -->
-  <div class="refer-section-label">High Roller Bounty</div>
-  <div class="hrb-card" id="hrbCard">
-    <!-- Animated top border beam -->
-    <div class="hrb-beam"></div>
-    <!-- Corner radial glow orb -->
-    <div class="hrb-orb hrb-orb-tl"></div>
-    <div class="hrb-orb hrb-orb-br"></div>
-    <!-- Shimmer sweep on hover -->
-    <div class="hrb-shimmer"></div>
-    <!-- Floating gold particles (JS-driven) -->
-    <canvas class="hrb-canvas" id="hrbCanvas"></canvas>
 
-    <div class="hrb-inner">
-      <div class="hrb-icon" id="hrbIcon">🎯</div>
-      <div class="hrb-content">
-        <div class="hrb-tag">⚡ Special Bonus</div>
-        <div class="hrb-title">HIGH-ROLLER BOUNTY</div>
-        <p class="hrb-desc">Refer a friend that <strong>wagers $1,000,000+</strong> <strong>within 90 days of being referred</strong> and receive <strong class="hrb-amount">$1,300</strong> in addition to the rank-up bonus!</p>
-        <div class="hrb-badges">
-          <div class="hrb-badge hrb-badge-gold">💰 +$1,300 Extra</div>
-          <div class="hrb-badge hrb-badge-dim">📈 $1,000,000+ wagered</div>
-          <div class="hrb-badge hrb-badge-dim">🗓️ Within 90 days of referral</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <style>
-  .hrb-card{
-    position:relative;overflow:hidden;
-    background:linear-gradient(135deg,rgba(252,194,0,0.1) 0%,rgba(160,80,0,0.07) 40%,rgba(13,17,24,0.98) 70%);
-    border:1px solid rgba(252,194,0,0.28);
-    border-radius:20px;padding:2.2rem 2rem;margin-bottom:2.5rem;
-    cursor:default;
-    transition:transform .35s cubic-bezier(.22,1,.36,1),
-               box-shadow .35s cubic-bezier(.22,1,.36,1),
-               border-color .35s;
-    will-change:transform;
-  }
-  .hrb-card:hover{
-    transform:translateY(-8px);
-    border-color:rgba(252,194,0,0.6);
-    box-shadow:0 30px 70px -20px rgba(252,194,0,0.35),
-               0 0 0 1px rgba(252,194,0,0.15),
-               inset 0 1px 0 rgba(255,255,255,0.07);
-  }
-  /* Animated gold beam across the top */
-  .hrb-beam{
-    position:absolute;top:0;left:-100%;right:auto;
-    width:60%;height:2px;
-    background:linear-gradient(90deg,transparent,rgba(252,194,0,0.9),transparent);
-    animation:hrbBeam 3s ease-in-out infinite;
-  }
-  @keyframes hrbBeam{
-    0%{left:-60%;opacity:0}
-    20%{opacity:1}
-    80%{opacity:1}
-    100%{left:160%;opacity:0}
-  }
-  /* Corner glow orbs */
-  .hrb-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(40px);}
-  .hrb-orb-tl{
-    top:-60px;left:-60px;width:200px;height:200px;
-    background:radial-gradient(circle,rgba(252,194,0,0.18),transparent 70%);
-    animation:hrbOrb 4s ease-in-out infinite;
-  }
-  .hrb-orb-br{
-    bottom:-60px;right:-40px;width:160px;height:160px;
-    background:radial-gradient(circle,rgba(252,140,0,0.12),transparent 70%);
-    animation:hrbOrb 4s ease-in-out infinite reverse;
-  }
-  @keyframes hrbOrb{
-    0%,100%{opacity:.6;transform:scale(1);}
-    50%{opacity:1;transform:scale(1.15);}
-  }
-  /* Shimmer sweep */
-  .hrb-shimmer{
-    position:absolute;top:0;left:-100%;width:50%;height:100%;
-    background:linear-gradient(105deg,transparent,rgba(255,255,255,0.04),transparent);
-    transition:left .6s ease;pointer-events:none;
-  }
-  .hrb-card:hover .hrb-shimmer{left:160%;}
-  /* Floating particles canvas */
-  .hrb-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6;}
-  /* Inner layout */
-  .hrb-inner{position:relative;z-index:1;display:flex;align-items:flex-start;gap:1.5rem;flex-wrap:wrap;}
-  .hrb-icon{
-    font-size:3.2rem;flex-shrink:0;
-    filter:drop-shadow(0 4px 16px rgba(252,194,0,0.5));
-    animation:hrbIconPulse 2.5s ease-in-out infinite;
-    transition:transform .3s cubic-bezier(.22,1,.36,1);
-  }
-  .hrb-card:hover .hrb-icon{transform:scale(1.15) rotate(-8deg);}
-  @keyframes hrbIconPulse{
-    0%,100%{filter:drop-shadow(0 4px 16px rgba(252,194,0,0.4));}
-    50%{filter:drop-shadow(0 4px 28px rgba(252,194,0,0.75)) drop-shadow(0 0 40px rgba(252,194,0,0.3));}
-  }
-  .hrb-content{flex:1;min-width:220px;}
-  .hrb-tag{
-    font-family:var(--font-head);font-size:.62rem;font-weight:700;
-    text-transform:uppercase;letter-spacing:2.5px;color:var(--gold);
-    margin-bottom:.5rem;opacity:.9;
-  }
-  .hrb-title{
-    font-family:var(--font-display);font-size:1.6rem;color:#fff;
-    margin-bottom:.8rem;letter-spacing:.5px;
-    text-shadow:0 0 30px rgba(252,194,0,0.2);
-  }
-  .hrb-desc{font-size:.88rem;color:var(--text2);line-height:1.75;margin-bottom:1.1rem;}
-  .hrb-desc strong{color:#fff;}
-  .hrb-amount{
-    color:var(--gold)!important;
-    text-shadow:0 0 14px rgba(252,194,0,0.5);
-    animation:hrbAmountPulse 2s ease-in-out infinite;
-  }
-  @keyframes hrbAmountPulse{
-    0%,100%{text-shadow:0 0 10px rgba(252,194,0,0.4);}
-    50%{text-shadow:0 0 22px rgba(252,194,0,0.8),0 0 40px rgba(252,194,0,0.3);}
-  }
-  .hrb-badges{display:flex;gap:.8rem;flex-wrap:wrap;}
-  .hrb-badge{
-    border-radius:10px;padding:.6rem 1.2rem;
-    font-family:var(--font-head);font-size:.78rem;font-weight:700;
-    transition:transform .25s,box-shadow .25s,border-color .25s,background .25s;
-    will-change:transform;
-  }
-  .hrb-badge:hover{transform:translateY(-3px);}
-  .hrb-badge-gold{
-    background:rgba(252,194,0,0.12);border:1px solid rgba(252,194,0,0.35);color:var(--gold);
-    animation:hrbBadgePulse 2.5s ease-in-out infinite;
-  }
-  .hrb-badge-gold:hover{background:rgba(252,194,0,0.2);box-shadow:0 8px 20px rgba(252,194,0,0.25);}
-  @keyframes hrbBadgePulse{
-    0%,100%{box-shadow:0 0 0 0 rgba(252,194,0,0.3);}
-    50%{box-shadow:0 0 0 5px rgba(252,194,0,0);}
-  }
-  .hrb-badge-dim{
-    background:rgba(252,194,0,0.05);border:1px solid rgba(252,194,0,0.15);color:var(--text2);
-  }
-  .hrb-badge-dim:hover{background:rgba(252,194,0,0.1);border-color:rgba(252,194,0,0.3);color:#fff;}
-  </style>
-  <script>
-  (function(){
-    var card = document.getElementById('hrbCard');
-    var cv   = document.getElementById('hrbCanvas');
-    if(!card||!cv) return;
-    var ctx = cv.getContext('2d'), W, H, pts = [];
-    function resize(){
-      var r = card.getBoundingClientRect();
-      W = cv.width  = r.width;
-      H = cv.height = r.height;
-    }
-    resize();
-    new ResizeObserver(resize).observe(card);
-    function mkPt(){
-      return {x:Math.random()*W,y:Math.random()*H,
-              vx:(Math.random()-.5)*.4,vy:-.15-Math.random()*.35,
-              r:.8+Math.random()*1.4,a:.4+Math.random()*.5,life:0,
-              col:Math.random()>.4?'rgba(252,194,0,':'rgba(255,220,80,'};
-    }
-    for(var i=0;i<18;i++) pts.push(mkPt());
-    var t=0;
-    (function draw(){
-      ctx.clearRect(0,0,W,H); t++;
-      pts.forEach(function(p){
-        p.x+=p.vx; p.y+=p.vy; p.life+=.008;
-        if(p.life>=1) Object.assign(p,mkPt());
-        var a = p.a*Math.sin(p.life*Math.PI);
-        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);
-        ctx.fillStyle=p.col+a.toFixed(2)+')';ctx.fill();
-      });
-      requestAnimationFrame(draw);
-    })();
-  })();
-  </script>
 
 
   <!-- How It Works -->
@@ -780,8 +660,8 @@
     <div class="ref-step">
       <div class="ref-step-num">4</div>
       <div class="ref-step-text">
-        <div class="hs-title">Get paid when they reach Bronze</div>
-        <div class="hs-desc">When your referral hits Bronze VIP you get $200. If they wager $1,000,000+ within 90 days of being referred, you get an extra $1,300 on top.</div>
+        <div class="hs-title">Get paid every time they rank up</div>
+        <div class="hs-desc">Bronze $25, Silver $50, Gold $75, Platinum 1 $150, Platinum 2 $200, Platinum 3 $500 and Platinum 4 $1,000.</div>
       </div>
     </div>
   </div>
@@ -817,7 +697,9 @@
         <a href="https://kick.com/itsjakeuwu" target="_blank" class="fs-kick" title="Kick"><svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" rx="40" fill="currentColor" style="color:#53FC18"/><path transform="translate(61,28) scale(0.82)" fill="#0a0d0e" d="M0 0h54v54h27v-27h27v-27h54v81h-27v27h-27v27h27v27h27v81h-54v-27h-27v-27h-27v54h-54Z"/></svg></a>
         <a href="https://www.youtube.com/@itsjakex" target="_blank" class="fs-youtube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color:#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
         <a href="https://www.youtube.com/@jakeplaysbj" target="_blank" class="fs-youtube" title="YouTube (BJ)"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color:#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a data-tg class="fs-telegram" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color:#29A9EB"><path d="M9.78 15.27l-.4 5.62c.57 0 .82-.25 1.12-.54l2.69-2.57 5.58 4.08c1.02.57 1.75.27 2.02-.94l3.66-17.15c.33-1.51-.54-2.1-1.53-1.73L1.4 9.76C-.07 10.33-.05 11.15 1.15 11.52l5.48 1.71L19.37 5.2c.6-.4 1.14-.18.69.22"/></svg></a>
       </div>
+      <a class="tg-note" data-tg>Not a fan of Discord? <b>Message me on Telegram!</b></a>
     </div>
     <div class="footer-col"><h4>Platform</h4><a href="index.html">Home</a><a href="leaderboard.html">Leaderboard</a><a href="rankrewards.html">Rank-Up Rewards</a><a href="lossback.html">Lossback</a><a href="free100.html">Free $100</a><a href="refer.html">Refer-a-Friend</a><a href="giveaway.html">Daily Giveaway</a><a href="bonuses.html">Bonuses</a><a href="rewards.html">Rewards Hub</a></div>
     <div class="footer-col"><h4>Legal</h4><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
@@ -972,6 +854,53 @@ function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('
   if(activePage){document.querySelectorAll('.mbn-item[data-page]').forEach(function(item){if(item.dataset.page===activePage)item.classList.add('active');});}
 })();
 </script>
-<script src="motion.js?v=10"></script>
+<script>
+/* December payout ladder: the referral hops up the ranks, each rank lights up and its payout flies into the total */
+(function(){
+  var root = document.getElementById('rfc'); if(!root) return;
+  var stairs = document.getElementById('rfcStairs'), runner = document.getElementById('rfcRunner'), totalEl = document.getElementById('rfcTotal'), done = document.getElementById('rfcDone');
+  var steps = [].slice.call(stairs.querySelectorAll('.rfc-step'));
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fmt = function(n){ return '$' + Math.round(n).toLocaleString('en-US'); };
+  if(RM){ steps.forEach(function(st){ st.classList.add('paid'); }); totalEl.textContent = '$2,000'; return; }
+  var total = 0, shown = 0, timer = null, playing = false, idx = -1, alive = true;
+  function spot(st){ var c = st.querySelector('.rfc-card'), a = stairs.getBoundingClientRect(), r = c.getBoundingClientRect(); return {x:r.left - a.left + r.width/2, y:r.top - a.top - 14}; }
+  function place(p){ runner.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; }
+  function count(to){ var from = shown, t0 = performance.now(), d = 600;
+    (function f(now){ var k = Math.min(1, (now - t0)/d), e = 1 - Math.pow(1 - k, 3); shown = from + (to - from)*e; totalEl.textContent = fmt(shown); if(k < 1) requestAnimationFrame(f); })(t0);
+    totalEl.classList.remove('bump'); void totalEl.offsetWidth; totalEl.classList.add('bump'); setTimeout(function(){ totalEl.classList.remove('bump'); }, 260); }
+  function pop(st){ var p = spot(st), el = document.createElement('div'); el.className = 'rfc-pop'; el.textContent = '+' + fmt(+st.dataset.v);
+    stairs.appendChild(el); var tr = totalEl.getBoundingClientRect(), a = stairs.getBoundingClientRect();
+    el.style.left = (p.x - 20) + 'px'; el.style.top = (p.y - 34) + 'px';
+    var dx = tr.left - a.left + tr.width/2 - p.x - 10, dy = tr.top - a.top + tr.height/2 - p.y + 20;
+    el.animate([{transform:'translate(0,0) scale(.6)', opacity:0}, {transform:'translate(0,-26px) scale(1.15)', opacity:1, offset:.3}, {transform:'translate(' + dx + 'px,' + dy + 'px) scale(.5)', opacity:.2}],
+      {duration:900, easing:'cubic-bezier(.5,0,.6,1)'}).onfinish = function(){ el.remove(); total += +st.dataset.v; count(total); };
+    if(window.xmPuff){ var r = st.querySelector('.rfc-card').getBoundingClientRect(); window.xmPuff(r.left + r.width/2, r.top + 4, r.width*.8, 10); } }
+  function hop(i){
+    if(!alive) return;
+    if(i >= steps.length){ done.classList.remove('on'); void done.offsetWidth; done.classList.add('on'); timer = setTimeout(reset, 3000); return; }
+    var st = steps[i], from = idx < 0 ? {x:spot(steps[0]).x - 60, y:stairs.clientHeight - 20} : spot(steps[idx]), to = spot(st), mid = {x:(from.x + to.x)/2, y:Math.min(from.y, to.y) - 46};
+    idx = i;
+    runner.animate([{transform:'translate(' + from.x + 'px,' + from.y + 'px)'}, {transform:'translate(' + mid.x + 'px,' + mid.y + 'px)', offset:.5, easing:'cubic-bezier(.3,0,.7,1)'}, {transform:'translate(' + to.x + 'px,' + to.y + 'px)'}],
+      {duration:520, easing:'cubic-bezier(.4,0,.6,1)'}).onfinish = function(){
+        place(to); st.classList.add('paid', 'hit'); setTimeout(function(){ st.classList.remove('hit'); }, 560); pop(st);
+        timer = setTimeout(function(){ hop(i + 1); }, i < 3 ? 650 : 900);
+      };
+    place(to);
+  }
+  function reset(){ steps.forEach(function(st){ st.classList.remove('paid'); }); total = 0; shown = 0; totalEl.textContent = '$0'; idx = -1; runner.style.opacity = 0;
+    timer = setTimeout(start, 700); }
+  function start(){ if(!alive) return; runner.style.opacity = 1; hop(0); }
+  function stop(){ alive = false; clearTimeout(timer); }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ var vis = es[0].isIntersecting;
+      if(vis && !playing){ playing = true; alive = true; reset(); }
+      else if(!vis && playing){ playing = false; stop(); steps.forEach(function(st){ st.classList.add('paid'); }); totalEl.textContent = '$2,000'; runner.style.opacity = 0; } }, {threshold:.35}).observe(root);
+  } else start();
+  addEventListener('resize', function(){ if(idx >= 0) place(spot(steps[idx])); });
+})();
+</script>
+<script src="motion.js?v=11"></script>
+<script src="christmas.js?v=8"></script>
 </body>
 </html>
