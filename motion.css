@@ -79,7 +79,7 @@ html.jm-leaving #jm-veil{animation:jmVeilIn .3s ease forwards}
 @keyframes jmGoldSweep{0%{background-position:100% 0}45%,100%{background-position:0% 0}}
 .hero-content{will-change:transform}
 
-.jm-bands{position:relative;height:190px;margin:10px 0 20px;overflow:hidden;pointer-events:none}
+.jm-bands{position:relative;height:max(190px,calc(80px + 9vw));margin:10px 0 20px;overflow:hidden;pointer-events:none}
 .jm-band{position:absolute;left:-5%;right:-5%;top:50%;padding:15px 0;overflow:hidden}
 .jm-band.a{rotate:-3deg;background:linear-gradient(90deg,#F5A300,#FCC200 30%,#FFD740 60%,#FCC200);box-shadow:0 20px 50px -20px rgba(252,194,0,.55);z-index:2;margin-top:-30px}
 .jm-band.b{rotate:2.5deg;background:#0d1117;border-top:1px solid rgba(252,194,0,.25);border-bottom:1px solid rgba(252,194,0,.25);z-index:1;margin-top:-26px}
