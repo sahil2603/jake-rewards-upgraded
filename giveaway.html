@@ -11,88 +11,161 @@
   </script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>$100 Daily Giveaway | JakeRewards</title>
-  <meta name="description" content="10 winners of $10 every day, $100 given away daily to players under code JAKE. Paid out daily in the Discord."/>
-  <meta property="og:title" content="$100 Daily Giveaway | JakeRewards"/>
-  <meta property="og:description" content="10 winners of $10 every day, $100 given away daily to players under code JAKE. Paid out daily in the Discord."/>
-  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=17"/>
+  <title>Xmas Daily Golden Ticket Giveaway | JakeRewards</title>
+  <meta name="description" content="One golden ticket winner every day until Christmas. On Christmas Day every ticket is rolled live on Kick for prizes from $100 to $3,000."/>
+  <meta property="og:title" content="Xmas Daily Golden Ticket Giveaway | JakeRewards"/>
+  <meta property="og:description" content="One golden ticket winner every day until Christmas. On Christmas Day every ticket is rolled live on Kick for prizes from $100 to $3,000."/>
+  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=18"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://jakerewards.com/giveaway.html"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="$100 Daily Giveaway | JakeRewards"/>
-  <meta name="twitter:description" content="10 winners of $10 every day, $100 given away daily to players under code JAKE. Paid out daily in the Discord."/>
-  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=17"/>
+  <meta name="twitter:title" content="Xmas Daily Golden Ticket Giveaway | JakeRewards"/>
+  <meta name="twitter:description" content="One golden ticket winner every day until Christmas. On Christmas Day every ticket is rolled live on Kick for prizes from $100 to $3,000."/>
+  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=18"/>
   <link rel="icon" href="logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=21"/>
-  <link rel="stylesheet" href="motion.css?v=12"/>
+  <link rel="stylesheet" href="style.css?v=22"/>
+  <link rel="stylesheet" href="motion.css?v=13"/>
+  <script>/* Christmas theme: on 1 Dec - 6 Jan (US Eastern). Preview: ?xmas=1, switch off: ?xmas=0 */(function(){try{var q=location.search,s=sessionStorage;if(/[?&]xmas=1/.test(q))s.setItem('xmas','1');if(/[?&]xmas=0/.test(q))s.setItem('xmas','0');var f=s.getItem('xmas'),p=new Date().toLocaleString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).split('/'),m=+p[0],d=+p[1];if(f==='1'||(f!=='0'&&(m===12||(m===1&&d<=6)))){var h=document.documentElement;h.classList.add('xmas');var g=+s.getItem('xm-go')||0;if(g&&Date.now()-g<5000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('xm-arrive','xm-came')}}catch(e){}})();</script>
+  <link rel="stylesheet" href="christmas.css?v=8"/>
   <style>
-.gx-hero{padding-bottom:36px}
-.gx-hero .pg-strip b{color:var(--accent)!important;text-shadow:0 0 18px rgba(0,212,255,.35)}
+/* ===== Xmas daily golden ticket ===== */
+.gt-hero{padding-bottom:36px}
+.gt-hero p b{color:var(--gold)}
+.gt-hero .pg-strip b{color:var(--gold)!important;text-shadow:0 0 18px rgba(252,194,0,.4)}
 
-.gx-machine{position:relative;overflow:hidden;max-width:1040px;margin:1.5rem auto 4rem;padding:1.8rem 2rem 1.6rem;border-radius:26px;background:radial-gradient(90% 120% at 50% -10%,rgba(0,212,255,.16),transparent 60%),linear-gradient(180deg,#0f1823,#0c1219);border:1px solid rgba(0,212,255,.28);box-shadow:0 40px 90px -50px rgba(0,212,255,.55),inset 0 1px 0 rgba(255,255,255,.05)}
-.gx-beam{position:absolute;top:-30%;left:0;width:180px;height:160%;background:linear-gradient(90deg,transparent,rgba(0,212,255,.10),transparent);rotate:14deg;translate:var(--gx-bx,-200px) 0;transition:translate .5s cubic-bezier(.3,.7,.2,1);pointer-events:none}
-.gx-head{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.4rem;flex-wrap:wrap}
-.gx-total-k{display:block;font:700 .74rem var(--font-head);letter-spacing:1.6px;text-transform:uppercase;color:#9fe9ff}
-.gx-total b{display:block;font-family:var(--font-display);font-weight:400;font-size:clamp(3.4rem,8vw,5.2rem);line-height:.95;letter-spacing:1px;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(0,212,255,.45)}
-.gx-status{display:inline-flex;align-items:center;gap:.55rem;padding:.5rem .9rem;border-radius:999px;font:800 .76rem var(--font-head);letter-spacing:1.2px;text-transform:uppercase;color:#bff3ff;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.3);transition:background .3s,color .3s,border-color .3s}
-.gx-status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-.gx-machine.paid .gx-status{background:#1ed98a;color:#052414;border-color:#1ed98a}
-.gx-machine.paid .gx-status i{background:#052414;box-shadow:none}
+.gt-stage{position:relative;overflow:hidden;max-width:1040px;margin:1.5rem auto 4rem;padding:1.6rem 1.6rem 1.4rem;border-radius:26px;
+  background:radial-gradient(70% 90% at 50% 40%,rgba(252,194,0,.13),transparent 65%),radial-gradient(60% 60% at 0% 100%,rgba(200,30,40,.16),transparent 70%),linear-gradient(180deg,#121827,#0a0e17);
+  border:1px solid rgba(252,194,0,.22);box-shadow:0 40px 90px -50px rgba(252,194,0,.4)}
+.gt-rays{position:absolute;left:50%;top:58%;width:1100px;height:1100px;margin:-550px 0 0 -550px;pointer-events:none;opacity:.5;
+  background:repeating-conic-gradient(from 0deg,rgba(252,194,0,.10) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%);
+  animation:gtSpin 40s linear infinite}
+@keyframes gtSpin{to{transform:rotate(360deg)}}
 
-.gx-tray{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.6rem}
-.gx-slot{position:relative;display:flex;flex-direction:column;align-items:center;gap:.55rem;padding:1rem 0 .8rem;border-radius:18px;background:rgba(0,0,0,.28);border:1px dashed rgba(0,212,255,.22);transition:border-color .35s,background .35s,box-shadow .35s}
-.gx-slot em{font-style:normal;font:700 .62rem var(--font-head);letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);transition:color .3s}
-.gx-chip{position:relative;width:min(84px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#FFF1B8,#FCC200 40%,#c98d00 100%);box-shadow:inset 0 0 0 5px rgba(0,0,0,.12),inset 0 0 0 7px rgba(255,236,160,.6),0 12px 22px -8px rgba(0,0,0,.8);opacity:0;transform:translateY(-120px) rotate(-30deg) scale(.8)}
-.gx-chip::before{content:"";position:absolute;inset:12%;border-radius:50%;border:2px dashed rgba(90,60,0,.45)}
-.gx-chip b{position:relative;font-family:var(--font-display);font-weight:400;font-size:clamp(1rem,2.2vw,1.45rem);letter-spacing:.5px;color:#3b2700}
-.gx-slot.in{border-style:solid;border-color:rgba(0,212,255,.65);background:rgba(0,212,255,.07);box-shadow:0 0 30px -10px rgba(0,212,255,.7)}
-.gx-slot.in em{color:#bff3ff}
-.gx-slot.in .gx-chip{opacity:1;transform:none;transition:transform .62s cubic-bezier(.3,1.5,.5,1),opacity .2s}
-.gx-machine.out .gx-chip{opacity:0;transform:translateY(-40px) scale(.7);transition:transform .5s ease-in,opacity .45s}
-.gx-machine.out .gx-slot{border-color:rgba(0,212,255,.22);background:rgba(0,0,0,.28);box-shadow:none}
-.gx-sum{display:flex;justify-content:center;align-items:baseline;gap:.6rem;margin-top:1.3rem;font-size:.95rem;color:var(--text2)}
-.gx-sum b{font-family:var(--font-display);font-weight:400;font-size:1.5rem;letter-spacing:1px;color:var(--accent)}
+/* advent strip: Dec 1-25 */
+.gt-cal{position:relative;z-index:1;display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px;margin-bottom:1.4rem}
+.gt-day{position:relative;aspect-ratio:3/4;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-family:var(--font-display);font-size:1rem;line-height:1;color:rgba(255,255,255,.35)}
+.gt-day small{font-family:var(--font-head);font-size:.42rem;letter-spacing:1px;margin-top:2px;opacity:.7}
+.gt-day.past{color:rgba(252,194,0,.75);background:rgba(252,194,0,.06);border-color:rgba(252,194,0,.22)}
+.gt-day.past::after{content:'✓';position:absolute;right:2px;top:1px;font:700 .55rem/1 var(--font-head);color:var(--gold)}
+.gt-day.today{color:#1a1200;background:linear-gradient(180deg,#ffe27a,#f5a400);border-color:#fff2b8;box-shadow:0 0 0 2px rgba(252,194,0,.35),0 0 24px rgba(252,194,0,.6);animation:gtToday 1.6s ease-in-out infinite}
+.gt-day.today small{opacity:1}
+.gt-day.xmas{color:#fff;background:linear-gradient(180deg,#e0303c,#9a1018);border-color:rgba(255,255,255,.35)}
+@keyframes gtToday{50%{transform:translateY(-3px);box-shadow:0 0 0 2px rgba(252,194,0,.5),0 0 36px rgba(252,194,0,.85)}}
 
-.gx-enter{max-width:1100px;margin:0 auto 4rem;padding:0 2rem}
-.gx-h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem);letter-spacing:2px;color:#fff;margin:0 0 1.2rem}
-.gx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
-.gx-steps li{position:relative;padding:1.4rem 1.3rem;border-radius:18px;background:linear-gradient(160deg,rgba(0,212,255,.07),rgba(17,23,32,.96) 55%);border:1px solid rgba(0,212,255,.16);transition:border-color .3s,box-shadow .3s}
-.gx-steps li:hover{border-color:rgba(0,212,255,.45);box-shadow:0 20px 44px -26px rgba(0,212,255,.5)}
-.gx-steps i{display:grid;place-items:center;width:42px;height:42px;margin-bottom:.9rem;border-radius:12px;font:400 1.3rem/1 var(--font-display);font-style:normal;color:#00222c;background:var(--accent);box-shadow:0 0 22px -4px rgba(0,212,255,.8)}
-.gx-steps h3{margin:0 0 .35rem;font-family:var(--font-head);font-weight:800;font-size:1.02rem;color:#fff}
-.gx-steps p{margin:0;font-size:.88rem;line-height:1.55;color:var(--text2)}
-.gx-steps p b{color:#bff3ff}
-.gx-start{margin-bottom:3.5rem}
-.gx-btn{background:var(--accent)!important;color:#00222c!important}
+/* the press */
+.gt-machine{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.gt-slot{position:relative;z-index:3;width:min(560px,92%);height:54px;border-radius:16px 16px 10px 10px;display:flex;align-items:flex-end;justify-content:center;
+  background:linear-gradient(180deg,#3a2a12,#1d150a 60%,#120d06);border:1px solid rgba(252,194,0,.35);box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,220,140,.25)}
+.gt-slot span{position:absolute;top:10px;font:700 .58rem/1 var(--font-head);letter-spacing:3px;color:rgba(252,194,0,.75)}
+.gt-slot i{display:block;width:78%;height:10px;margin-bottom:9px;border-radius:6px;background:#000;box-shadow:inset 0 3px 6px rgba(0,0,0,.9),0 1px 0 rgba(255,220,140,.2)}
+.gt-chute{position:relative;z-index:2;width:min(500px,84%);height:280px;margin-top:-18px;overflow:hidden;perspective:1200px;padding-top:18px}
+.gt-ticket{position:relative;width:100%;height:240px;transform-style:preserve-3d;transform:translateY(-105%);will-change:transform}
+.gt-face{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:linear-gradient(115deg,#8a5a00 0%,#f7d36a 18%,#fff1b0 30%,#e7b02b 46%,#b07800 62%,#f3cf62 80%,#a06a00 100%);
+  box-shadow:0 26px 50px -20px rgba(0,0,0,.8),0 0 0 2px rgba(255,236,170,.55) inset,0 0 0 7px rgba(120,70,0,.35) inset;color:#3b2400}
+.gt-face::before,.gt-face::after{content:'';position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#0d121d;box-shadow:inset 0 0 0 2px rgba(120,70,0,.4)}
+.gt-face::before{left:-13px}.gt-face::after{right:-13px}
+.gt-foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 45%,transparent 60%);background-size:250% 100%;background-position:120% 0}
+.gt-ticket.shine .gt-foil{animation:gtFoil 1.2s ease-in-out}
+@keyframes gtFoil{from{background-position:120% 0}to{background-position:-60% 0}}
+.gt-front{display:flex}
+.gt-main{flex:1;padding:18px 22px;display:flex;flex-direction:column;border-right:2px dashed rgba(90,50,0,.45)}
+.gt-top{display:flex;justify-content:space-between;font:800 .66rem/1 var(--font-head);letter-spacing:3px}
+.gt-title{font-family:var(--font-display);font-size:4.1rem;line-height:.86;letter-spacing:2px;margin-top:14px;color:#4a2c00;text-shadow:0 1px 0 rgba(255,245,200,.7),0 -1px 0 rgba(90,50,0,.35)}
+.gt-sub{font:700 .6rem/1.3 var(--font-head);letter-spacing:2px;margin-top:10px}
+.gt-date{margin-top:auto;align-self:flex-start;font-family:var(--font-display);font-size:1.5rem;letter-spacing:2px;padding:2px 12px;border:2px solid rgba(74,44,0,.6);border-radius:8px;transform:rotate(-4deg)}
+.gt-stub{width:92px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0;font:800 .62rem/1 var(--font-head);letter-spacing:3px;writing-mode:vertical-rl}
+.gt-stub b{writing-mode:horizontal-tb;font-size:2rem;color:#c0141f;text-shadow:0 1px 0 rgba(255,240,200,.8)}
+.gt-back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.gt-back-k{font:800 .72rem/1 var(--font-head);letter-spacing:4px}
+.gt-reel{position:relative;height:96px;width:76%;margin:12px 0 10px;overflow:hidden;border-radius:12px;background:linear-gradient(180deg,#2a1700,#130a00 50%,#2a1700);box-shadow:inset 0 0 0 2px rgba(255,236,170,.4),inset 0 10px 18px rgba(0,0,0,.8),inset 0 -10px 18px rgba(0,0,0,.8)}
+.gt-strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+.gt-strip div{height:96px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:4rem;letter-spacing:2px;color:#ffe27a;text-shadow:0 0 18px rgba(252,194,0,.7),0 2px 0 #6a4000}
+.gt-reel.hit{animation:gtHit .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gtHit{30%{transform:scale(1.08)}}
+.gt-back-s{font:700 .55rem/1 var(--font-head);letter-spacing:1.5px;opacity:.75}
+.gt-range{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:min(500px,84%);margin:.2rem auto 0;font-family:var(--font-display);font-size:1.1rem;color:rgba(255,255,255,.6)}
+.gt-bar{position:relative;flex:1;height:8px;border-radius:6px;background:linear-gradient(90deg,rgba(252,194,0,.25),rgba(252,194,0,.9))}
+.gt-bar i{position:absolute;top:50%;left:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(252,194,0,.5),0 0 16px rgba(252,194,0,.9);transition:left .9s cubic-bezier(.2,1,.3,1)}
+.gt-confetti{position:absolute;z-index:4;width:8px;height:12px;pointer-events:none;border-radius:2px}
 
-.gx-machine{max-width:min(1040px,calc(100% - 2rem))}
-.gx-start{max-width:min(1100px,calc(100% - 2rem));margin-left:auto;margin-right:auto}
-@media(max-width:900px){
-  .gx-machine{margin:1rem 1rem 3rem;padding:1.4rem 1.1rem 1.2rem}
-  .gx-tray{grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem}
-  .gx-slot{padding:.6rem 0 .5rem;border-radius:12px}
-  .gx-slot em{font-size:0;letter-spacing:0}
-  .gx-slot em::after{content:attr(data-n);font-size:.6rem}
-  .gx-enter{padding:0 1.2rem}
-  .gx-steps{grid-template-columns:1fr}
-  .gx-hero .pg-strip{gap:.9rem;padding:.9rem 1rem}
+/* Christmas Day live roll on Kick */
+.gt-kick{display:flex;align-items:center;gap:1rem;margin-top:1rem;padding:1rem 1.2rem;border-radius:18px;text-decoration:none;color:#fff;
+  background:linear-gradient(90deg,rgba(83,252,24,.12),rgba(83,252,24,.03) 60%);border:1px solid rgba(83,252,24,.35);transition:transform .25s,box-shadow .25s}
+.gt-kick:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(83,252,24,.6)}
+.gt-kick-live{display:inline-flex;align-items:center;gap:6px;padding:.35rem .6rem;border-radius:8px;background:#53fc18;color:#0b0f17;font:800 .7rem/1 var(--font-head);letter-spacing:1.5px}
+.gt-kick-live i{width:7px;height:7px;border-radius:50%;background:#0b0f17;animation:gtBlink 1.2s steps(2) infinite}
+@keyframes gtBlink{50%{opacity:.2}}
+.gt-kick-t{flex:1;display:flex;flex-direction:column}
+.gt-kick-t b{font-family:var(--font-head);font-size:1rem}
+.gt-kick-t small{color:var(--muted);font-size:.82rem;margin-top:.15rem}
+.gt-kick-go{font:700 .85rem var(--font-head);color:#53fc18;white-space:nowrap}
+.gt-day.xmas{color:#0b0f17!important;background:linear-gradient(180deg,#7dff4a,#2ecc0a)!important;border-color:#c8ffb0!important}
+
+/* sections */
+.gt-sec{max-width:1040px;margin:0 auto 3.4rem;padding:0 1.2rem}
+.gt-h2{font-family:var(--font-display);font-size:2.6rem;letter-spacing:1px;margin:0 0 1.2rem}
+.gt-h2 small{font-family:var(--font-head);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);vertical-align:middle;margin-left:.4rem}
+.gt-perks{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.gt-perk{position:relative;padding:1.5rem 1.4rem;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);transition-delay:var(--d,0s)}
+.gt-perk h3{font-family:var(--font-head);font-size:1.05rem;margin:.7rem 0 .4rem}
+.gt-perk p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.55}
+.gt-perk p b{color:#fff}
+.gt-pi{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;font-size:1.6rem;background:rgba(252,194,0,.1);border:1px solid rgba(252,194,0,.28)}
+.gt-reqs{position:relative;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:1rem;align-items:stretch}
+.gt-req{display:flex;gap:.9rem;align-items:center;padding:1.1rem 1.2rem;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);transition:border-color .4s,background .4s}
+.gt-req b{display:block;font-family:var(--font-display);font-size:1.9rem;letter-spacing:1px;line-height:1;color:#fff}
+.gt-req span{display:block;font-size:.82rem;color:var(--muted);margin-top:.25rem;line-height:1.4}
+.gt-tick{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.2);transition:background .3s,border-color .3s,transform .4s cubic-bezier(.2,1.8,.4,1)}
+.gt-tick::after{content:'';position:absolute;left:10px;top:5px;width:8px;height:15px;border:solid #0b0f17;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .3s cubic-bezier(.2,1.8,.4,1) .1s}
+.gt-req.ok{border-color:rgba(252,194,0,.45);background:rgba(252,194,0,.06)}
+.gt-req.ok .gt-tick{background:var(--gold);border-color:var(--gold);transform:scale(1.12)}
+.gt-req.ok .gt-tick::after{transform:rotate(45deg) scale(1)}
+.gt-reqs.two{grid-template-columns:repeat(2,1fr) auto}
+.gt-note{margin:1rem 0 0;font-size:.86rem;color:var(--muted)}
+.gt-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:0 1.2rem;min-width:150px;border-radius:18px;border:1px dashed rgba(252,194,0,.3);opacity:.35;transition:opacity .4s,border-color .4s,box-shadow .4s}
+.gt-in b{font:800 .72rem/1.2 var(--font-head);letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);text-align:center}
+.gt-mini{width:70px;height:40px;border-radius:6px;background:linear-gradient(115deg,#8a5a00,#f7d36a 25%,#fff1b0 40%,#e7b02b 60%,#b07800);box-shadow:0 0 0 1px rgba(255,236,170,.6) inset;position:relative;transform:scale(.6) rotate(-8deg);transition:transform .5s cubic-bezier(.2,1.8,.4,1)}
+.gt-mini::after{content:'★';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#c0141f;font-size:1.1rem}
+.gt-in.on{opacity:1;border-style:solid;border-color:rgba(252,194,0,.6);box-shadow:0 0 30px -6px rgba(252,194,0,.5)}
+.gt-in.on .gt-mini{transform:scale(1) rotate(-8deg)}
+.gt-warn{margin:1rem 0 0;padding:.85rem 1.1rem;border-radius:14px;font-size:.86rem;color:#ffd9a0;background:rgba(255,170,60,.07);border:1px solid rgba(255,170,60,.22)}
+.gt-claim{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:none}
+.gt-claim li{display:flex;gap:.9rem;padding:1.3rem 1.2rem;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+.gt-claim i{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--font-display);font-size:1.4rem;color:#0b0f17;background:var(--gold)}
+.gt-claim h3{font-family:var(--font-head);font-size:1rem;margin:0 0 .3rem}
+.gt-claim p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.5}
+.gt-claim p b{color:#fff}
+
+@media (max-width:860px){
+  .gt-perks,.gt-claim{grid-template-columns:1fr}
+  .gt-reqs,.gt-reqs.two{grid-template-columns:1fr}
+  .gt-kick{flex-wrap:wrap}.gt-kick-go{width:100%}
+  .gt-in{flex-direction:row;padding:.9rem 1.2rem;min-width:0}
 }
-@media(max-width:520px){
-  .gx-hero .pg-strip{display:grid;grid-template-columns:1fr 1fr;row-gap:.8rem}
-  .gx-hero .pg-strip i{display:none}
-  .gx-chip::before{inset:10%;border-width:1px}
-  .gx-sum{flex-direction:column;align-items:center;gap:.1rem}
+@media (max-width:600px){
+  .gt-stage{padding:1.1rem .7rem 1.1rem;margin-top:1rem}
+  .gt-cal{grid-template-columns:repeat(13,minmax(0,1fr));gap:3px}
+  .gt-day{font-size:.8rem;aspect-ratio:1}
+  .gt-day small{display:none}
+  .gt-chute{width:94%;height:206px}
+  .gt-ticket{height:172px}
+  .gt-main{padding:12px 14px}
+  .gt-title{font-size:2.7rem;margin-top:8px}
+  .gt-sub{font-size:.46rem;letter-spacing:1px}
+  .gt-date{font-size:1.05rem}
+  .gt-stub{width:56px;padding:12px 0;font-size:.5rem}
+  .gt-stub b{font-size:1.4rem}
+  .gt-reel,.gt-strip div{height:70px}.gt-strip div{font-size:2.9rem}
+  .gt-slot{height:44px}.gt-slot span{font-size:.46rem;letter-spacing:2px;top:8px}
+  .gt-h2{font-size:2.1rem}
 }
-@media(prefers-reduced-motion:reduce){
-  .gx-chip{opacity:1;transform:none}
-  .gx-slot{border-style:solid;border-color:rgba(0,212,255,.5)}
-  .gx-beam{display:none}
-}
-@media(max-width:560px){.gx-start .pg-start-btns{width:100%;display:flex;flex-direction:column;gap:.6rem}.gx-start .pg-start-btns a{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.gt-rays,.gt-day.today{animation:none}.gt-ticket{transform:none}}
 
   </style>
 </head>
@@ -128,57 +201,96 @@
   <a href="https://discord.com/invite/jakethedegen" target="_blank" rel="noopener" style="--i:7"><span>Contact (Discord)</span></a>
 </div>
 
-<div class="page-hero gx-hero">
-  <div class="section-tag">Every single day</div>
-  <h1>$100 DAILY GIVEAWAY</h1>
-  <p>10 winners of $10, drawn from active players under code JAKE and paid out daily.</p>
+<div class="page-hero gt-hero">
+  <div class="section-tag">Xmas edition · 1 winner every day</div>
+  <h1>DAILY GOLDEN TICKET</h1>
+  <p>Every day until Christmas, one player wins a golden ticket. On Christmas Day every ticket is rolled <b>live on Jake&#39;s Kick</b> for a prize from <b>$100 up to $3,000</b>.</p>
   <div class="pg-strip">
-    <div class="pg-stat"><b>$100</b><span>Every day</span></div><i></i>
-    <div class="pg-stat"><b>10</b><span>Winners</span></div><i></i>
-    <div class="pg-stat"><b>$10</b><span>Each</span></div><i></i>
-    <div class="pg-stat"><b>$700</b><span>Every week</span></div>
+    <div class="pg-stat"><b>1</b><span>Winner every day</span></div><i></i>
+    <div class="pg-stat"><b>$10,300</b><span>Total prize pool</span></div><i></i>
+    <div class="pg-stat"><b>$3,000</b><span>Grand prize</span></div><i></i>
+    <div class="pg-stat"><b id="gtLeft">24</b><span id="gtLeftK">Draws left</span></div>
   </div>
   <button type="button" class="pg-code" onclick="pgCopy(this)" aria-label="Copy code JAKE"><span class="pg-code-k">Code</span><b>JAKE</b><span class="pg-code-c">Copy Code</span></button>
 </div>
 
-<section class="gx-machine jr-rv" id="gxMachine" aria-label="Today's draw: 10 winners of $10">
-  <div class="gx-beam" aria-hidden="true"></div>
-  <div class="gx-head">
-    <div class="gx-total"><span class="gx-total-k">Today's draw</span><b id="gxTotal">$100</b></div>
-    <div class="gx-status" id="gxStatus" aria-hidden="true"><i></i><span>Paid out daily</span></div>
+<!-- The ticket machine: today's ticket prints, flips and reveals its value -->
+<section class="gt-stage jr-rv" id="gtStage" aria-label="One golden ticket winner every day until Christmas. On Christmas Day the tickets are rolled live on Kick for prizes from $100 to $3,000.">
+  <div class="gt-rays" aria-hidden="true"></div>
+  <div class="gt-cal" id="gtCal" aria-hidden="true"></div>
+  <div class="gt-machine" aria-hidden="true">
+    <div class="gt-slot"><i></i><span>JAKE'S XMAS TICKET PRESS</span></div>
+    <div class="gt-chute">
+      <div class="gt-ticket" id="gtTicket">
+        <div class="gt-face gt-front">
+          <div class="gt-foil"></div>
+          <div class="gt-main">
+            <div class="gt-top"><span>ADMIT ONE</span><span class="gt-no" id="gtNo">No. 001</span></div>
+            <div class="gt-title">GOLDEN<br>TICKET</div>
+            <div class="gt-sub">JAKE'S CHRISTMAS DAILY GIVEAWAY</div>
+            <div class="gt-date" id="gtDate">DEC 1</div>
+          </div>
+          <div class="gt-stub"><span>XMAS</span><b>★</b><span>2026</span></div>
+        </div>
+        <div class="gt-face gt-back">
+          <div class="gt-foil"></div>
+          <div class="gt-back-k">XMAS DAY LIVE ROLL</div>
+          <div class="gt-reel"><div class="gt-strip" id="gtStrip"></div></div>
+          <div class="gt-back-s">Example roll · prizes from $100 to $3,000</div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="gx-tray" aria-hidden="true">
-    <div class="gx-slot"><div class="gx-chip"><b>$10</b></div><em>Winner 1</em></div>
-    <div class="gx-slot"><div class="gx-chip"><b>$10</b></div><em>Winner 2</em></div>
-    <div class="gx-slot"><div class="gx-chip"><b>$10</b></div><em>Winner 3</em></div>
-    <div class="gx-slot"><div class="gx-chip"><b>$10</b></div><em>Winner 4</em></div>
-    <div class="gx-slot"><div class="gx-chip"><b>$10</b></div><em>Winner 5</em></div>
-    <div class="gx-slot"><div class="gx-chip"><b>$10</b></div><em>Winner 6</em></div>
-    <div class="gx-slot"><div class="gx-chip"><b>$10</b></div><em>Winner 7</em></div>
-    <div class="gx-slot"><div class="gx-chip"><b>$10</b></div><em>Winner 8</em></div>
-    <div class="gx-slot"><div class="gx-chip"><b>$10</b></div><em>Winner 9</em></div>
-    <div class="gx-slot"><div class="gx-chip"><b>$10</b></div><em>Winner 10</em></div>
+  <div class="gt-range" aria-hidden="true">
+    <span>$100</span><div class="gt-bar"><i id="gtMark"></i></div><span>$3,000</span>
   </div>
-  <div class="gx-sum"><span>10 winners &times; $10</span><b>= $100 every day</b></div>
 </section>
 
-<section class="gx-enter" aria-labelledby="gxET">
-  <h2 id="gxET" class="gx-h2 jr-rv">How to enter</h2>
-  <ol class="gx-steps">
-    <li class="jr-rv jr-tilt"><i>1</i><h3>Play under code JAKE</h3><p>Play on Stake under code <b>JAKE</b>. Only active players are in the draw.</p></li>
-    <li class="jr-rv jr-tilt"><i>2</i><h3>Hold a giveaway role</h3><p>To keep it rewarding for the most active players, the giveaway roles have higher requirements. See <b>#100-daily-gw</b> in the Discord for the details.</p></li>
-    <li class="jr-rv jr-tilt"><i>3</i><h3>10 winners, every day</h3><p>Ten winners of $10 are drawn and paid out daily. You must be in the Discord to receive payouts.</p></li>
+<!-- How it works: daily winner -> golden ticket -> live roll on Christmas Day -->
+<section class="gt-sec">
+  <h2 class="gt-h2 jr-rv">How it works</h2>
+  <div class="gt-perks">
+    <div class="gt-perk jr-rv jr-tilt" style="--d:0s"><span class="gt-pi">🎟️</span><h3>1 winner every day</h3><p>Every day until Christmas, <b>one player wins a golden ticket</b>. Everyone with the Code Jake role is in every daily draw.</p></div>
+    <div class="gt-perk jr-rv jr-tilt" style="--d:.08s"><span class="gt-pi">🎰</span><h3>Rolled live on Christmas Day</h3><p>On <b>December 25th</b> every golden ticket is rolled <b>live on Jake&#39;s Kick channel</b> for one of the prizes in the pool.</p></div>
+    <div class="gt-perk jr-rv jr-tilt" style="--d:.16s"><span class="gt-pi">💰</span><h3>$100 up to $3,000</h3><p>The prize pool is about <b>$10,300</b>, from $100 up to the <b>$3,000 grand prize</b>. That&#39;s an average of about <b>$412</b> per ticket.</p></div>
+  </div>
+  <a class="gt-kick jr-rv" href="https://kick.com/itsjakeuwu" target="_blank" rel="noopener">
+    <span class="gt-kick-live"><i></i>LIVE</span>
+    <span class="gt-kick-t"><b>Christmas Day roll on Kick</b><small id="gtKickWhen">December 25th · kick.com/itsjakeuwu</small></span>
+    <span class="gt-kick-go">Follow on Kick →</span>
+  </a>
+</section>
+
+<!-- Requirements: three boxes that tick, then the ticket is yours -->
+<section class="gt-sec">
+  <h2 class="gt-h2 jr-rv">The only requirement <small>last 30 days</small></h2>
+  <div class="gt-reqs two" id="gtReqs">
+    <div class="gt-req"><i class="gt-tick"></i><div><b>Code JAKE</b><span>Play on Stake under code JAKE</span></div></div>
+    <div class="gt-req"><i class="gt-tick"></i><div><b>$10,000</b><span>Weighted wager in the last 30 days gets you the Code Jake role</span></div></div>
+    <div class="gt-in" id="gtIn"><span class="gt-mini" aria-hidden="true"></span><b>You&#39;re in every draw</b></div>
+  </div>
+  <p class="gt-note">All other giveaway roles have been removed, so everyone who enters is eligible.</p>
+  <p class="gt-warn">⚠️ Going 14 days or more without active gameplay may remove your role. You can get it back once you start wagering again.</p>
+</section>
+
+<!-- How to claim -->
+<section class="gt-sec">
+  <h2 class="gt-h2 jr-rv">How to claim</h2>
+  <ol class="gt-claim">
+    <li class="jr-rv"><i>1</i><div><h3>Open a support ticket</h3><p>In Jake&#39;s Discord, open a ticket in <b>#support-ticket</b>.</p></div></li>
+    <li class="jr-rv"><i>2</i><div><h3>Send your stats</h3><p>Attach an <b>unedited screenshot</b> of your emailed Stake statistics.</p></div></li>
+    <li class="jr-rv"><i>3</i><div><h3>Get the Code Jake role</h3><p>Once it&#39;s checked you&#39;re in every daily golden ticket draw until Christmas.</p></div></li>
   </ol>
 </section>
 
 <div class="pg-start gx-start">
   <div>
-    <div class="pg-tag">Want in?</div>
+    <div class="pg-tag">Want a golden ticket?</div>
     <h3>The draw runs in the Discord</h3>
-    <p>Sign up on Stake with code <b>JAKE</b>, join the Discord and check <b>#100-daily-gw</b>.</p>
+    <p>Play on Stake under code <b>JAKE</b>, join the Discord and open a <b>#support-ticket</b> to get the Code Jake role.</p>
   </div>
   <div class="pg-start-btns">
-    <a href="https://discord.com/invite/jakethedegen" target="_blank" rel="noopener" class="btn-primary gx-btn">Join Discord Giveaway</a>
+    <a href="https://discord.com/invite/jakethedegen" target="_blank" rel="noopener" class="btn-primary gx-btn">Join the Discord</a>
     <a href="bonuses.html" class="btn-ghost">See all bonuses</a>
   </div>
 </div>
@@ -198,7 +310,9 @@
         <a href="https://kick.com/itsjakeuwu" target="_blank" class="fs-kick" title="Kick"><svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" rx="40" fill="currentColor" style="color:#53FC18"/><path transform="translate(61,28) scale(0.82)" fill="#0a0d0e" d="M0 0h54v54h27v-27h27v-27h54v81h-27v27h-27v27h27v27h27v81h-54v-27h-27v-27h-27v54h-54Z"/></svg></a>
         <a href="https://www.youtube.com/@itsjakex" target="_blank" class="fs-youtube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color:#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
         <a href="https://www.youtube.com/@jakeplaysbj" target="_blank" class="fs-youtube" title="YouTube (BJ)"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color:#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a data-tg class="fs-telegram" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color:#29A9EB"><path d="M9.78 15.27l-.4 5.62c.57 0 .82-.25 1.12-.54l2.69-2.57 5.58 4.08c1.02.57 1.75.27 2.02-.94l3.66-17.15c.33-1.51-.54-2.1-1.53-1.73L1.4 9.76C-.07 10.33-.05 11.15 1.15 11.52l5.48 1.71L19.37 5.2c.6-.4 1.14-.18.69.22"/></svg></a>
       </div>
+      <a class="tg-note" data-tg>Not a fan of Discord? <b>Message me on Telegram!</b></a>
     </div>
     <div class="footer-col"><h4>Platform</h4><a href="index.html">Home</a><a href="leaderboard.html">Leaderboard</a><a href="rankrewards.html">Rank-Up Rewards</a><a href="lossback.html">Lossback</a><a href="free100.html">Free $100</a><a href="refer.html">Refer-a-Friend</a><a href="giveaway.html">Daily Giveaway</a><a href="bonuses.html">Bonuses</a><a href="rewards.html">Rewards Hub</a></div>
     <div class="footer-col"><h4>Legal</h4><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
@@ -267,54 +381,93 @@ function toggleMobile(){var m=document.getElementById('mobile-nav');var o=m.clas
 (function(){var b=document.getElementById('back-to-top');if(!b)return;var on=false;window.addEventListener('scroll',function(){var v=(document.documentElement.scrollTop||document.body.scrollTop)>400;if(v!==on){on=v;b.classList.toggle('visible',v);}},{passive:true});})();
 </script>
 <script>
+/* Xmas daily golden ticket: advent strip, ticket press, value reel, requirement ticks */
 (function(){
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var m = document.getElementById('gxMachine'); if(!m) return;
-  var slots = [].slice.call(m.querySelectorAll('.gx-slot'));
-  var total = document.getElementById('gxTotal'), status = document.getElementById('gxStatus').querySelector('span');
-  slots.forEach(function(s, i){ s.querySelector('em').setAttribute('data-n', '#' + (i + 1)); });
-  if(RM) return; /* static: all ten chips in place, $100 shown */
+  /* today in US Eastern, like the rest of the Christmas theme */
+  var p = new Date().toLocaleString('en-US', {timeZone:'America/New_York', month:'numeric', day:'numeric'}).split('/'), mon = +p[0], day = +p[1];
+  var today = mon === 12 ? Math.min(day, 26) : (mon === 1 ? 26 : 1);           // daily winners Dec 1-24, live roll on Dec 25
+  var left = Math.max(0, 24 - today + 1);
+  var leftEl = document.getElementById('gtLeft'), leftK = document.getElementById('gtLeftK');
+  if(leftEl){ if(left > 0){ leftEl.textContent = left; leftK.textContent = left === 1 ? 'Final draw today' : 'Draws left'; } else { leftEl.textContent = 'Dec 25'; leftK.textContent = today === 25 ? 'Live roll today on Kick' : 'Live roll on Kick'; } }
+  var kw = document.getElementById('gtKickWhen'); if(kw){ var dl = 25 - Math.min(today, 25); kw.textContent = dl > 1 ? 'December 25th, in ' + dl + ' days · kick.com/itsjakeuwu' : dl === 1 ? 'Tomorrow · kick.com/itsjakeuwu' : today === 25 ? 'Today · kick.com/itsjakeuwu' : 'December 25th · kick.com/itsjakeuwu'; }
 
-  var timers = [], running = false, shown = 0, cur = 0;
+  /* advent strip */
+  var cal = document.getElementById('gtCal');
+  if(cal){ var h = '';
+    for(var d = 1; d <= 25; d++){ var c = d < today ? 'past' : d === today ? 'today' : ''; if(d === 25 && d !== today) c += ' xmas';
+      h += '<div class="gt-day ' + c + '">' + d + '<small>' + (d === today ? (d === 25 ? 'LIVE' : 'TODAY') : d === 25 ? 'LIVE' : 'DEC') + '</small></div>'; }
+    cal.innerHTML = h; }
+  var shownDay = Math.min(today, 24);
+  var no = document.getElementById('gtNo'), dt = document.getElementById('gtDate');
+  if(no) no.textContent = 'No. ' + ('00' + shownDay).slice(-3);
+  if(dt) dt.textContent = 'DEC ' + shownDay;
+
+  /* requirement ticks */
+  var reqs = document.getElementById('gtReqs');
+  if(reqs){ var boxes = [].slice.call(reqs.querySelectorAll('.gt-req')), inn = document.getElementById('gtIn');
+    var tick = function(){ boxes.forEach(function(b, i){ setTimeout(function(){ b.classList.add('ok'); }, RM ? 0 : 350 + i*520); }); setTimeout(function(){ inn.classList.add('on'); }, RM ? 0 : 350 + boxes.length*520 + 200); };
+    var untick = function(){ boxes.forEach(function(b){ b.classList.remove('ok'); }); inn.classList.remove('on'); };
+    if('IntersectionObserver' in window && !RM){ new IntersectionObserver(function(es){ if(es[0].isIntersecting) tick(); else untick(); }, {threshold:.5}).observe(reqs); } else tick(); }
+
+  /* the press */
+  var stage = document.getElementById('gtStage'), tk = document.getElementById('gtTicket'), strip = document.getElementById('gtStrip'), mark = document.getElementById('gtMark');
+  if(!stage || !tk) return;
+  var VALUES = [100, 150, 200, 250, 300, 400, 500, 750, 1000, 1500, 2000, 2500, 3000];
+  var PICK = [100, 150, 200, 250, 300, 500, 750, 1000, 1500, 3000];                  /* example landings, mostly the smaller ones */
+  var PICK_W = [18, 14, 14, 12, 10, 10, 8, 7, 4, 3];
+  function pick(){ var t = 0, r, i; PICK_W.forEach(function(w){ t += w; }); r = Math.random()*t; for(i = 0; i < PICK.length; i++){ r -= PICK_W[i]; if(r <= 0) return PICK[i]; } return 100; }
+  var fmt = function(v){ return '$' + v.toLocaleString('en-US'); };
+  function setMark(v){ if(mark) mark.style.left = ((v - 100)/(3000 - 100)*100) + '%'; }
+  if(RM){ tk.style.transform = 'none'; strip.innerHTML = '<div>$100–$3K</div>'; setMark(3000); return; }
+
+  var timers = [], running = false, anims = [];
   function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
-  function clear(){ timers.forEach(clearTimeout); timers = []; }
-  function count(to){
-    var from = cur, t0 = performance.now();
-    (function f(t){
-      var k = Math.min(1, (t - t0) / 380); cur = from + (to - from) * k;
-      total.textContent = '$' + Math.round(cur);
-      if(k < 1) requestAnimationFrame(f);
-    })(t0);
+  function go(kf, o){ var a = tk.animate(kf, Object.assign({fill:'forwards'}, o)); anims.push(a); return a; }
+  function confetti(){
+    var r = stage.getBoundingClientRect(), t = tk.getBoundingClientRect(), cols = ['#fcc200', '#fff1b0', '#e0303c', '#ffffff', '#2bb36a'];
+    for(var i = 0; i < 46; i++){ var c = document.createElement('i'); c.className = 'gt-confetti'; c.style.background = cols[i % cols.length];
+      var x = t.left - r.left + t.width/2, y = t.top - r.top + t.height/2; c.style.left = x + 'px'; c.style.top = y + 'px'; stage.appendChild(c);
+      var ang = Math.random()*Math.PI*2, sp = 120 + Math.random()*260, dx = Math.cos(ang)*sp, dy = Math.sin(ang)*sp*.7 - 120;
+      c.animate([{transform:'translate(0,0) rotate(0)', opacity:1}, {transform:'translate(' + dx + 'px,' + (dy + 260) + 'px) rotate(' + (Math.random()*720 - 360) + 'deg)', opacity:0}],
+        {duration:1300 + Math.random()*700, easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish = (function(el){ return function(){ el.remove(); }; })(c); }
+    if(window.xmPuff){ window.xmPuff(t.left + t.width/2, t.top + 10, t.width*.8, 22); }
   }
-  function reset(){
-    m.classList.remove('out', 'paid'); slots.forEach(function(s){ s.classList.remove('in'); });
-    cur = 0; total.textContent = '$0'; status.textContent = 'Drawing winners';
-    m.style.setProperty('--gx-bx', '-200px');
+  function spinReel(v, ms){
+    var seq = [], n = 22;
+    for(var i = 0; i < n; i++) seq.push(VALUES[(Math.random()*VALUES.length) | 0]);
+    seq.push(v);
+    strip.innerHTML = seq.map(function(x){ return '<div>' + fmt(x) + '</div>'; }).join('');
+    var hgt = strip.firstChild.offsetHeight || 96;
+    strip.animate([{transform:'translateY(0)'}, {transform:'translateY(' + (-(seq.length - 1)*hgt - 18) + 'px)', offset:.9}, {transform:'translateY(' + (-(seq.length - 1)*hgt) + 'px)'}],
+      {duration:ms, easing:'cubic-bezier(.15,.6,.25,1)', fill:'forwards'});
   }
   function cycle(){
-    reset();
-    slots.forEach(function(s, i){
-      later(function(){
-        s.classList.add('in');
-        m.style.setProperty('--gx-bx', (s.offsetLeft + s.offsetWidth / 2 - 90) + 'px');
-        count((i + 1) * 10);
-      }, 500 + i * 430);
-    });
-    var end = 500 + slots.length * 430;
-    later(function(){ m.classList.add('paid'); status.textContent = 'Paid out daily'; m.style.setProperty('--gx-bx', '-200px'); }, end + 200);
-    later(function(){ m.classList.add('out'); }, end + 3400);
-    later(cycle, end + 4100);
+    anims.forEach(function(a){ try{ a.cancel(); }catch(e){} }); anims = [];
+    var v = pick();
+    strip.innerHTML = '<div>$?</div>';
+    /* 1) the press feeds the ticket out in little jolts */
+    go([{transform:'translateY(-105%)'}, {transform:'translateY(-70%)', offset:.25}, {transform:'translateY(-66%)', offset:.33}, {transform:'translateY(-35%)', offset:.58},
+        {transform:'translateY(-31%)', offset:.66}, {transform:'translateY(4%)', offset:.9}, {transform:'translateY(0)'}], {duration:1300, easing:'linear'});
+    later(function(){ tk.classList.remove('shine'); void tk.offsetWidth; tk.classList.add('shine'); }, 1350);
+    /* 2) flip it over */
+    later(function(){ go([{transform:'translateY(0) rotateY(0)'}, {transform:'translateY(-6%) rotateY(90deg) scale(1.04)', offset:.5}, {transform:'translateY(0) rotateY(180deg)'}], {duration:760, easing:'cubic-bezier(.5,0,.3,1)'}); }, 2200);
+    /* 3) the value reel spins and lands */
+    later(function(){ spinReel(v, 1900); }, 2900);
+    later(function(){ var r = tk.querySelector('.gt-reel'); r.classList.remove('hit'); void r.offsetWidth; r.classList.add('hit'); setMark(v); confetti(); tk.classList.remove('shine'); void tk.offsetWidth; tk.classList.add('shine'); }, 4800);
+    /* 4) back into the press, next ticket */
+    later(function(){ go([{transform:'translateY(0) rotateY(180deg)'}, {transform:'translateY(0) rotateY(360deg)', offset:.45}, {transform:'translateY(-105%) rotateY(360deg)'}], {duration:1100, easing:'cubic-bezier(.5,0,.6,1)'}); setMark(100); }, 7600);
+    later(cycle, 9000);
   }
   function start(){ if(running) return; running = true; cycle(); }
-  function stop(){ running = false; clear(); m.classList.remove('out'); m.classList.add('paid'); slots.forEach(function(s){ s.classList.add('in'); }); cur = 100; total.textContent = '$100'; status.textContent = 'Paid out daily'; }
-  stop();
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ es[0].isIntersecting && !document.hidden ? start() : stop(); }, { threshold: .3 }).observe(m);
-  }else start();
+  function stop(){ running = false; timers.forEach(clearTimeout); timers = []; }
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es[0].isIntersecting && !document.hidden ? start() : stop(); }, {threshold:.3}).observe(stage); }
+  else start();
   document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); });
 })();
 
 </script>
-<script src="motion.js?v=10"></script>
+<script src="motion.js?v=11"></script>
+<script src="christmas.js?v=8"></script>
 </body>
 </html>
