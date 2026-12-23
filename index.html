@@ -599,7 +599,7 @@ function initHomePodium(){
       '<div class="podium-body">'+
       (rank===1?'<div class="podium-crown">👑</div>':'')+
       '<div class="podium-rank">'+rank+'</div>'+
-      '<div class="podium-avatar">'+p.user.charAt(0).toUpperCase()+'</div>'+
+      '<div class="podium-avatar">'+(p.initial||p.user.charAt(0)).toUpperCase()+'</div>'+
       '<div class="podium-name">'+_maskUser(p.user)+'</div>'+
       '<div class="podium-wager">Wagered: '+_fmtShort(p.wagered)+'</div>'+
       '<div class="podium-prize">'+_homePrizeLabel(idx)+'</div>'+
@@ -637,7 +637,7 @@ function initHomePodium(){
   });
 }
 // Fetch live sheet data for homepage podium
-const HOME_SHEET_CSV='https://docs.google.com/spreadsheets/d/1SW5j8VUSEcbj2Te9naiFB_zQzpwyjWnsjKyMxcM5l90/export?format=csv&gid=235680015';
+const HOME_SHEET_CSV='/api/leaderboard?period=current';
 async function loadHomeLiveSheet(){
   try{
     const res=await fetch(HOME_SHEET_CSV);
@@ -671,6 +671,7 @@ async function loadHomeLiveSheet(){
       if(mon>-1){ const y=+m[3]<100?2000+(+m[3]):+m[3]; window._homeSheetStart=Date.UTC(y,mon,1); } }
     const live=rows.map((r,i)=>({
       user: r['user_name']||r['username']||r['user']||('Player '+(i+1)),
+      initial: r['initial']||'',
       wagered: parseFloat((r['wagered']||r['wager']||'0').replace(/[$,]/g,''))||0,
       rank: parseInt(r['rank'])||i+1,
     })).filter(r=>r.wagered>0).sort((a,b)=>a.rank-b.rank);
@@ -984,8 +985,8 @@ document.querySelectorAll('.card-rain').forEach(initCardRain);
     var countEl=document.getElementById('hlb-count');
     if(!bar||!countEl) return;
     // Fetch the leaderboard CSV and count rows to get live player count
-    fetch('https://docs.google.com/spreadsheets/d/1SW5j8VUSEcbj2Te9naiFB_zQzpwyjWnsjKyMxcM5l90/export?format=csv&gid=235680015')
-      .then(function(r){return r.text();})
+    fetch('/api/leaderboard?period=current')
+      .then(function(r){if(!r.ok) throw new Error('HTTP '+r.status);return r.text();})
       .then(function(csv){
         var rows=csv.trim().split('\n').length-1; // subtract header
         if(rows>0){
@@ -998,9 +999,8 @@ document.querySelectorAll('.card-rain').forEach(initCardRain);
           setTimeout(function(){bar.style.opacity='1';bar.style.transform='translateY(0)';},100);
         }
       }).catch(function(){
-        // On error just show 250+
-        countEl.textContent='250+';
-        bar.style.display='inline-flex';
+        // Data unavailable: leave the bar hidden
+        bar.style.display='none';
       });
   })();
   /* ─── 1. SCROLL PROGRESS BAR ─── */

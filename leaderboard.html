@@ -769,8 +769,8 @@
 </footer>
 
 <script>
-const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/1SW5j8VUSEcbj2Te9naiFB_zQzpwyjWnsjKyMxcM5l90/export?format=csv&gid=235680015';
-const SHEET_CSV_PREV = 'https://docs.google.com/spreadsheets/d/1SW5j8VUSEcbj2Te9naiFB_zQzpwyjWnsjKyMxcM5l90/export?format=csv&gid=1502602180';
+const SHEET_CSV = '/api/leaderboard?period=current';
+const SHEET_CSV_PREV = '/api/leaderboard?period=previous';
 const DISPLAY_ROWS = 110;
 /* Prize table from the November 2026 board onwards (set by Jake): cash only, no lossback for any place. */
 const _LB_PRIZES = [
@@ -925,7 +925,7 @@ function renderBoard(){
       '<div class="podium-slash"></div><div class="podium-body">'+
       (rank===1?'<div class="podium-crown">\u{1F451}</div>':'')+
       '<div class="podium-rank">'+rank+'</div>'+
-      '<div class="podium-avatar">'+p.user.charAt(0).toUpperCase()+'</div>'+
+      '<div class="podium-avatar">'+(p.initial||p.user.charAt(0)).toUpperCase()+'</div>'+
       '<div class="podium-name">'+maskUser(p.user)+'</div>'+
       '<div class="podium-wager">Wagered: <span class="pw-pill r'+rank+'">'+fmtShort(p.wagered)+'</span></div>'+
       '<div class="podium-prize">'+_getPrizeLabel(idx)+'</div>'+
@@ -979,7 +979,7 @@ function renderBoard(){
 
     tr.innerHTML=`
       <td><span class="lb-rank">#${rank}</span>${rankChgHtml}</td>
-      <td><div class="lb-userwrap"><div class="lb-avatar">${p.user.charAt(0).toUpperCase()}</div><span class="lb-user">${maskUser(p.user)}</span>${heatHtml}</div></td>
+      <td><div class="lb-userwrap"><div class="lb-avatar">${(p.initial||p.user.charAt(0)).toUpperCase()}</div><span class="lb-user">${maskUser(p.user)}</span>${heatHtml}</div></td>
       <td><div class="lb-wagered"><span class="lb-wagered-num" data-target="${p.wagered}">$0</span><div class="lb-bar"><div class="lb-bar-fill" data-pct="${(p.wagered/max*100).toFixed(1)}"></div></div></div></td>
       <td><span class="lb-prize">${prizeLabel}</span></td>`;
 
@@ -1054,6 +1054,11 @@ function parseCSV(raw){
   return out;
 }
 
+function _lbNotice(e,emptyMsg){
+  const m=e.message==='empty'?emptyMsg:'Standings are being updated. Please check back soon.';
+  document.getElementById('lb-body').innerHTML='<tr><td colspan="4" style="text-align:center;color:#cfd6e4;padding:2.5rem 1rem;">'+m+'</td></tr>';
+}
+
 async function loadLiveSheet(){
   try{
     const res=await fetch(SHEET_CSV);
@@ -1065,6 +1070,7 @@ async function loadLiveSheet(){
     _sheetStart=_sheetDate(rows[0]['start_date_utc']); updateCountdown();
     _liveData=rows.slice(0,DISPLAY_ROWS).map((r,i)=>({
       user: r['user_name']||r['username']||r['user']||('Player '+(i+1)),
+      initial: r['initial']||'',
       wagered: parseFloat((r['wagered']||r['wager']||'0').replace(/[$,]/g,''))||0,
       rank: parseInt(r['rank'])||i+1,
     })).filter(r=>r.wagered>0).sort((a,b)=>a.rank-b.rank);
@@ -1074,7 +1080,7 @@ async function loadLiveSheet(){
   }catch(e){
     console.error('Sheet error:',e.message);
 
-    document.getElementById('lb-body').innerHTML='<tr><td colspan="4" style="text-align:center;color:#ff6060;padding:2rem;">Failed: '+e.message+'</td></tr>';
+    if(_currentTab==='current') _lbNotice(e,'The new race has started. First standings will appear soon.');
   }
 }
 
@@ -1087,6 +1093,7 @@ async function loadPrevSheet(){
     if(!rows.length)throw new Error('empty');
     _prevData=rows.slice(0,DISPLAY_ROWS).map((r,i)=>({
       user: r['user_name']||r['username']||r['user']||('Player '+(i+1)),
+      initial: r['initial']||'',
       wagered: parseFloat((r['wagered']||r['wager']||'0').replace(/[$,]/g,''))||0,
       rank: parseInt(r['rank'])||i+1,
     })).filter(r=>r.wagered>0).sort((a,b)=>a.rank-b.rank);
@@ -1097,7 +1104,7 @@ async function loadPrevSheet(){
   }catch(e){
     console.error('Prev sheet error:',e.message);
 
-    document.getElementById('lb-body').innerHTML='<tr><td colspan="4" style="text-align:center;color:#ff6060;padding:2rem;">Failed to load previous month: '+e.message+'</td></tr>';
+    if(_currentTab==='previous') _lbNotice(e,'Last month\'s final standings will appear soon.');
   }
 }
 
