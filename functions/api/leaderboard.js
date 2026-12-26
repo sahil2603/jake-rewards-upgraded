@@ -18,6 +18,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   if (!env.STAKE_API_TOKEN) return fail(503, 'not_configured');
 
   const cache = caches.default;
+  let reason = 'recent_failure';
   const key = (kind) => new Request(`${url.origin}/api/leaderboard/__${kind}/${period}`);
 
   const hit = await cache.match(key('fresh'));
@@ -32,16 +33,17 @@ export async function onRequestGet({ request, env, waitUntil }) {
       ]));
       return toVisitor(csv);
     } catch (e) {
-      console.error('leaderboard:', e.message); // never contains the token
+      reason = e.message; // a short status only, never the token
+      console.error('leaderboard:', reason);
       waitUntil(cache.put(key('failed'), stored('1', RETRY)));
     }
   }
   const old = await cache.match(key('stale'));
-  return old ? toVisitor(await old.text()) : fail(502, 'unavailable');
+  return old ? toVisitor(await old.text()) : fail(503, 'unavailable', reason);
 }
 
 async function askStake(period, env) {
-  let status = 0;
+  let status = 0, kind = '';
   for (const limit of [1000, 110]) { // the docs give no maximum, so fall back if 1000 is refused
     const q = new URLSearchParams({ timePeriod: PERIODS[period], isStakeExclusive: 'false', limit: String(limit) });
     if (env.STAKE_CAMPAIGN_IDS) q.set('campaignIds', env.STAKE_CAMPAIGN_IDS); // optional filter
@@ -51,9 +53,11 @@ async function askStake(period, env) {
     });
     if (res.ok) return res.text();
     status = res.status;
+    const type = res.headers.get('content-type') || '';
+    kind = res.headers.get('cf-mitigated') ? '_challenge' : type.includes('html') ? '_blocked_page' : '_api';
     if (status !== 400) break;
   }
-  throw new Error(`Stake answered ${status}`);
+  throw new Error(`stake_${status}${kind}`);
 }
 
 export function convert(raw, period, now) {
@@ -103,5 +107,5 @@ function parseCsv(text) {
 const stored = (body, ttl) => new Response(body, { headers: { 'Cache-Control': `public, max-age=${ttl}` } });
 const toVisitor = (csv) => new Response(csv, { headers: {
   'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'public, max-age=60', 'X-Robots-Tag': 'noindex' } });
-const fail = (status, error) => new Response(JSON.stringify({ error }), { status, headers: {
+const fail = (status, error, reason) => new Response(JSON.stringify({ error, reason }), { status, headers: {
   'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
