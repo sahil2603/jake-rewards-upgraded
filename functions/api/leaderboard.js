@@ -48,13 +48,15 @@ async function askStake(period, env) {
     const q = new URLSearchParams({ timePeriod: PERIODS[period], isStakeExclusive: 'false', limit: String(limit) });
     if (env.STAKE_CAMPAIGN_IDS) q.set('campaignIds', env.STAKE_CAMPAIGN_IDS); // optional filter
     const res = await fetch(`${API}?${q}`, {
-      headers: { 'x-access-token': env.STAKE_API_TOKEN, Accept: 'text/csv' },
+      headers: { 'x-access-token': env.STAKE_API_TOKEN, Accept: 'text/csv',
+        'User-Agent': 'JakeRewards-Leaderboard/1.0 (+https://jakerewards.com)' }, // Workers send none by default
       signal: AbortSignal.timeout(12000),
     });
     if (res.ok) return res.text();
     status = res.status;
     const type = res.headers.get('content-type') || '';
     kind = res.headers.get('cf-mitigated') ? '_challenge' : type.includes('html') ? '_blocked_page' : '_api';
+    if (kind === '_blocked_page') kind += '_' + ((await res.text()).match(/<title>([^<]{0,80})|error code: \d+/i) || ['', 'untitled']).slice(-1)[0];
     if (status !== 400) break;
   }
   throw new Error(`stake_${status}${kind}`);
