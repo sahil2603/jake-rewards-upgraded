@@ -637,7 +637,7 @@ function initHomePodium(){
   });
 }
 // Fetch live sheet data for homepage podium
-const HOME_SHEET_CSV='/api/leaderboard?period=current';
+const HOME_SHEET_CSV='/data/leaderboard-current.csv';
 async function loadHomeLiveSheet(){
   try{
     const res=await fetch(HOME_SHEET_CSV);
@@ -985,7 +985,7 @@ document.querySelectorAll('.card-rain').forEach(initCardRain);
     var countEl=document.getElementById('hlb-count');
     if(!bar||!countEl) return;
     // Fetch the leaderboard CSV and count rows to get live player count
-    fetch('/api/leaderboard?period=current')
+    fetch('/data/leaderboard-current.csv')
       .then(function(r){if(!r.ok) throw new Error('HTTP '+r.status);return r.text();})
       .then(function(csv){
         var rows=csv.trim().split('\n').length-1; // subtract header

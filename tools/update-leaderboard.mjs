@@ -10,19 +10,25 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const token = (process.env.STAKE_API_TOKEN || '').trim();
 if (!token) { console.error('Secret STAKE_API_TOKEN is missing'); process.exit(1); }
 
+const PAGE = 1000, MAX_PAGES = 20;
 async function askStake(period) {
-  let why = '';
-  for (const limit of [1000, 110]) { // the docs give no maximum, so fall back if 1000 is refused
-    const q = new URLSearchParams({ timePeriod: PERIODS[period], isStakeExclusive: 'false', limit: String(limit) });
+  let all = '';
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const q = new URLSearchParams({ timePeriod: PERIODS[period], isStakeExclusive: 'false', limit: String(PAGE), offset: String(page * PAGE) });
     const res = await fetch(`${API}?${q}`, {
       headers: { 'x-access-token': token, Accept: 'text/csv', 'User-Agent': 'JakeRewards-Leaderboard/1.0 (+https://jakerewards.com)' },
       signal: AbortSignal.timeout(30000),
     });
-    if (res.ok) return res.text();
-    why = `HTTP ${res.status} ${(res.headers.get('content-type') || '').includes('html') ? '(block page)' : '(API answer)'}`;
-    if (res.status !== 400) break;
+    if (!res.ok) throw new Error(`HTTP ${res.status} ${(res.headers.get('content-type') || '').includes('html') ? '(block page)' : '(API answer)'}`);
+    const text = (await res.text()).trim(), cut = text.indexOf('\n');
+    if (!page) all = text; else if (cut > 0) all += text.slice(cut);
+    if (cut < 0 || text.split('\n').length - 1 < PAGE) break;
   }
-  throw new Error(why);
+  const table = parseCsv(all), head = table.shift() || [], i = head.indexOf('campaign_code'), w = head.findIndex((h) => h.startsWith('total_weighted_amount'));
+  const isJake = (r) => (r[i] || '').trim().toLowerCase() === 'jake', sum = (rs) => Math.round(rs.reduce((t, r) => t + (Number(r[w]) || 0), 0));
+  const top = table.slice().sort((x, y) => y[w] - x[w]).slice(0, 100);
+  console.log(`${period}: ${table.length} rows from ${new Set(table.map((r) => r[i])).size} campaigns; code jake has ${table.filter(isJake).length} rows, ${top.filter(isJake).length} of top 100, weighted ${sum(table.filter(isJake))} of ${sum(table)}; repeated names ${table.length - new Set(table.map((r) => r[1])).size}`);
+  return all;
 }
 
 function convert(raw, period, now) {
