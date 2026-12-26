@@ -769,8 +769,8 @@
 </footer>
 
 <script>
-const SHEET_CSV = '/data/leaderboard-current.csv';
-const SHEET_CSV_PREV = '/data/leaderboard-previous.csv';
+const SHEET_CSV = '/data/leaderboard-current.csv'+'?t='+Math.floor(Date.now()/18e5);
+const SHEET_CSV_PREV = '/data/leaderboard-previous.csv'+'?t='+Math.floor(Date.now()/18e5);
 const DISPLAY_ROWS = 110;
 /* Prize table from the November 2026 board onwards (set by Jake): cash only, no lossback for any place. */
 const _LB_PRIZES = [

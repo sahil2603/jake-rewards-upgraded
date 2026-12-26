@@ -25,9 +25,15 @@ async function askStake(period) {
     if (cut < 0 || text.split('\n').length - 1 < PAGE) break;
   }
   const table = parseCsv(all), head = table.shift() || [], i = head.indexOf('campaign_code'), w = head.findIndex((h) => h.startsWith('total_weighted_amount'));
-  const isJake = (r) => (r[i] || '').trim().toLowerCase() === 'jake', sum = (rs) => Math.round(rs.reduce((t, r) => t + (Number(r[w]) || 0), 0));
-  const top = table.slice().sort((x, y) => y[w] - x[w]).slice(0, 100);
-  console.log(`${period}: ${table.length} rows from ${new Set(table.map((r) => r[i])).size} campaigns; code jake has ${table.filter(isJake).length} rows, ${top.filter(isJake).length} of top 100, weighted ${sum(table.filter(isJake))} of ${sum(table)}; repeated names ${table.length - new Set(table.map((r) => r[1])).size}`);
+  /* log how players split across campaigns; codes without "jake" in them are not named in the public log */
+  const val = (r) => Number((r[w] || '').replace(/[$,]/g, '')) || 0, by = {}, others = [];
+  table.sort((x, y) => val(y) - val(x)).forEach((r, n) => {
+    let c = (r[i] || '').trim();
+    if (!/jake/i.test(c)) { if (!others.includes(c)) others.push(c); c = 'other' + (others.indexOf(c) + 1); }
+    const g = (by[c] ||= { players: 0, top100: 0, weighted: 0 });
+    if (val(r) > 0) { g.players++; g.weighted += val(r); if (n < 100) g.top100++; }
+  });
+  console.log(`${period}: campaigns ${Object.entries(by).map(([c, g]) => `[${c}: ${g.players} players, ${g.top100} of top 100, weighted ${Math.round(g.weighted)}]`).join(' ')}`);
   return all;
 }
 
