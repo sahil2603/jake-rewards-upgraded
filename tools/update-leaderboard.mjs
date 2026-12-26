@@ -5,17 +5,22 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 const API = 'https://api.stake.com/affiliate/leaderboard';
-const PERIODS = { current: 'currentMonth', previous: 'previousMonth' };
+const PERIODS = ['current', 'previous'];
+const shift = (ms, k) => { const d = new Date(ms); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + k, 1); };
+/* Ask for exact UTC months, so there is never doubt about which month the numbers belong to
+   (checked Dec 2026: identical to Stake's own currentMonth / previousMonth). */
+const startOf = (period, now) => shift(now, period === 'previous' ? -1 : 0);
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const token = (process.env.STAKE_API_TOKEN || '').trim();
 if (!token) { console.error('Secret STAKE_API_TOKEN is missing'); process.exit(1); }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PAGE = 1000, MAX_PAGES = 20;
-async function askStake(period) {
+async function askStake(period, now) {
+  const start = startOf(period, now), end = Math.min(now, shift(start, 1) - 1);
   let all = '', waits = 0;
   for (let page = 0; page < MAX_PAGES; page++) {
-    const q = new URLSearchParams({ timePeriod: PERIODS[period], isStakeExclusive: 'false', limit: String(PAGE), offset: String(page * PAGE) });
+    const q = new URLSearchParams({ timePeriod: 'customRange', startDate: String(start), endDate: String(end), isStakeExclusive: 'false', limit: String(PAGE), offset: String(page * PAGE) });
     const res = await fetch(`${API}?${q}`, {
       headers: { 'x-access-token': token, Accept: 'text/csv', 'User-Agent': 'JakeRewards-Leaderboard/1.0 (+https://jakerewards.com)' },
       signal: AbortSignal.timeout(30000),
@@ -52,23 +57,16 @@ function convert(raw, period, now) {
     .filter((r) => r.user && r.wagered > 0)
     .sort((a, b) => b.wagered - a.wagered); // the race is on weighted wager
 
-  /* Which month is this? Normally the current UTC month. Just after a rollover Stake may still be
-     serving data last refreshed before the 1st: that is the board that just ended. */
-  const n = new Date(now);
-  let month = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), 1);
-  const updated = Date.parse((iUpd >= 0 && table[0] && table[0][iUpd]) || '');
-  if (updated < month) month = shift(month, -1);
-  const start = period === 'previous' ? shift(month, -1) : month;
-
-  const out = ['user_name,initial,wagered,rank,start_date_utc,end_date_utc'];
+  const start = startOf(period, now);
+  const updated = (iUpd >= 0 && table[0] && table[0][iUpd]) || ''; // when Stake last refreshed its data
+  const out = ['user_name,initial,wagered,rank,start_date_utc,end_date_utc,updated'];
   rows.forEach((r, i) => {
     const name = r.user.replace(/[^\p{L}\p{N}_.\-]/gu, '');
-    out.push([mask(name), name.charAt(0), r.wagered.toFixed(2), i + 1, day(start), day(shift(start, 1))].join(','));
+    out.push([mask(name), name.charAt(0), r.wagered.toFixed(2), i + 1, day(start), day(shift(start, 1)), i ? '' : updated].join(','));
   });
   return out.join('\n');
 }
 
-const shift = (ms, k) => { const d = new Date(ms); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + k, 1); };
 const day = (ms) => { const d = new Date(ms); return `01-${MONTHS[d.getUTCMonth()]}-${String(d.getUTCFullYear()).slice(2)}`; };
 /* Jake's choice: show only the last 3 characters. The site also shows the first letter in the avatar,
    so short names show less, otherwise the whole name could be read. */
@@ -87,16 +85,16 @@ function parseCsv(text) {
 
 let failed = false;
 mkdirSync('data', { recursive: true });
-for (const period of Object.keys(PERIODS)) {
+const now = Date.now();
+for (const period of PERIODS) {
   const file = `data/leaderboard-${period}.csv`;
   try {
-    const next = convert(await askStake(period), period, Date.now()) + '\n';
+    const next = convert(await askStake(period, now), period, now) + '\n';
     const old = existsSync(file) ? readFileSync(file, 'utf8') : '';
     const players = next.trim().split('\n').length - 1;
     const month = (t) => (t.split('\n')[1] || '').split(',')[4];
-    const thisMonth = `01-${MONTHS[new Date().getUTCMonth()]}-${String(new Date().getUTCFullYear()).slice(2)}`;
     /* never wipe a good board because of one empty answer; an empty board is only normal in a new month */
-    if (!players && month(old) && (period === 'previous' || month(old) === thisMonth)) throw new Error('empty answer, kept the saved board');
+    if (!players && month(old) && (period === 'previous' || month(old) === day(startOf(period, now)))) throw new Error('empty answer, kept the saved board');
     if (next !== old) writeFileSync(file, next);
     console.log(`${period}: ${players} players, ${next !== old ? 'updated' : 'no change'}`);
   } catch (e) { failed = true; console.error(`${period}: failed, ${e.message}`); }

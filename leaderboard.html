@@ -837,6 +837,7 @@ function _prizeTable0(){
   }catch(e){ return _LB_PRIZES; }
 }
 let _liveData=null, _prevData=null, _liveMode=false, _prevMode=false, _lbObs=null, _currentTab='current';
+let _liveCount=0, _prevCount=0, _prevFinal=false;
 
 function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('open');}
 function fmtShort(n){if(n>=1e6)return '$'+(n/1e6).toFixed(2)+'M';if(n>=1e3)return '$'+(n/1e3).toFixed(1)+'K';return '$'+Math.round(n);}
@@ -1054,57 +1055,55 @@ function parseCSV(raw){
   return out;
 }
 
-function _lbNotice(e,emptyMsg){
-  const m=e.message==='empty'?emptyMsg:'Standings are being updated. Please check back soon.';
+/* Two files, one per UTC month. At noon Eastern on the last day the finished month moves to
+   "Previous Month" straight away, so each tab asks for the month it needs, whichever file holds it. */
+const _csvCache={};
+function _csvRows(url){
+  return _csvCache[url]||(_csvCache[url]=fetch(url).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).then(parseCSV)
+    .catch(function(e){ delete _csvCache[url]; console.error('Leaderboard:',e.message); return []; }));
+}
+async function _board(start,urls){
+  for(const u of urls){ const rows=await _csvRows(u); if(rows.length && _sheetDate(rows[0]['start_date_utc'])===start) return rows; }
+  return [];
+}
+function _toPlayers(rows){
+  return rows.slice(0,DISPLAY_ROWS).map((r,i)=>({
+    user: r['user_name']||('Player '+(i+1)),
+    initial: r['initial']||'',
+    wagered: parseFloat((r['wagered']||'0').replace(/[$,]/g,''))||0,
+    rank: parseInt(r['rank'])||i+1,
+  })).filter(r=>r.wagered>0).sort((a,b)=>a.rank-b.rank);
+}
+function _monthName(ms){ return new Date(ms).toLocaleString('en-US',{month:'long',timeZone:'UTC'}); }
+function _lbNotice(m){
   document.getElementById('lb-body').innerHTML='<tr><td colspan="4" style="text-align:center;color:#cfd6e4;padding:2.5rem 1rem;">'+m+'</td></tr>';
 }
 
 async function loadLiveSheet(){
-  try{
-    const res=await fetch(SHEET_CSV);
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    const text=await res.text();
-    const rows=parseCSV(text);
-    if(!rows.length)throw new Error('empty');
-    // Sheet columns: affiliate_name, campaign_code, user_name, wagered, rank, start_date_utc, end_date_utc
-    _sheetStart=_sheetDate(rows[0]['start_date_utc']); updateCountdown();
-    _liveData=rows.slice(0,DISPLAY_ROWS).map((r,i)=>({
-      user: r['user_name']||r['username']||r['user']||('Player '+(i+1)),
-      initial: r['initial']||'',
-      wagered: parseFloat((r['wagered']||r['wager']||'0').replace(/[$,]/g,''))||0,
-      rank: parseInt(r['rank'])||i+1,
-    })).filter(r=>r.wagered>0).sort((a,b)=>a.rank-b.rank);
-    _liveMode=true;
-    renderBoard();
-    document.getElementById('lb-playercount').textContent=rows.length+'+';
-  }catch(e){
-    console.error('Sheet error:',e.message);
-
-    if(_currentTab==='current') _lbNotice(e,'The new race has started. First standings will appear soon.');
-  }
+  const w=_raceWindow(), rows=await _board(w.start,[SHEET_CSV]);
+  if(w.start!==_raceWindow().start) return;
+  _liveCount=rows.length; _liveData=_toPlayers(rows); _liveMode=true;
+  if(_currentTab==='current') _showBoard();
 }
 
 async function loadPrevSheet(){
-  try{
-    const res=await fetch(SHEET_CSV_PREV);
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    const text=await res.text();
-    const rows=parseCSV(text);
-    if(!rows.length)throw new Error('empty');
-    _prevData=rows.slice(0,DISPLAY_ROWS).map((r,i)=>({
-      user: r['user_name']||r['username']||r['user']||('Player '+(i+1)),
-      initial: r['initial']||'',
-      wagered: parseFloat((r['wagered']||r['wager']||'0').replace(/[$,]/g,''))||0,
-      rank: parseInt(r['rank'])||i+1,
-    })).filter(r=>r.wagered>0).sort((a,b)=>a.rank-b.rank);
-    _prevMode=true;
+  const start=_prevStart(), rows=await _board(start,[SHEET_CSV_PREV,SHEET_CSV]);
+  if(start!==_prevStart()) return;
+  _prevCount=rows.length; _prevData=_toPlayers(rows); _prevMode=true;
+  /* final once Stake has refreshed after the month closed (00:00 UTC on the 1st), so the last day is in */
+  const closed=_nextMonth(start), upd=Date.parse((rows[0]||{})['updated']||'');
+  _prevFinal=rows.length>0 && (upd ? upd>=closed : Date.now()>closed+54*36e5);
+  if(_currentTab==='previous') _showBoard();
+}
 
-    renderBoard();
-    document.getElementById('lb-playercount').textContent=rows.length+'+';
-  }catch(e){
-    console.error('Prev sheet error:',e.message);
-
-    if(_currentTab==='previous') _lbNotice(e,'Last month\'s final standings will appear soon.');
+function _showBoard(){
+  const prev=_currentTab==='previous', data=prev?_prevData:_liveData, n=prev?_prevCount:_liveCount;
+  renderBoard(); updateCountdown();
+  document.getElementById('lb-playercount').textContent=n?n+'+':'—';
+  if(data && !data.length){
+    const s=_raceWindow().start, fresh=Date.now()<s+4*864e5;
+    _lbNotice(!prev && fresh ? 'Waiting for '+_monthName(s)+' wagers. The first standings will show here once the '+_monthName(s)+' 1 update is in.'
+      : 'Standings are being updated. Please check back soon.');
   }
 }
 
@@ -1119,7 +1118,6 @@ function switchTab(type,btn){
   const cta=document.getElementById('lb-countdown-cta');
   const countdownVal=document.getElementById('lb-countdown');
   if(type==='previous'){
-    if(label) label.textContent=Date.now()<_raceWindow().start+CONFIRM_MS ? 'Previous Month · final numbers being confirmed, can change for up to 48 hours' : 'Final Results — Previous Month';
     if(countdownVal) countdownVal.style.display='none';
     if(cta){ cta.textContent='View Current Leaderboard'; cta.href='#'; cta.onclick=function(e){e.preventDefault();document.querySelector('.lb-tab').click();}; }
   } else {
@@ -1129,10 +1127,11 @@ function switchTab(type,btn){
     if(cta){ cta.textContent='Claim Rewards'; cta.href='https://discord.com/invite/jakethedegen'; cta.target='_blank'; cta.onclick=null; }
   }
 
+  updateCountdown();
   if(type==='previous'&&!_prevMode){
     loadPrevSheet();
   } else {
-    renderBoard();
+    _showBoard();
   }
 }
 
@@ -1164,35 +1163,36 @@ function zonedWallTimeToUTC(year, month, day, hour, minute, timeZone){
 }
 
 /* ── When does the race end? ── Set by Jake (Dec 2026): 12:00 PM US Eastern on the LAST DAY of the month.
-   The month comes from the standings file (start_date_utc); if it can't be read, today's month is used.
-   Stake's own month is the UTC calendar month and counts whole days only, so the last day is always
-   counted in full. Once Stake rolls over, the finished board moves to "Previous Month" and keeps updating. */
-let _sheetStart=null; /* start of the board in Jake's live sheet (ms, UTC) */
+   At that moment the finished month moves to "Previous Month" and the next month's race takes its place.
+   Stake's own month is the UTC calendar month and counts whole days, so the last day is counted in full:
+   the previous board waits for Stake's next daily refresh and then shows as final. */
 function _sheetDate(v){ const m=String(v||'').match(/(\d{1,2})[-\/ ]([A-Za-z]{3})[A-Za-z]*[-\/ ](\d{2,4})/); if(!m) return null;
   const mon=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[2].toLowerCase()); if(mon<0) return null;
   const y=+m[3]<100?2000+(+m[3]):+m[3]; return Date.UTC(y,mon,1); }
-const CONFIRM_MS = 54*36e5; /* about 2 days after the month closes the old board is still "being confirmed" */
 function _monthEnd(start){ /* noon Eastern on the last day of the month that begins at `start` */
   const s=new Date(start), last=new Date(Date.UTC(s.getUTCFullYear(), s.getUTCMonth()+1, 0));
   return zonedWallTimeToUTC(last.getUTCFullYear(), last.getUTCMonth(), last.getUTCDate(), RESET_HOUR_ET, 0, RESET_ZONE).getTime();
 }
-function _raceWindow(){
+function _nextMonth(start){ const d=new Date(start); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth()+1, 1); }
+function _raceWindow(){ /* the race that is on now */
   const now=Date.now(), n=new Date(now);
   let start=Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), 1);
-  /* standings still on the month that just ended: stay on it (up to 5 days) until Stake rolls over */
-  if(_sheetStart!==null && _sheetStart<=now && now<_monthEnd(_sheetStart)+5*864e5) start=_sheetStart;
-  const end=_monthEnd(start);
-  return { start:start, end:end, finished:now>=end };
+  if(now>=_monthEnd(start)) start=_nextMonth(start);
+  return { start:start, end:_monthEnd(start) };
 }
+function _prevStart(){ const d=new Date(_raceWindow().start); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth()-1, 1); }
+let _shownRace=null;
 function updateCountdown(){
-  const now=new Date(), w=_raceWindow(), end=new Date(w.end);
-  const el=document.getElementById('lb-countdown'), lab=document.getElementById('lb-countdown-label');
-  if(w.finished){
-    if(_currentTab!=='previous'){ if(lab) lab.textContent='Race ended · final numbers being confirmed'; if(el) el.textContent='0d 0h 0m 0s'; }
-    return;
+  const w=_raceWindow(), lab=document.getElementById('lb-countdown-label');
+  if(_shownRace!==null && _shownRace!==w.start){ /* the race just ended while the page was open: swap the boards */
+    _liveMode=_prevMode=_prevFinal=false; _liveData=_prevData=null;
+    for(const k in _csvCache) delete _csvCache[k];
+    _shownRace=w.start; renderBoard(); loadLiveSheet(); if(_currentTab==='previous') loadPrevSheet();
   }
-  if(lab && _currentTab!=='previous') lab.textContent='Leaderboard Ends In';
-  const d=end-now;
+  _shownRace=w.start;
+  if(lab) lab.textContent=_currentTab!=='previous' ? 'Leaderboard Ends In'
+    : (_prevMode && !_prevFinal && _prevCount) ? _monthName(_prevStart())+' race ended · waiting for the last update' : 'Final Results — Previous Month';
+  const d=w.end-Date.now();
   const days=Math.floor(d/864e5), hrs=Math.floor((d%864e5)/36e5), mins=Math.floor((d%36e5)/6e4), secs=Math.floor((d%6e4)/1e3);
   document.getElementById('lb-countdown').textContent=`${days}d ${hrs}h ${mins}m ${secs}s`;
 }
@@ -1554,7 +1554,7 @@ scheduleUTCMidnightRefresh();
     try{
       var w = _raceWindow(), end = w.end, start = w.start, now = Math.min(Date.now(), w.end);
       var pct = Math.max(0, Math.min(1, (now - start) / (end - start)));
-      var days = Math.round((end - start) / 864e5), d = Math.min(days, Math.floor((now - start) / 864e5) + 1);
+      var days = Math.round((end - start) / 864e5), d = Math.max(1, Math.min(days, Math.floor((now - start) / 864e5) + 1));
       if(fill) fill.style.width = (pct * 100).toFixed(2) + '%';
       if(day) day.textContent = 'Day ' + d + ' of ' + days;
     }catch(e){ if(prog) prog.style.display = 'none'; }

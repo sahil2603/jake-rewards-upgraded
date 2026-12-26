@@ -296,7 +296,7 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
     <!-- Live player count bar -->
     <div class="hero-live-bar" id="hero-live-bar" style="display:none;">
       <span class="hlb-dot"></span>
-      <span class="hlb-text"><span id="hlb-count">250+</span> players competing this month</span>
+      <span class="hlb-text"><span id="hlb-count"></span> players competing this month</span>
       <span class="hlb-sep">·</span>
       <span class="hlb-sub">updated daily</span>
     </div>
@@ -637,10 +637,21 @@ function initHomePodium(){
   });
 }
 // Fetch live sheet data for homepage podium
+const HOME_PREV_CSV='/data/leaderboard-previous.csv'+'?t='+Math.floor(Date.now()/18e5);
 const HOME_SHEET_CSV='/data/leaderboard-current.csv'+'?t='+Math.floor(Date.now()/18e5);
+/* same rule as the leaderboard page: the race ends at noon US Eastern on the last day of the month */
+function _homeNoonET(ms){ const d=new Date(ms), g=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0,17);
+  const h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'}).format(g); return g-(h-12)*36e5; }
+function _homeRace(){ const n=new Date(); let s=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),1);
+  if(Date.now()>=_homeNoonET(s)) s=Date.UTC(n.getUTCFullYear(),n.getUTCMonth()+1,1); return s; }
 async function loadHomeLiveSheet(){
+  if(await _homeBoard(HOME_SHEET_CSV,false)) return;
+  /* the new race has no wagers yet: keep the finished month's top 3 up */
+  if(!await _homeBoard(HOME_PREV_CSV,true)) await _homeBoard(HOME_SHEET_CSV,true);
+}
+async function _homeBoard(csvUrl,wantPrev){
   try{
-    const res=await fetch(HOME_SHEET_CSV);
+    const res=await fetch(csvUrl);
     if(!res.ok) throw new Error('HTTP '+res.status);
     const raw=await res.text();
     // Strip \r, proper quoted CSV parser (handles "$850,246.60" in wagered column)
@@ -668,7 +679,8 @@ async function loadHomeLiveSheet(){
     // Exact sheet columns: affiliate_name | campaign_code | user_name | wagered | rank | start_date_utc | end_date_utc
     { const m=String((rows[0]||{})['start_date_utc']||'').match(/(\d{1,2})[-\/ ]([A-Za-z]{3})[A-Za-z]*[-\/ ](\d{2,4})/);
       const mon=m?['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[2].toLowerCase()):-1;
-      if(mon>-1){ const y=+m[3]<100?2000+(+m[3]):+m[3]; window._homeSheetStart=Date.UTC(y,mon,1); } }
+      if(mon>-1){ const y=+m[3]<100?2000+(+m[3]):+m[3]; const race=new Date(_homeRace());
+        if(Date.UTC(y,mon,1)!==Date.UTC(race.getUTCFullYear(),race.getUTCMonth()-(wantPrev?1:0),1)) return false; } }
     const live=rows.map((r,i)=>({
       user: r['user_name']||r['username']||r['user']||('Player '+(i+1)),
       initial: r['initial']||'',
@@ -677,12 +689,22 @@ async function loadHomeLiveSheet(){
     })).filter(r=>r.wagered>0).sort((a,b)=>a.rank-b.rank);
     if(live.length>0){
       window._homeLiveData=live;
-      if(window.jmRace) window.jmRace(live);
-      document.getElementById('home-podium').innerHTML='';
+      if(!wantPrev){
+        if(window.jmRace) window.jmRace(live);
+        const c=document.getElementById('hlb-count'), b=document.getElementById('hero-live-bar');
+        if(c&&b){ c.textContent=live.length; b.style.display='inline-flex'; }
+      }
+      const pod=document.getElementById('home-podium'); pod.innerHTML='';
+      let note=document.getElementById('home-podium-note');
+      if(wantPrev && !note){ note=document.createElement('p'); note.id='home-podium-note'; note.style.cssText='text-align:center;color:#cfd6e4;margin:0 0 1.5rem'; pod.parentNode.insertBefore(note,pod); }
+      if(note){ const r=new Date(_homeRace()), nm=function(k){ return new Date(Date.UTC(r.getUTCFullYear(),r.getUTCMonth()+k,1)).toLocaleString('en-US',{month:'long',timeZone:'UTC'}); };
+        note.textContent=wantPrev ? nm(-1)+' top 3. '+nm(0)+' standings start with the '+nm(0)+' 1 update.' : ''; }
       initHomePodium();
+      return true;
     }
+    return false;
   }catch(e){
-    console.warn('Home sheet load failed:',e.message);
+    console.warn('Home sheet load failed:',e.message); return false;
   }
 }
 // Load live sheet on page load
@@ -694,13 +716,7 @@ else{window.addEventListener('load',loadHomeLiveSheet,{once:true});}
   if(!track) return;
   const PRIZE=[20000,10000,5000,4000,3500,3000,2500,2250,2000,1650,1400,1300,1250,1125,1000];
   /* same rule as the leaderboard page: noon US Eastern on the last day of the month */
-  function raceEnd(){
-    const n=Date.now(), t=new Date(n), st=window._homeSheetStart;
-    const noonET=function(ms){ const d=new Date(ms), g=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0,17);
-      const h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'}).format(g); return g-(h-12)*36e5; };
-    if(st!=null && st<=n && n<noonET(st)+5*864e5) return noonET(st);
-    return noonET(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),1));
-  }
+  function raceEnd(){ return _homeNoonET(_homeRace()); }
   function raceTxt(){const d=raceEnd()-Date.now();if(d<=0)return 'Race ended · final numbers being confirmed';return 'Race ends in <span class="win-amt">'+Math.floor(d/864e5)+'d '+Math.floor(d%864e5/36e5)+'h '+Math.floor(d%36e5/6e4)+'m</span>';}
   const money=n=>'$'+Math.round(n).toLocaleString();
   const pill=(inner,cls)=>'<a class="win-pill '+(cls||'')+'" href="leaderboard.html">'+inner+'</a>';
@@ -981,30 +997,6 @@ document.querySelectorAll('.card-rain').forEach(initCardRain);
 <script>
 (function(){
 
-  /* ─── 0. LIVE PLAYER COUNT ─── */
-  (function(){
-    var bar=document.getElementById('hero-live-bar');
-    var countEl=document.getElementById('hlb-count');
-    if(!bar||!countEl) return;
-    // Fetch the leaderboard CSV and count rows to get live player count
-    fetch('/data/leaderboard-current.csv'+'?t='+Math.floor(Date.now()/18e5))
-      .then(function(r){if(!r.ok) throw new Error('HTTP '+r.status);return r.text();})
-      .then(function(csv){
-        var rows=csv.trim().split('\n').length-1; // subtract header
-        if(rows>0){
-          countEl.textContent=rows;
-          bar.style.display='inline-flex';
-          // Animate the count in
-          bar.style.opacity='0';
-          bar.style.transform='translateY(8px)';
-          bar.style.transition='opacity .5s ease,transform .5s ease';
-          setTimeout(function(){bar.style.opacity='1';bar.style.transform='translateY(0)';},100);
-        }
-      }).catch(function(){
-        // Data unavailable: leave the bar hidden
-        bar.style.display='none';
-      });
-  })();
   /* ─── 1. SCROLL PROGRESS BAR ─── */
   var bar = document.getElementById('scroll-bar');
   function updateBar(){
