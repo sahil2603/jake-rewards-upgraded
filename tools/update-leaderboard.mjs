@@ -10,18 +10,21 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const token = (process.env.STAKE_API_TOKEN || '').trim();
 if (!token) { console.error('Secret STAKE_API_TOKEN is missing'); process.exit(1); }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PAGE = 1000, MAX_PAGES = 20;
 async function askStake(period) {
-  let all = '';
+  let all = '', waits = 0;
   for (let page = 0; page < MAX_PAGES; page++) {
     const q = new URLSearchParams({ timePeriod: PERIODS[period], isStakeExclusive: 'false', limit: String(PAGE), offset: String(page * PAGE) });
     const res = await fetch(`${API}?${q}`, {
       headers: { 'x-access-token': token, Accept: 'text/csv', 'User-Agent': 'JakeRewards-Leaderboard/1.0 (+https://jakerewards.com)' },
       signal: AbortSignal.timeout(30000),
     });
+    if (res.status === 429 && waits++ < 6) { await sleep(30000); page--; continue; } // rate limit: wait, ask again
     if (!res.ok) throw new Error(`HTTP ${res.status} ${(res.headers.get('content-type') || '').includes('html') ? '(block page)' : '(API answer)'}`);
     const text = (await res.text()).trim(), cut = text.indexOf('\n');
     if (!page) all = text; else if (cut > 0) all += text.slice(cut);
+    await sleep(1500);
     if (cut < 0 || text.split('\n').length - 1 < PAGE) break;
   }
   const table = parseCsv(all), head = table.shift() || [], i = head.indexOf('campaign_code'), w = head.findIndex((h) => h.startsWith('total_weighted_amount'));

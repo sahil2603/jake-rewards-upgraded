@@ -1119,12 +1119,13 @@ function switchTab(type,btn){
   const cta=document.getElementById('lb-countdown-cta');
   const countdownVal=document.getElementById('lb-countdown');
   if(type==='previous'){
-    if(label) label.textContent='Final Results — Previous Month';
+    if(label) label.textContent=Date.now()<_raceWindow().start+CONFIRM_MS ? 'Previous Month · final numbers being confirmed, can change for up to 48 hours' : 'Final Results — Previous Month';
     if(countdownVal) countdownVal.style.display='none';
     if(cta){ cta.textContent='View Current Leaderboard'; cta.href='#'; cta.onclick=function(e){e.preventDefault();document.querySelector('.lb-tab').click();}; }
   } else {
     if(label) label.textContent='Leaderboard Ends In';
     if(countdownVal) countdownVal.style.display='';
+    updateCountdown();
     if(cta){ cta.textContent='Claim Rewards'; cta.href='https://discord.com/invite/jakethedegen'; cta.target='_blank'; cta.onclick=null; }
   }
 
@@ -1144,14 +1145,7 @@ window.addEventListener('pageshow',function(e){
   }
 });
 
-// (old note) Leaderboard used to reset at 10:00 AM EASTERN on the LAST DAY of each month; now see monthEndUTC. When it rolls,
-// Jake's sheet empties the current-month tab and moves its data to the past-month tab,
-// which the site's "Previous Month" view already reads.
-//
-// Eastern Time shifts with daylight saving (EDT = UTC-4 in summer, EST = UTC-5 in winter),
-// so we resolve the real UTC instant via the IANA zone rather than hardcoding an offset —
-// that keeps it at noon Eastern year-round instead of drifting an hour each November.
-const RESET_HOUR_ET = 10; // 10:00 AM
+const RESET_HOUR_ET = 12; // 12:00 PM (noon)
 const RESET_ZONE = 'America/New_York';
 
 // Given a wall-clock time in a named zone, return the matching UTC instant.
@@ -1169,43 +1163,32 @@ function zonedWallTimeToUTC(year, month, day, hour, minute, timeZone){
   return new Date(guess - (asZone - guess)); // subtract the zone's offset at that instant
 }
 
-/* ── When does the race end? Read it from Jake's sheet, no fixed dates in the code. ──
-   Every row of the live tab has start_date_utc (e.g. "01-Oct-26 12:00 am"). A race runs for that
-   calendar month in UTC, so it ends at 00:00 UTC on the 1st of the following month. 30/31-day
-   months, February and leap years all work out by themselves.
-   - Sheet still on the month that just ended -> "Race finished · final results coming soon",
-     however long Jake's team takes to roll the sheet over.
-   - Sheet moved on to the new month -> counts down to the end of that month straight away.
-   If the sheet can't be read, the current UTC calendar month is used. */
+/* ── When does the race end? ── Set by Jake (Dec 2026): 12:00 PM US Eastern on the LAST DAY of the month.
+   The month comes from the standings file (start_date_utc); if it can't be read, today's month is used.
+   Stake's own month is the UTC calendar month and counts whole days only, so the last day is always
+   counted in full. Once Stake rolls over, the finished board moves to "Previous Month" and keeps updating. */
 let _sheetStart=null; /* start of the board in Jake's live sheet (ms, UTC) */
 function _sheetDate(v){ const m=String(v||'').match(/(\d{1,2})[-\/ ]([A-Za-z]{3})[A-Za-z]*[-\/ ](\d{2,4})/); if(!m) return null;
   const mon=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[2].toLowerCase()); if(mon<0) return null;
   const y=+m[3]<100?2000+(+m[3]):+m[3]; return Date.UTC(y,mon,1); }
-/* the reset that happens in calendar month m: 00:00 UTC on the 1st */
-function monthEndUTC(yearRef, monthRef){ return new Date(Date.UTC(yearRef, monthRef, 1)); }
-function _raceWindow(){
-  const now=Date.now();
-  if(_sheetStart!==null){
-    const st=new Date(_sheetStart), end=Date.UTC(st.getUTCFullYear(), st.getUTCMonth()+1, 1);
-    /* sheet is for a month that's already over: race finished, waiting for the rollover
-       (after 5 days with no rollover, stop waiting and follow the calendar) */
-    if(now>=end && now<end+5*864e5) return { start:_sheetStart, end:end, finished:true };
-    if(now<end) return { start:_sheetStart, end:end, finished:false };
-  }
-  const n=new Date(now), start=Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), 1);
-  return { start:start, end:Date.UTC(n.getUTCFullYear(), n.getUTCMonth()+1, 1), finished:false };
+const CONFIRM_MS = 54*36e5; /* about 2 days after the month closes the old board is still "being confirmed" */
+function _monthEnd(start){ /* noon Eastern on the last day of the month that begins at `start` */
+  const s=new Date(start), last=new Date(Date.UTC(s.getUTCFullYear(), s.getUTCMonth()+1, 0));
+  return zonedWallTimeToUTC(last.getUTCFullYear(), last.getUTCMonth(), last.getUTCDate(), RESET_HOUR_ET, 0, RESET_ZONE).getTime();
 }
-function getNextReset(){
-  const w=_raceWindow();
-  /* once finished, "next" is the end of the new month (keeps Previous-Month prizes logic right) */
-  if(w.finished){ const e=new Date(w.end); return new Date(Date.UTC(e.getUTCFullYear(), e.getUTCMonth()+1, 1)); }
-  return new Date(w.end);
+function _raceWindow(){
+  const now=Date.now(), n=new Date(now);
+  let start=Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), 1);
+  /* standings still on the month that just ended: stay on it (up to 5 days) until Stake rolls over */
+  if(_sheetStart!==null && _sheetStart<=now && now<_monthEnd(_sheetStart)+5*864e5) start=_sheetStart;
+  const end=_monthEnd(start);
+  return { start:start, end:end, finished:now>=end };
 }
 function updateCountdown(){
   const now=new Date(), w=_raceWindow(), end=new Date(w.end);
   const el=document.getElementById('lb-countdown'), lab=document.getElementById('lb-countdown-label');
   if(w.finished){
-    if(_currentTab!=='previous'){ if(lab) lab.textContent='Race finished · final results coming soon'; if(el) el.textContent='0d 0h 0m 0s'; }
+    if(_currentTab!=='previous'){ if(lab) lab.textContent='Race ended · final numbers being confirmed'; if(el) el.textContent='0d 0h 0m 0s'; }
     return;
   }
   if(lab && _currentTab!=='previous') lab.textContent='Leaderboard Ends In';

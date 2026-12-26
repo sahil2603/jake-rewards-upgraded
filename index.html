@@ -693,13 +693,15 @@ else{window.addEventListener('load',loadHomeLiveSheet,{once:true});}
   const track=document.getElementById('wins-track');
   if(!track) return;
   const PRIZE=[20000,10000,5000,4000,3500,3000,2500,2250,2000,1650,1400,1300,1250,1125,1000];
-  /* same rule as the leaderboard page: the race is the calendar month (UTC) the sheet's start_date_utc is in */
+  /* same rule as the leaderboard page: noon US Eastern on the last day of the month */
   function raceEnd(){
-    const n=Date.now(), st=window._homeSheetStart;
-    if(st!=null){ const d=new Date(st), e=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1); if(n<e+5*864e5) return e; }
-    const t=new Date(n); return Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,1);
+    const n=Date.now(), t=new Date(n), st=window._homeSheetStart;
+    const noonET=function(ms){ const d=new Date(ms), g=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0,17);
+      const h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'}).format(g); return g-(h-12)*36e5; };
+    if(st!=null && st<=n && n<noonET(st)+5*864e5) return noonET(st);
+    return noonET(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),1));
   }
-  function raceTxt(){const d=raceEnd()-Date.now();if(d<=0)return 'Race finished · results coming soon';return 'Race ends in <span class="win-amt">'+Math.floor(d/864e5)+'d '+Math.floor(d%864e5/36e5)+'h '+Math.floor(d%36e5/6e4)+'m</span>';}
+  function raceTxt(){const d=raceEnd()-Date.now();if(d<=0)return 'Race ended · final numbers being confirmed';return 'Race ends in <span class="win-amt">'+Math.floor(d/864e5)+'d '+Math.floor(d%864e5/36e5)+'h '+Math.floor(d%36e5/6e4)+'m</span>';}
   const money=n=>'$'+Math.round(n).toLocaleString();
   const pill=(inner,cls)=>'<a class="win-pill '+(cls||'')+'" href="leaderboard.html">'+inner+'</a>';
   function build(data){

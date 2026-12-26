@@ -1,7 +1,8 @@
 name: Update leaderboard
 on:
   schedule:
-    - cron: '37 */3 * * *'   # every 3 hours (Stake refreshes its data once a day)
+    - cron: '37 */3 * * *'      # every 3 hours
+    - cron: '52 1,2,4,5 * * *'  # extra tries around Stake's daily refresh (about 01:25 UTC)
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,7 +11,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Get standings from Stake
