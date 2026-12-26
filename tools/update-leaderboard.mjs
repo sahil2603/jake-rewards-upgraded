@@ -67,8 +67,9 @@ function convert(raw, period, now) {
 
 const shift = (ms, k) => { const d = new Date(ms); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + k, 1); };
 const day = (ms) => { const d = new Date(ms); return `01-${MONTHS[d.getUTCMonth()]}-${String(d.getUTCFullYear()).slice(2)}`; };
-/* same style the site has always shown: first 5 characters hidden */
-const mask = (n) => (n.length <= 5 ? '*'.repeat(n.length || 5) : '*****' + n.slice(5));
+/* Jake's choice: show only the last 3 characters. The site also shows the first letter in the avatar,
+   so short names show less, otherwise the whole name could be read. */
+const mask = (n) => { const c = [...n]; return '*****' + c.slice(c.length - (c.length > 5 ? 3 : c.length > 3 ? 1 : 0)).join(''); };
 
 function parseCsv(text) {
   const rows = []; let row = [], cur = '', q = false;
