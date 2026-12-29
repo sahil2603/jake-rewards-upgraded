@@ -30,7 +30,8 @@ jobs:
           TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
         run: |
           set -u
-          stamp() { sed -n 2p data/leaderboard-current.csv | cut -d, -f7 | cut -c1-10; }
+          # newest date in either file: on the 1st the new month is still empty, only the finished month has numbers
+          stamp() { for f in current previous; do sed -n 2p data/leaderboard-$f.csv | cut -d, -f7 | cut -c1-10; done | sort | tail -1; }
           now=$(date -u +%s)
           target=$(date -u -d 'today 01:24' +%s)
           # started after 02:30 UTC: it belongs to tomorrow morning
