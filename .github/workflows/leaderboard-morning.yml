@@ -1,0 +1,63 @@
+name: Morning leaderboard (on time)
+# GitHub starts scheduled jobs late or skips them. So this one is asked for many times through the night;
+# the first that starts simply waits until Stake's daily refresh (about 01:23 UTC = 6:53 AM India),
+# then asks once a minute until the new numbers are there. leaderboard.yml stays as the backup.
+on:
+  schedule:
+    - cron: '41 20 * * *'
+    - cron: '11,41 21,22,23 * * *'
+    - cron: '11,41 0 * * *'
+    - cron: '11 1 * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Test only: wait 1 minute, ask Stake once, save nothing'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: leaderboard-morning
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for Stake's refresh, then save the new standings
+        env:
+          STAKE_API_TOKEN: ${{ secrets.STAKE_API_TOKEN }}
+          TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+        run: |
+          set -u
+          stamp() { sed -n 2p data/leaderboard-current.csv | cut -d, -f7 | cut -c1-10; }
+          now=$(date -u +%s)
+          target=$(date -u -d 'today 01:24' +%s)
+          # started after 02:30 UTC: it belongs to tomorrow morning
+          [ "$now" -gt $((target + 3960)) ] && target=$((target + 86400))
+          day=$(date -u -d "@$target" +%F)
+          if [ "$TEST" = "true" ]; then target=$((now + 60)); day=$(date -u +%F); fi
+          git pull -q --rebase origin main
+          if [ "$TEST" != "true" ] && [ "$(stamp)" = "$day" ]; then echo "Already have $day"; exit 0; fi
+          wait=$((target - now))
+          if [ "$wait" -gt 18600 ]; then echo "Too early to wait"; exit 0; fi
+          echo "Waiting $((wait > 0 ? wait / 60 : 0)) min for the $day refresh"
+          [ "$wait" -gt 0 ] && sleep "$wait"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in $(seq 1 30); do
+            git pull -q --rebase origin main || true
+            node tools/update-leaderboard.mjs || echo "Stake did not answer properly, will ask again"
+            echo "Try $try at $(date -u +%T) UTC: Stake's numbers are from $(stamp)"
+            if [ "$TEST" = "true" ]; then git diff --stat -- data; echo "Test only, nothing saved"; exit 0; fi
+            if [ "$(stamp)" = "$day" ]; then
+              git add data
+              git diff --cached --quiet && { echo "Already saved"; exit 0; }
+              git commit -q -m "Update leaderboard standings"
+              for p in 1 2 3; do git pull -q --rebase origin main && git push -q && { echo "Saved"; exit 0; }; sleep 5; done
+              echo "Could not save"; exit 1
+            fi
+            git checkout -q -- data
+            sleep 60
+          done
+          echo "No refresh yet; leaderboard.yml will pick it up"
