@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://jakerewards.com/share-85k-double.jpg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=30"/>
+  <link rel="stylesheet" href="style.css?v=31"/>
   <link rel="stylesheet" href="motion.css?v=21"/>
   <style>
     .hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.6rem;max-width:1040px;margin:0 auto;padding:2rem 2.5rem 6rem;}
@@ -395,12 +395,6 @@ document.querySelectorAll('.hub-card').forEach(el=>obs.observe(el));
 })();
 </script>
 <!-- Scroll progress bar -->
-<script>
-(function(){
-  var bar=document.getElementById('scroll-bar');
-  if(bar){window.addEventListener('scroll',function(){var s=document.documentElement.scrollTop||document.body.scrollTop;var t=(document.documentElement.scrollHeight-window.innerHeight)||1;bar.style.width=Math.min(100,(s/t)*100)+'%';},{passive:true});}
-})();
-</script>
 <!-- Mobile bottom nav -->
 <nav id="mobile-bottom-nav" aria-label="Quick links">
   <a href="index.html" class="mbn-item">
@@ -463,7 +457,7 @@ function rhCopy(btn){
   cards.forEach(function(c){ io.observe(c); });
 })();
 </script>
-<script src="motion.js?v=21"></script>
+<script src="motion.js?v=22"></script>
 <script>
 /* Rewards Hub scenes: rank carousel + gift that bursts open. Both stop when off screen. */
 (function(){

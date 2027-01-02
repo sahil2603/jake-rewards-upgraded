@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://jakerewards.com/share-85k-double.jpg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=30"/>
+  <link rel="stylesheet" href="style.css?v=31"/>
   <link rel="stylesheet" href="motion.css?v=21"/>
   <style>
     .bonus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,420px));justify-content:center;gap:1.5rem;max-width:1400px;margin:0 auto;padding:2rem 2.5rem 6rem;}
@@ -396,12 +396,6 @@ watchCard('.bonus-card:not(.giveaway):not(.deposit-match)','help-coins',['rgba(1
 })();
 </script>
 <!-- Scroll progress bar -->
-<script>
-(function(){
-  var bar=document.getElementById('scroll-bar');
-  if(bar){window.addEventListener('scroll',function(){var s=document.documentElement.scrollTop||document.body.scrollTop;var t=(document.documentElement.scrollHeight-window.innerHeight)||1;bar.style.width=Math.min(100,(s/t)*100)+'%';},{passive:true});}
-})();
-</script>
 <!-- Mobile bottom nav -->
 <nav id="mobile-bottom-nav" aria-label="Quick links">
   <a href="index.html" class="mbn-item">
@@ -449,6 +443,6 @@ watchCard('.bonus-card:not(.giveaway):not(.deposit-match)','help-coins',['rgba(1
   }
 })();
 </script>
-<script src="motion.js?v=21"></script>
+<script src="motion.js?v=22"></script>
 </body>
 </html>

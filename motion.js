@@ -259,12 +259,17 @@
 
   /* reading progress bar on pages that didn't have one */
   var sbar = document.getElementById('scroll-bar');
-  if(!sbar){ sbar = document.createElement('div'); sbar.id = 'scroll-bar'; sbar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#a966ff,#ac84ff,#00d4ff);z-index:9999;box-shadow:0 0 10px rgba(169,102,255,.6);pointer-events:none'; document.body.appendChild(sbar); sbar._jm = 1; }
+  if(!sbar){ sbar = document.createElement('div'); sbar.id = 'scroll-bar'; sbar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 0;background:linear-gradient(90deg,#a966ff,#ac84ff,#00d4ff);z-index:9999;box-shadow:0 0 10px rgba(169,102,255,.6);pointer-events:none'; document.body.appendChild(sbar); sbar._jm = 1; }
 
   /* ---------- 4 + 6. one scroll/animation loop ---------- */
   var nav = document.querySelector('.nav');
   var mob = document.getElementById('mobile-nav');
   var pars = [].slice.call(document.querySelectorAll('[data-jm-par]'));
+  /* page height is measured only when it changes, not on every scroll step */
+  var pageH = 0, barV = -1;
+  function measure(){ pageH = document.documentElement.scrollHeight; }
+  measure(); addEventListener('load', measure); addEventListener('resize', measure);
+  if('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
   var lastY = window.scrollY, vel = 0, skew = 0, navY = 0, acc = 0;
   function tick(t){
     requestAnimationFrame(tick);
@@ -274,6 +279,7 @@
     vel += (dy - vel) * 0.2;
     var vh = window.innerHeight;
 
+    if(sbar){ var bv = Math.max(0, Math.min(1, y / ((pageH - vh) || 1))); if(Math.abs(bv - barV) > 0.0004){ barV = bv; sbar.style.transform = 'scaleX(' + bv.toFixed(4) + ')'; } }
     if(nav){
       nav.classList.toggle('jm-scrolled', y > 24);
       var open = mob && mob.classList.contains('open');
@@ -284,7 +290,6 @@
     if(RM) return;
     if(Math.abs(dy) > 0.05 || !tick.i){
       tick.i = 1;
-      if(sbar && sbar._jm){ var tot = (document.documentElement.scrollHeight - vh) || 1; sbar.style.width = Math.min(100, y / tot * 100) + '%'; }
       pars.forEach(function(el){ if(y < vh * 1.5) el.style.translate = '0 ' + (y * parseFloat(el.getAttribute('data-jm-par'))).toFixed(1) + 'px'; });
       /* hero text stays fully visible while scrolling (the code card must always be readable); only the background moves */
       if(heroCards && y < vh * 1.3) heroCards.style.translate = '0 ' + (y * -0.12).toFixed(1) + 'px';

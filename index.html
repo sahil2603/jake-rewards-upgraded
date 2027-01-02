@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/></noscript>
-  <link rel="stylesheet" href="style.css?v=30"/>
+  <link rel="stylesheet" href="style.css?v=31"/>
   <link rel="stylesheet" href="motion.css?v=21"/>
   <link rel="stylesheet" href="podium.css?v=10"/>
 <style>
@@ -333,7 +333,7 @@ try{var s=sessionStorage,t=+s.getItem('jmTr');s.removeItem('jmTr');
 if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=function(){if(!o){o=1;requestAnimationFrame(function(){requestAnimationFrame(w.jmWheel.open);});setTimeout(function(){if(r.contains('jm-shut'))w.jmWheel.open();},200);}};d.addEventListener('DOMContentLoaded',go);setTimeout(go,700);}}catch(e){}
 })(document,window);</script>
 <!-- Scroll progress bar -->
-<div id="scroll-bar" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--gold),#ac84ff,var(--accent));z-index:9999;transition:width .1s linear;box-shadow:0 0 10px rgba(169,102,255,0.6);pointer-events:none;"></div>
+<div id="scroll-bar"></div>
 
 <!-- NAV -->
 <nav class="nav">
@@ -540,9 +540,9 @@ if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=f
         <div class="wl-amb" aria-hidden="true"></div>
         <div class="stream-frame">
           
-          <iframe class="stream-iframe" src="https://player.kick.com/itsjakeuwu"
+          <iframe class="stream-iframe" data-src="https://player.kick.com/itsjakeuwu"
             allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-            allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
             title="Jake live on Kick"></iframe>
         </div>
       </div>
@@ -559,6 +559,16 @@ if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=f
     </div>
   </div>
 </section>
+<script>
+/* Kick's player is heavy: load it when the stream is near AND the page has stopped scrolling, so it never stutters a scroll */
+(function(){
+  var f=document.querySelector('.stream-iframe'), near=false, q=0; if(!f) return;
+  function go(){ if(!f.src && near){ f.src=f.getAttribute('data-src'); removeEventListener('scroll',ask); io&&io.disconnect(); } }
+  function ask(){ clearTimeout(q); if(near) q=setTimeout(go,350); }
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(e){ near=e[0].isIntersecting; ask(); },{rootMargin:'300px 0px'}):null;
+  if(io){ io.observe(f); addEventListener('scroll',ask,{passive:true}); } else { near=true; go(); }
+})();
+</script>
 
 <!-- LAST MONTH'S WINNERS (real leaderboard data) -->
 <section class="lb-preview-section" id="winners">
@@ -927,6 +937,7 @@ function drawStormFrame(now){
 
 let _bgLast=0;
 function bgLoop(now){
+  if(window.JM_STORM) return; /* the wheel is the background now */
   requestAnimationFrame(bgLoop);
   if(now-_bgLast<25) return; // cap ~40fps to leave headroom for UI
   _bgLast=now;
@@ -1047,7 +1058,7 @@ document.querySelectorAll('.card-rain').forEach(initCardRain);
     var total    = (document.documentElement.scrollHeight - window.innerHeight) || 1;
     bar.style.width = Math.min(100,(scrolled/total)*100)+'%';
   }
-  window.addEventListener('scroll', updateBar, {passive:true});
+  /* the bar is moved by motion.js */
 
   /* ─── 2. STAT COUNTER ANIMATION ─── */
   function animateCounter(el){
@@ -1243,6 +1254,6 @@ document.querySelectorAll('.card-rain').forEach(initCardRain);
 </script>
 <script>window.JM_STORM=true;</script>
 <script src="roulette.js?v=3"></script>
-<script src="motion.js?v=21"></script>
+<script src="motion.js?v=22"></script>
 </body>
 </html>
