@@ -1,0 +1,67 @@
+/* Crystal podium, shared by the home page and the leaderboard.
+   One wide scene (island + sky) with every block and trophy as its own layer, so each can move. All sizes are % of the scene. */
+.pd{position:relative;max-width:920px;margin:0 auto;isolation:isolate}
+.pd-scene{position:relative;left:50%;width:min(1300px,142%,98vw);aspect-ratio:1672/941;transform:translateX(-50%);margin:-10px 0 -34px;container-type:inline-size}
+.pd-l{position:absolute;inset:0;will-change:transform;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pd-l>img{position:absolute;display:block;max-width:none}
+.pd-isl{opacity:0}.pd-isl>img{inset:0;width:100%;height:100%}
+.pd.on .pd-isl{animation:pdIsl 1.2s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes pdIsl{from{opacity:0;translate:0 7%;filter:brightness(2.2)}to{opacity:1;translate:0 0;filter:none}}
+.pd-hov{position:absolute;inset:0;animation:pdHov 8s ease-in-out infinite}@keyframes pdHov{50%{transform:translateY(.9cqw)}}
+/* light show */
+.pd-beam{position:absolute;top:-4%;width:36%;height:70%;opacity:0;transform-origin:50% 0;background:conic-gradient(from 164deg at 50% 0,transparent,rgba(200,160,255,.40) 16deg,transparent 32deg);-webkit-mask:linear-gradient(transparent,#000 22%,transparent 96%);mask:linear-gradient(transparent,#000 22%,transparent 96%);transition:opacity .9s 1.2s}
+.pd-beam.l{left:14%;transform:rotate(-20deg)}.pd-beam.r{right:14%;transform:rotate(20deg)}
+.pd.on .pd-beam{opacity:1}
+.pd.on .pd-beam.l{animation:pdBeamL 7s ease-in-out 2s infinite}.pd.on .pd-beam.r{animation:pdBeamR 7s ease-in-out 2s infinite}
+@keyframes pdBeamL{50%{transform:rotate(-6deg)}}@keyframes pdBeamR{50%{transform:rotate(6deg)}}
+/* one place = block + ring. --d is when it arrives */
+.pd-p{position:absolute;inset:0;--c:215,205,255}.pd-p.g{--c:255,190,40;--d:1.7s;z-index:3}.pd-p.s{--d:1.2s}.pd-p.b{--c:255,140,90;--d:.7s}
+.pd-bk{position:absolute;opacity:0;clip-path:inset(100% -4% 0 -4%);-webkit-tap-highlight-color:transparent}
+.pd-bk img{width:100%;height:100%;display:block}
+.g .pd-bk{left:38.397%;top:35.282%;width:23.026%;height:26.567%}.s .pd-bk{left:20.395%;top:41.126%;width:19.258%;height:20.298%}.b .pd-bk{left:59.928%;top:44.421%;width:19.557%;height:17.216%}
+.pd.on .pd-bk{animation:pdRise .85s cubic-bezier(.3,.7,.2,1) var(--d) forwards}
+@keyframes pdRise{0%{opacity:1;clip-path:inset(100% -4% 0 -4%);filter:brightness(3.2)}60%{filter:brightness(2.2)}100%{opacity:1;clip-path:inset(-40% -40% -40% -40%);filter:brightness(1) drop-shadow(0 0 1.1cqw rgba(var(--c),.45))}}
+/* bright line that draws the block upwards */
+.pd-bk::before{content:"";position:absolute;left:-3%;right:-3%;bottom:0;height:5px;border-radius:9px;background:#fff;box-shadow:0 0 18px 6px rgba(var(--c),1);opacity:0;z-index:2}
+.pd.on .pd-bk::before{animation:pdScan .85s cubic-bezier(.3,.7,.2,1) var(--d)}@keyframes pdScan{0%{bottom:0;opacity:1}85%{opacity:1}100%{bottom:100%;opacity:0}}
+/* shine that crosses the crystal now and then */
+.pd-sh{position:absolute;inset:0;overflow:hidden;-webkit-mask:var(--m) center/100% 100%;mask:var(--m) center/100% 100%}
+.pd-sh u{position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(108deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-110%)}
+.pd.on .pd-sh u{animation:pdShine 6.5s ease-in-out calc(var(--d) + 2.2s) infinite}@keyframes pdShine{0%{transform:translateX(-110%)}26%,100%{transform:translateX(180%)}}
+/* star of light at the foot of each block, breathing */
+.pd-star{position:absolute;width:15%;aspect-ratio:2.6;translate:-50% -50%;opacity:0;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(var(--c),.55) 30%,transparent);mix-blend-mode:screen}
+.g .pd-star{left:49.9%;top:60.6%;width:19%}.s .pd-star{left:30.4%;top:60.4%}.b .pd-star{left:69.4%;top:60.6%}
+.pd.on .pd-star{animation:pdStar 3.4s ease-in-out var(--d) infinite}@keyframes pdStar{0%,100%{opacity:.18;scale:.8}50%{opacity:.75;scale:1.1}}
+/* trophy standing on its block */
+.pd-tro{position:absolute;opacity:0;transform-origin:50% 100%}
+.g .pd-tro{left:42.7%;top:12.9%;width:14.4%;height:25.6%}.s .pd-tro{left:25.13%;top:23.7%;width:11.4%;height:20.3%}.b .pd-tro{left:63.8%;top:27.7%;width:11%;height:19.5%}
+.pd-tro img{position:relative;z-index:1;width:100%;height:100%;display:block;filter:drop-shadow(0 0 1.1cqw rgba(var(--c),.5))}
+.pd.on .pd-tro{animation:pdLand .95s cubic-bezier(.3,.6,.3,1) calc(var(--d) + .6s) forwards}
+@keyframes pdLand{0%{opacity:0;transform:translateY(-110%) perspective(60cqw) rotateY(-540deg) scale(.7)}25%{opacity:1}68%{transform:perspective(60cqw) rotateY(0) scale(1.06,.9)}84%{transform:scale(.97,1.05)}100%{opacity:1;transform:none}}
+.pd.on .pd-tro img{animation:pdTurn 6s ease-in-out calc(var(--d) + 2s) infinite}@keyframes pdTurn{0%,100%{transform:perspective(500px) rotateY(-15deg)}50%{transform:perspective(500px) rotateY(15deg)}}
+/* soft light where it stands, and a ring of light on landing */
+.pd-tro::before,.pd-tro::after{content:"";position:absolute;left:50%;bottom:-3%;width:78%;aspect-ratio:4.2;translate:-50% 0;border-radius:50%}
+.pd-tro::before{background:radial-gradient(closest-side,rgba(var(--c),.85),transparent)}
+.pd-tro::after{border:2px solid rgb(var(--c));opacity:0}.pd.on .pd-tro::after{animation:pdWave .9s ease-out calc(var(--d) + 1.22s)}@keyframes pdWave{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(2)}}
+/* words on the glass */
+.pd-t{position:absolute;opacity:0;text-align:center;color:#fff;transition:opacity .6s calc(var(--d) + 1s);display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;background:none;padding:0;font:inherit;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.6)}
+.pd.on .pd-t{opacity:1}
+.g .pd-t{left:41.6%;top:41.6%;width:16.6%;height:18%}.s .pd-t{left:22.6%;top:47.2%;width:15%;height:12.8%}.b .pd-t{left:62.2%;top:49.8%;width:15%;height:10.8%}
+.pd-t b{font:600 max(.95rem,1.32cqw)/1.15 var(--font-body)}.g .pd-t b{font-size:max(1.05rem,1.6cqw)}
+.pd-cash{font:400 2.85cqw/1.02 var(--font-display);letter-spacing:.5px;color:#fff}.g .pd-cash{font-size:4.5cqw;color:#ffe9a8}
+.pd-t span{font-size:max(.8rem,1.06cqw);line-height:1.15;color:#efe6ff}
+/* every place is a full-size layer, so only the block, trophy and words may catch the tap */
+.pd-l,.pd-p{pointer-events:none}.pd-bk,.pd-tro,.pd-t{pointer-events:auto}.pd-p:has(button) :is(.pd-bk,.pd-tro),.pd:has(button) .pd-names [data-n]{cursor:pointer}
+.pd-p.sel{animation:pdSel .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pdSel{40%{transform:translateY(-1.4cqw);filter:brightness(1.35)}}
+button.pd-t{cursor:pointer}button.pd-t:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}
+.pd-names{display:none}
+.pd-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.pd-info{position:relative;z-index:7;min-height:1.7em;margin:0;text-align:center;font-size:1rem;color:var(--text2)}.pd-info b{color:#fff}
+.pd:not(.vis) *,.pd:not(.vis) *::before,.pd:not(.vis) *::after{animation-play-state:paused!important}
+@media (max-width:700px){
+ .pd{margin:0 -1rem;overflow-x:clip}.pd-scene{width:640px;margin:6px 0 -34px}
+ .pd-t b,.pd-t span{display:none}.pd-cash{font-size:24px}.g .pd-cash{font-size:33px}
+ .pd-names{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:.3rem;padding:0 .6rem;text-align:center;position:relative;z-index:7}
+ .pd-names b{display:block;font:700 1.02rem/1.25 var(--font-body);color:#fff}.pd-names span{font-size:.82rem;color:var(--text2)}.pd-info{margin-top:.6rem;font-size:.92rem}
+}
+@media (prefers-reduced-motion:reduce){.pd *,.pd *::before,.pd *::after{animation:none!important;transition:none!important}.pd-isl,.pd-bk,.pd-tro,.pd-t{opacity:1!important;clip-path:none!important}}

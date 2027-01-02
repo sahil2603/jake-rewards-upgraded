@@ -15,21 +15,19 @@
   <meta name="description" content="Terms of Service for JakeRewards — an independent affiliate community for Stake. Read the terms governing use of this website."/>
   <meta property="og:title" content="Terms of Service — JakeRewards"/>
   <meta property="og:description" content="Terms of Service for JakeRewards — independent Stake affiliate community."/>
-  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=18"/>
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
+  <meta property="og:image" content="https://jakerewards.com/share-85k-double.jpg"/>
+  <meta property="og:image:width" content="2400"/>
+  <meta property="og:image:height" content="1260"/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://jakerewards.com/"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Terms of Service — JakeRewards"/>
   <meta name="twitter:description" content="Terms of Service for JakeRewards — independent Stake affiliate community."/>
-  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=18"/>
+  <meta name="twitter:image" content="https://jakerewards.com/share-85k-double.jpg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=22"/>
-  <link rel="stylesheet" href="motion.css?v=13"/>
-  <script>/* Christmas theme: on 1 Dec - 6 Jan (US Eastern). Preview: ?xmas=1, switch off: ?xmas=0 */(function(){try{var q=location.search,s=sessionStorage;if(/[?&]xmas=1/.test(q))s.setItem('xmas','1');if(/[?&]xmas=0/.test(q))s.setItem('xmas','0');var f=s.getItem('xmas'),p=new Date().toLocaleString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).split('/'),m=+p[0],d=+p[1];if(f==='1'||(f!=='0'&&(m===12||(m===1&&d<=6)))){var h=document.documentElement;h.classList.add('xmas');var g=+s.getItem('xm-go')||0;if(g&&Date.now()-g<5000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('xm-arrive','xm-came')}}catch(e){}})();</script>
-  <link rel="stylesheet" href="christmas.css?v=8"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=30"/>
+  <link rel="stylesheet" href="motion.css?v=21"/>
   <style>
     .legal-wrap{max-width:820px;margin:0 auto;padding:2rem 2.5rem 6rem;}
     .legal-wrap h2{font-family:var(--font-head);font-weight:800;font-size:1.15rem;color:#fff;margin:2rem 0 .6rem;letter-spacing:.3px;}
@@ -40,13 +38,21 @@
     .legal-wrap strong{color:#fff;}
     .legal-wrap a{color:var(--gold);}
     .legal-updated{font-size:.8rem;color:var(--muted);margin-bottom:2rem;font-style:italic;}
-    .legal-disclaimer{background:linear-gradient(90deg,rgba(252,194,0,0.06),transparent);border:1px solid rgba(252,194,0,0.2);border-left:4px solid var(--gold);border-radius:10px;padding:1rem 1.3rem;margin:1.5rem 0;}
+    .legal-disclaimer{background:linear-gradient(90deg,rgba(169,102,255,0.06),transparent);border:1px solid rgba(169,102,255,0.2);border-left:4px solid var(--gold);border-radius:10px;padding:1rem 1.3rem;margin:1.5rem 0;}
     .legal-disclaimer p{margin:0;font-size:.86rem;}
     @media(max-width:600px){.legal-wrap{padding:1.5rem 1.3rem 4rem;}}
   </style>
 </head>
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
+<script>/* page transition: the old page closed into a roulette wheel, this one opens out of it (see motion.css / motion.js) */
+(function(d,w){var r=d.documentElement.classList,v=d.getElementById('jm-veil'),T;
+w.jmWheel={build:function(){var D=Math.hypot(innerWidth,innerHeight),S=Math.min(D,1200),c=v.style;c.setProperty('--s',S+'px');c.setProperty('--k0',.22*D/S);c.setProperty('--k1',1.36*D/S);c.setProperty('--h0',.0022*D);c.setProperty('--h1',.0136*D);if(!v.firstChild)v.innerHTML='<b></b><u><i><img src="wheel-hub.webp" alt="" decoding="sync"></i><img src="wheel-rotor-m.webp" alt="" decoding="sync"></u>';},
+open:function(){r.remove('jm-close','jm-shut');r.add('jm-w','jm-open');clearTimeout(T);T=setTimeout(function(){r.add('jm-vd');r.remove('jm-w','jm-open');},480);},
+close:function(){w.jmWheel.build();clearTimeout(T);r.remove('jm-vd','jm-open');r.add('jm-w','jm-close');}};
+try{var s=sessionStorage,t=+s.getItem('jmTr');s.removeItem('jmTr');
+if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=function(){if(!o){o=1;requestAnimationFrame(function(){requestAnimationFrame(w.jmWheel.open);});setTimeout(function(){if(r.contains('jm-shut'))w.jmWheel.open();},200);}};d.addEventListener('DOMContentLoaded',go);setTimeout(go,700);}}catch(e){}
+})(document,window);</script>
 <nav class="nav">
   <a href="index.html" class="nav-logo">
     <img src="logo.png" class="logo-img" alt="Jake Rewards logo" width="40" height="40">
@@ -127,7 +133,7 @@
 
 <aside class="jr-deny" role="note">
   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6L12 3z"/><path d="M12 8.5v4.2"/><circle cx="12" cy="16" r=".6" fill="currentColor"/></svg>
-  <p><b>Fair play.</b>We retain the right to deny anyone we believe to be abusing the system.</p>
+  <p><b>Fair play</b>We retain the right to deny anyone we believe to be abusing the system.</p>
 </aside>
 <footer class="footer">
   <div class="footer-inner">
@@ -145,12 +151,12 @@
     </div>
     <div class="footer-col"><h4>Platform</h4><a href="index.html">Home</a><a href="leaderboard.html">Leaderboard</a><a href="rankrewards.html">Rank-Up Rewards</a><a href="lossback.html">Lossback</a><a href="free100.html">Free $100</a><a href="refer.html">Refer-a-Friend</a><a href="giveaway.html">Daily Giveaway</a><a href="bonuses.html">Bonuses</a><a href="rewards.html">Rewards Hub</a></div>
     <div class="footer-col"><h4>Legal</h4><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
-    <div class="footer-responsible"><div class="responsible-badge">⚠️ GambleAware</div><p>Please gamble responsibly. Set limits and take breaks. If you need support, visit <a href="https://www.begambleaware.org/" target="_blank">BeGambleAware.org</a></p></div>
+    <div class="footer-responsible"><div class="responsible-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 22.500 21h-21z" fill="#a966ff" stroke="#a966ff" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5.500M12 17.800v.200" stroke="#12051f" stroke-width="2.400" stroke-linecap="round"/></svg> GambleAware</div><p>Please gamble responsibly. Set limits and take breaks. If you need support, visit <a href="https://www.begambleaware.org/" target="_blank">BeGambleAware.org</a></p></div>
   </div>
   <div class="footer-disclaimer-wrap">
     <div class="footer-disclaimer">We retain the right to deny anyone we believe is abusing the system. Alting, wager manipulating, or self exclusion may render you ineligible to receive payouts. MUST be in the Discord to receive all payouts, may be required to create a ticket at the end of the month.</div>
   </div>
-  <div class="footer-bottom">© 2026 JakeRewards — All rights reserved.</div>
+  <div class="footer-bottom">© 2027 JakeRewards — All rights reserved.</div>
 </footer>
 
 <script>
@@ -189,7 +195,6 @@ function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('
   }, true);
 })();
 </script>
-<script src="motion.js?v=11"></script>
-<script src="christmas.js?v=8"></script>
+<script src="motion.js?v=21"></script>
 </body>
 </html>

@@ -12,39 +12,37 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Refer a Friend — JakeRewards</title>
-  <meta name="description" content="Refer friends to Jake&#39;s community and get paid every time your referral ranks up on Stake: $25 at Bronze up to $1,000 at Platinum 4, up to $2,000 per referral."/>
+  <meta name="description" content="Refer friends to Jake&#39;s community and earn $500 when your referral hits Gold on Stake, plus a $1,500 High Roller Bounty. Up to $2,000 per referral."/>
   <meta property="og:title" content="Refer a Friend — JakeRewards"/>
-  <meta property="og:description" content="Get paid every time your referral ranks up: up to $2,000 per referral. December 2026 at JakeRewards."/>
-  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=18"/>
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
+  <meta property="og:description" content="$500 when your referral hits Gold, plus a $1,500 High Roller Bounty. They get a $25 welcome bonus."/>
+  <meta property="og:image" content="https://jakerewards.com/share-85k-double.jpg"/>
+  <meta property="og:image:width" content="2400"/>
+  <meta property="og:image:height" content="1260"/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://jakerewards.com/"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Refer a Friend — JakeRewards"/>
-  <meta name="twitter:description" content="Get paid every time your referral ranks up: up to $2,000 per referral. December 2026 at JakeRewards."/>
-  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=18"/>
+  <meta name="twitter:description" content="$500 when your referral hits Gold, plus a $1,500 High Roller Bounty. They get a $25 welcome bonus."/>
+  <meta name="twitter:image" content="https://jakerewards.com/share-85k-double.jpg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=22"/>
-  <link rel="stylesheet" href="motion.css?v=13"/>
-  <script>/* Christmas theme: on 1 Dec - 6 Jan (US Eastern). Preview: ?xmas=1, switch off: ?xmas=0 */(function(){try{var q=location.search,s=sessionStorage;if(/[?&]xmas=1/.test(q))s.setItem('xmas','1');if(/[?&]xmas=0/.test(q))s.setItem('xmas','0');var f=s.getItem('xmas'),p=new Date().toLocaleString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).split('/'),m=+p[0],d=+p[1];if(f==='1'||(f!=='0'&&(m===12||(m===1&&d<=6)))){var h=document.documentElement;h.classList.add('xmas');var g=+s.getItem('xm-go')||0;if(g&&Date.now()-g<5000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('xm-arrive','xm-came')}}catch(e){}})();</script>
-  <link rel="stylesheet" href="christmas.css?v=8"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=30"/>
+  <link rel="stylesheet" href="motion.css?v=21"/>
   <style>
     .refer-wrap{max-width:1000px;margin:0 auto;padding:2rem 2.5rem 6rem;}
 
     /* ── UPDATE BANNER ── */
     .refer-update-banner{
       display:flex;align-items:center;gap:.8rem;
-      background:linear-gradient(90deg,rgba(252,194,0,0.08),rgba(252,194,0,0.03));
-      border:1px solid rgba(252,194,0,0.25);
+      background:linear-gradient(90deg,rgba(169,102,255,0.08),rgba(169,102,255,0.03));
+      border:1px solid rgba(169,102,255,0.25);
       border-left:4px solid var(--gold);
       border-radius:10px;padding:.9rem 1.2rem;
       margin-bottom:2.2rem;font-size:.82rem;color:var(--text2);
     }
     .refer-update-banner strong{color:var(--gold);}
     .update-pulse{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:bannerPulse 1.8s ease-in-out infinite;}
-    @keyframes bannerPulse{0%,100%{box-shadow:0 0 0 0 rgba(252,194,0,0.5);}60%{box-shadow:0 0 0 6px rgba(252,194,0,0);}}
+    @keyframes bannerPulse{0%,100%{box-shadow:0 0 0 0 rgba(169,102,255,0.5);}60%{box-shadow:0 0 0 6px rgba(169,102,255,0);}}
 
     /* ── HERO CARDS ── */
     .refer-hero{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-bottom:2.5rem;}
@@ -63,7 +61,7 @@
     /* Gradient top border */
     .refer-hero-card::before{
       content:'';position:absolute;top:0;left:0;right:0;height:2px;
-      background:linear-gradient(90deg,transparent,rgba(252,194,0,0.6),transparent);
+      background:linear-gradient(90deg,transparent,rgba(169,102,255,0.6),transparent);
       border-radius:18px 18px 0 0;
     }
     .refer-hero-card.purple::before{
@@ -73,7 +71,7 @@
     .refer-hero-card::after{
       content:'';position:absolute;top:-60px;left:-60px;
       width:180px;height:180px;border-radius:50%;
-      background:radial-gradient(circle,rgba(252,194,0,0.08),transparent 70%);
+      background:radial-gradient(circle,rgba(169,102,255,0.08),transparent 70%);
       pointer-events:none;
     }
     .refer-hero-card.purple::after{
@@ -81,8 +79,8 @@
     }
     .refer-hero-card:hover{
       transform:translateY(-6px) translateZ(0);
-      border-color:rgba(252,194,0,0.3);
-      box-shadow:0 24px 60px rgba(0,0,0,0.5),0 0 40px rgba(252,194,0,0.08);
+      border-color:rgba(169,102,255,0.3);
+      box-shadow:0 24px 60px rgba(0,0,0,0.5),0 0 40px rgba(169,102,255,0.08);
     }
     .refer-hero-card.purple:hover{
       border-color:rgba(176,107,255,0.35);
@@ -103,7 +101,7 @@
     .refer-hero-card .rh-desc strong{color:#fff;}
     .refer-hero-card .rh-badge{
       display:inline-flex;align-items:center;gap:.4rem;
-      background:rgba(252,194,0,0.1);border:1px solid rgba(252,194,0,0.25);
+      background:rgba(169,102,255,0.1);border:1px solid rgba(169,102,255,0.25);
       border-radius:20px;padding:.35rem .85rem;
       font-family:var(--font-head);font-size:.72rem;font-weight:700;
       color:var(--gold);margin-top:1rem;letter-spacing:.5px;
@@ -127,8 +125,8 @@
       transition:transform .28s cubic-bezier(.16,1,.3,1),border-color .28s,box-shadow .28s;
       cursor:default;position:relative;overflow:hidden;
     }
-    .rg-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(252,194,0,0.3),transparent);}
-    .rg-card:hover{transform:translateY(-4px);border-color:rgba(252,194,0,0.25);box-shadow:0 16px 40px rgba(0,0,0,0.4),0 0 20px rgba(252,194,0,0.06);}
+    .rg-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(169,102,255,0.3),transparent);}
+    .rg-card:hover{transform:translateY(-4px);border-color:rgba(169,102,255,0.25);box-shadow:0 16px 40px rgba(0,0,0,0.4),0 0 20px rgba(169,102,255,0.06);}
     .rg-card:hover .rg-icon{transform:scale(1.15);}
     .rg-icon{font-size:1.8rem;flex-shrink:0;transition:transform .28s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 2px 6px rgba(0,0,0,0.4));}
     .rg-text .rg-label{font-size:.62rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);font-family:var(--font-head);font-weight:700;margin-bottom:.2rem;}
@@ -202,8 +200,8 @@
 
     /* GOLD */
     .tier-card.t-gold{background:linear-gradient(160deg,rgba(252,194,0,0.18) 0%,rgba(180,120,0,0.08) 40%,rgba(13,17,24,0.98) 65%);}
-    .tier-card.t-gold .tc-rank{color:var(--gold);}
-    .tier-card.t-gold .tc-reward{color:var(--gold);text-shadow:0 0 24px rgba(252,194,0,0.4);}
+    .tier-card.t-gold .tc-rank{color:#FCC200;}
+    .tier-card.t-gold .tc-reward{color:#FCC200;text-shadow:0 0 24px rgba(252,194,0,0.4);}
     .tier-card.t-gold .tc-glow{background:#c09000;}
     .tier-card.t-gold::after{background:linear-gradient(90deg,transparent,rgba(252,194,0,0.75),transparent);}
     .tier-card.t-gold:hover{border-color:rgba(252,194,0,0.4);box-shadow:0 20px 50px rgba(0,0,0,0.5),0 0 35px rgba(252,194,0,0.18);}
@@ -244,8 +242,8 @@
       position:relative;overflow:hidden;
       transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
     }
-    .ref-step::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:14px 0 0 14px;background:linear-gradient(180deg,var(--gold),rgba(252,194,0,0.2));}
-    .ref-step:hover{transform:translateX(4px);border-color:rgba(252,194,0,0.2);box-shadow:0 8px 30px rgba(0,0,0,0.3);}
+    .ref-step::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:14px 0 0 14px;background:linear-gradient(180deg,var(--gold),rgba(169,102,255,0.2));}
+    .ref-step:hover{transform:translateX(4px);border-color:rgba(169,102,255,0.2);box-shadow:0 8px 30px rgba(0,0,0,0.3);}
     .ref-step-num{
       font-family:var(--font-display);font-size:1.8rem;letter-spacing:1px;
       color:var(--gold);flex-shrink:0;width:32px;text-align:center;
@@ -258,10 +256,10 @@
     .refer-cta{
       text-align:center;margin:2.5rem 0 1.5rem;
       padding:2.5rem;background:linear-gradient(135deg,rgba(22,28,38,0.8),rgba(13,17,24,0.9));
-      border:1px solid rgba(252,194,0,0.15);border-radius:20px;
+      border:1px solid rgba(169,102,255,0.15);border-radius:20px;
       position:relative;overflow:hidden;
     }
-    .refer-cta::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(252,194,0,0.4),transparent);}
+    .refer-cta::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(169,102,255,0.4),transparent);}
     .refer-cta-title{font-family:var(--font-head);font-size:1.4rem;color:#fff;margin-bottom:.5rem;letter-spacing:.5px;}
     .refer-cta-sub{font-size:.85rem;color:var(--text2);margin-bottom:1.5rem;}
     .refer-cta a{
@@ -270,9 +268,9 @@
       font-family:var(--font-head);font-size:.95rem;font-weight:700;letter-spacing:.5px;
       padding:1rem 2.5rem;border-radius:12px;text-decoration:none;
       transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
-      box-shadow:0 4px 20px rgba(252,194,0,0.3);
+      box-shadow:0 4px 20px rgba(169,102,255,0.3);
     }
-    .refer-cta a:hover{transform:translateY(-3px);box-shadow:0 10px 35px rgba(252,194,0,0.45);background:#FFD740;}
+    .refer-cta a:hover{transform:translateY(-3px);box-shadow:0 10px 35px rgba(169,102,255,0.45);background:#c08eff;}
 
     /* ── FINE PRINT ── */
     .refer-fine{
@@ -305,38 +303,38 @@
 .pg-code-link{border-color:rgba(88,101,242,.5)}
 /* update banner: light sweep + calendar nudge */
 .refer-update-banner{position:relative;overflow:hidden}
-.refer-update-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,236,160,.12) 50%,transparent 60%);translate:-100% 0;animation:pgSweep 5.5s ease-in-out infinite;pointer-events:none}
+.refer-update-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(224,199,255,.12) 50%,transparent 60%);translate:-100% 0;animation:pgSweep 5.5s ease-in-out infinite;pointer-events:none}
 /* flow */
-.rf-flow{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:0 0 2.6rem;padding:1.6rem 1.2rem 1.4rem;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));border:1px solid rgba(252,194,0,.16)}
-.rf-track{position:absolute;left:12.5%;right:12.5%;top:calc(1.6rem + 27px);height:2px;background:repeating-linear-gradient(90deg,rgba(252,194,0,.45) 0 8px,transparent 8px 16px);animation:rfDash 1s linear infinite}
+.rf-flow{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:0 0 2.6rem;padding:1.6rem 1.2rem 1.4rem;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));border:1px solid rgba(169,102,255,.16)}
+.rf-track{position:absolute;left:12.5%;right:12.5%;top:calc(1.6rem + 27px);height:2px;background:repeating-linear-gradient(90deg,rgba(169,102,255,.45) 0 8px,transparent 8px 16px);animation:rfDash 1s linear infinite}
 @keyframes rfDash{to{background-position:16px 0}}
-.rf-packet{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle,#fff6c8,#FCC200 55%,rgba(252,194,0,0) 70%);box-shadow:0 0 16px 4px rgba(252,194,0,.7);animation:rfMove 4.8s cubic-bezier(.55,.1,.45,.9) infinite}
+.rf-packet{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle,#eedeff,#a966ff 55%,rgba(169,102,255,0) 70%);box-shadow:0 0 16px 4px rgba(169,102,255,.7);animation:rfMove 4.8s cubic-bezier(.55,.1,.45,.9) infinite}
 .rf-packet.p2{animation-delay:-2.4s}
 @keyframes rfMove{0%{left:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:100%;opacity:0}}
 .rf-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.25rem}
-.rf-ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;background:radial-gradient(circle at 30% 25%,rgba(252,194,0,.25),rgba(13,17,24,.95) 70%);border:1px solid rgba(252,194,0,.35);box-shadow:0 8px 22px -8px rgba(252,194,0,.5);margin-bottom:.45rem;animation:rfPing 4.8s ease-in-out infinite;animation-delay:calc(var(--n) * 1.2s)}
-@keyframes rfPing{0%,100%{box-shadow:0 8px 22px -8px rgba(252,194,0,.5);scale:1}8%{box-shadow:0 0 0 6px rgba(252,194,0,.18),0 0 28px rgba(252,194,0,.8);scale:1.1}20%{scale:1}}
+.rf-ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;background:radial-gradient(circle at 30% 25%,rgba(169,102,255,.25),rgba(13,17,24,.95) 70%);border:1px solid rgba(169,102,255,.35);box-shadow:0 8px 22px -8px rgba(169,102,255,.5);margin-bottom:.45rem;animation:rfPing 4.8s ease-in-out infinite;animation-delay:calc(var(--n) * 1.2s)}
+@keyframes rfPing{0%,100%{box-shadow:0 8px 22px -8px rgba(169,102,255,.5);scale:1}8%{box-shadow:0 0 0 6px rgba(169,102,255,.18),0 0 28px rgba(169,102,255,.8);scale:1.1}20%{scale:1}}
 .rf-node b{font:700 .82rem var(--font-head);color:#fff}
 .rf-node small{font-size:.72rem;color:var(--text2)}
 .rf-node:last-child .rf-ico{background:radial-gradient(circle at 30% 25%,rgba(30,217,138,.35),rgba(13,17,24,.95) 70%);border-color:rgba(30,217,138,.5)}
 /* steps light up as you scroll to them */
 .ref-step{transition:transform .35s,border-color .45s,box-shadow .45s,background .45s!important}
-.ref-step.rf-lit{border-color:rgba(252,194,0,.35);background:linear-gradient(90deg,rgba(252,194,0,.07),rgba(255,255,255,.02) 60%)}
-.ref-step.rf-lit .ref-step-num{color:#000!important;background:linear-gradient(135deg,#FFD740,#FCC200)!important;box-shadow:0 0 18px rgba(252,194,0,.6)}
+.ref-step.rf-lit{border-color:rgba(169,102,255,.35);background:linear-gradient(90deg,rgba(169,102,255,.07),rgba(255,255,255,.02) 60%)}
+.ref-step.rf-lit .ref-step-num{color:#000!important;background:linear-gradient(135deg,#c08eff,#a966ff)!important;box-shadow:0 0 18px rgba(169,102,255,.6)}
 .ref-step-num{transition:background .45s,color .45s,box-shadow .45s}
 /* tier cards: amount shimmer */
-.tc-reward{background:linear-gradient(100deg,currentColor 0 40%,#fff6d0 50%,currentColor 60% 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rfShine 5s ease-in-out 1s infinite}
+.tc-reward{background:linear-gradient(100deg,currentColor 0 40%,#f0e3ff 50%,currentColor 60% 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rfShine 5s ease-in-out 1s infinite}
 @keyframes rfShine{0%{background-position:100% 0}35%,100%{background-position:0 0}}
 /* CTA: rotating light border + floating coins */
 .refer-cta{position:relative;overflow:hidden;isolation:isolate}
-.refer-cta::after{content:"";position:absolute;inset:-60%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 70%,rgba(252,194,0,.35) 82%,transparent 94%);animation:rfSpin 7s linear infinite}
+.refer-cta::after{content:"";position:absolute;inset:-60%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 70%,rgba(169,102,255,.35) 82%,transparent 94%);animation:rfSpin 7s linear infinite}
 @keyframes rfSpin{to{transform:rotate(360deg)}}
 .refer-cta>*{position:relative}
-.rf-coin{position:absolute;z-index:0;bottom:-24px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#FCC200 55%,#b88400);box-shadow:0 4px 10px rgba(0,0,0,.4);animation:rfCoin 6s ease-in infinite;pointer-events:none}
+.rf-coin{position:absolute;z-index:0;bottom:-24px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6d0ff,#a966ff 55%,#6300f0);box-shadow:0 4px 10px rgba(0,0,0,.4);animation:rfCoin 6s ease-in infinite;pointer-events:none}
 @keyframes rfCoin{0%{transform:translateY(0) rotateY(0);opacity:0}12%{opacity:.9}88%{opacity:.9}100%{transform:translateY(-260px) rotateY(540deg);opacity:0}}
 @media (max-width:700px){
   .rf-flow{grid-template-columns:1fr;gap:1.1rem;padding:1.3rem 1rem}
-  .rf-track{left:calc(1rem + 27px);right:auto;top:1.6rem;bottom:1.6rem;width:2px;height:auto;background:repeating-linear-gradient(180deg,rgba(252,194,0,.45) 0 8px,transparent 8px 16px);animation:rfDashV 1s linear infinite}
+  .rf-track{left:calc(1rem + 27px);right:auto;top:1.6rem;bottom:1.6rem;width:2px;height:auto;background:repeating-linear-gradient(180deg,rgba(169,102,255,.45) 0 8px,transparent 8px 16px);animation:rfDashV 1s linear infinite}
   @keyframes rfDashV{to{background-position:0 16px}}
   .rf-packet{left:50%!important;top:0;margin:-7px 0 0 -7px;animation-name:rfMoveV}
   @keyframes rfMoveV{0%{top:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{top:100%;opacity:0}}
@@ -379,30 +377,30 @@
 @keyframes rfFlap{from{transform:scaleY(1)}to{transform:scaleY(.45)}}
 @keyframes rfBatFly{0%{transform:translate(0,0)}25%{transform:translate(28vw,-22px)}50%{transform:translate(56vw,14px)}75%{transform:translate(84vw,-16px)}100%{transform:translate(calc(100vw + 160px),6px)}}
 /* October banner */
-.refer-update-banner.rf-oct{border-color:rgba(255,122,26,.35)!important;background:linear-gradient(100deg,rgba(255,122,26,.12),rgba(252,194,0,.05) 55%,rgba(255,255,255,.02))!important}
+.refer-update-banner.rf-oct{border-color:rgba(255,122,26,.35)!important;background:linear-gradient(100deg,rgba(255,122,26,.12),rgba(169,102,255,.05) 55%,rgba(255,255,255,.02))!important}
 .refer-update-banner.rf-oct strong{color:#ffb070}
 .rf-oct-pumpkin{font-size:1.15rem;display:inline-block;animation:rfPump 2.6s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,122,26,.6))}
 @keyframes rfPump{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
 
 /* climb meter */
-.rf-meter{position:relative;margin:0 0 1.1rem;padding:1.3rem 1.4rem 1.5rem;border-radius:20px;background:linear-gradient(160deg,rgba(252,194,0,.09),rgba(13,17,24,.96) 60%);border:1px solid rgba(252,194,0,.22);overflow:hidden}
+.rf-meter{position:relative;margin:0 0 1.1rem;padding:1.3rem 1.4rem 1.5rem;border-radius:20px;background:linear-gradient(160deg,rgba(169,102,255,.09),rgba(13,17,24,.96) 60%);border:1px solid rgba(169,102,255,.22);overflow:hidden}
 .rf-meter-top{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
 .rf-meter-who{display:flex;align-items:center;gap:.8rem}
-.rf-meter-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;background:rgba(252,194,0,.12);border:1px solid rgba(252,194,0,.35);box-shadow:0 0 18px rgba(252,194,0,.2)}
+.rf-meter-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;background:rgba(169,102,255,.12);border:1px solid rgba(169,102,255,.35);box-shadow:0 0 18px rgba(169,102,255,.2)}
 .rf-meter-who b{display:block;font-family:var(--font-head);font-size:.95rem;color:#fff}
 .rf-meter-who small{display:block;font-size:.8rem;color:var(--muted);margin-top:2px;min-height:1.1em;transition:color .3s}
 .rf-meter-who small.on{color:var(--gold)}
 .rf-meter-total{text-align:right}
 .rf-meter-total small{display:block;font:700 .62rem var(--font-head);letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-.rf-meter-total b{display:inline-block;font:400 2.6rem/1 var(--font-display);letter-spacing:1px;color:var(--gold);text-shadow:0 0 22px rgba(252,194,0,.35);min-width:4ch;font-variant-numeric:tabular-nums}
+.rf-meter-total b{display:inline-block;font:400 2.6rem/1 var(--font-display);letter-spacing:1px;color:var(--gold);text-shadow:0 0 22px rgba(169,102,255,.35);min-width:4ch;font-variant-numeric:tabular-nums}
 .rf-meter-total b.bump{animation:rfBump .45s cubic-bezier(.2,1.6,.4,1)}
 .rf-meter-total em{font-style:normal;margin-left:.5rem;font-size:.85rem;color:var(--muted)}
 @keyframes rfBump{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
 .rf-track2{position:relative;height:10px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06)}
-.rf-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#c07828,#d8e4f0 18%,#FCC200 32%,#20c0d8 55%,#96dcff 100%);box-shadow:0 0 14px rgba(252,194,0,.45);transition:width .8s cubic-bezier(.22,1,.36,1)}
-.rf-orb{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#FCC200 55%,#b57d00);box-shadow:0 0 0 4px rgba(252,194,0,.18),0 0 22px rgba(252,194,0,.8);transition:left .8s cubic-bezier(.22,1,.36,1)}
+.rf-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#8b63de,#d8e4f0 18%,#a966ff 32%,#20c0d8 55%,#96dcff 100%);box-shadow:0 0 14px rgba(169,102,255,.45);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.rf-orb{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#a966ff 55%,#5e00eb);box-shadow:0 0 0 4px rgba(169,102,255,.18),0 0 22px rgba(169,102,255,.8);transition:left .8s cubic-bezier(.22,1,.36,1)}
 .rf-track2 i{position:absolute;top:50%;left:var(--p);width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgba(255,255,255,.18)}
-.rf-track2 i.on{background:#fff;box-shadow:0 0 10px #FCC200}
+.rf-track2 i.on{background:#fff;box-shadow:0 0 10px #a966ff}
 
 /* 8-step ladder */
 .tier-grid.rf-climb{grid-template-columns:repeat(4,1fr);margin-bottom:1rem}
@@ -412,10 +410,10 @@
 .rf-step .tc-icon svg{width:46px;height:46px}
 .rf-run{margin-top:.75rem;padding-top:.6rem;border-top:1px dashed rgba(255,255,255,.08);font-size:.72rem;color:var(--muted);font-family:var(--font-head)}
 .rf-run b{color:#fff}
-.rf-step.rf-hit{border-color:rgba(252,194,0,.55)!important;box-shadow:0 0 0 1px rgba(252,194,0,.25),0 18px 40px -16px rgba(252,194,0,.45)}
+.rf-step.rf-hit{border-color:rgba(169,102,255,.55)!important;box-shadow:0 0 0 1px rgba(169,102,255,.25),0 18px 40px -16px rgba(169,102,255,.45)}
 .rf-step.rf-hit .tc-glow{opacity:.55}
 .rf-step.rf-hit .rf-stepno{color:var(--gold)}
-.rf-pop{position:absolute;left:50%;top:6%;translate:-50% 0;font:400 1.5rem var(--font-display);color:#fff;text-shadow:0 0 14px rgba(252,194,0,.9);pointer-events:none;animation:rfPop 1.1s ease-out forwards;z-index:3}
+.rf-pop{position:absolute;left:50%;top:6%;translate:-50% 0;font:400 1.5rem var(--font-display);color:#fff;text-shadow:0 0 14px rgba(169,102,255,.9);pointer-events:none;animation:rfPop 1.1s ease-out forwards;z-index:3}
 @keyframes rfPop{0%{opacity:0;transform:translateY(10px) scale(.7)}25%{opacity:1;transform:translateY(-6px) scale(1.1)}100%{opacity:0;transform:translateY(-46px) scale(1)}}
 .rf-one{display:flex;justify-content:center;margin:0 0 1rem}.rf-one .tier-card{width:min(340px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;opacity:1!important;transform:none}.rf-one .tc-reward{font-size:2.6rem!important}
 .rf-note{margin:0 0 2.6rem;font-size:.85rem;color:var(--muted);text-align:center}
@@ -435,7 +433,7 @@
 .rf-slot{width:58px;height:74px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:all .45s cubic-bezier(.2,1.4,.4,1)}
 .rf-slot em{font-style:normal;font-size:1.3rem;opacity:.18;transition:opacity .3s,transform .45s cubic-bezier(.2,1.6,.4,1);transform:scale(.7)}
 .rf-slot small{font:700 .55rem var(--font-head);letter-spacing:1px;color:#e8a060;opacity:0;transition:opacity .3s}
-.rf-slot.on{border-style:solid;border-color:rgba(232,160,96,.6);background:linear-gradient(180deg,rgba(192,120,40,.25),rgba(192,120,40,.05));box-shadow:0 0 18px rgba(232,160,96,.25);transform:translateY(-4px)}
+.rf-slot.on{border-style:solid;border-color:rgba(232,160,96,.6);background:linear-gradient(180deg,rgba(139,99,222,.25),rgba(139,99,222,.05));box-shadow:0 0 18px rgba(232,160,96,.25);transform:translateY(-4px)}
 .rf-slot.on em{opacity:1;transform:scale(1)}
 .rf-slot.on small{opacity:1}
 .rf-spree-count{margin-top:.9rem;font-size:.85rem;color:var(--muted)}
@@ -445,10 +443,10 @@
 @keyframes rfStamp{0%{opacity:0;transform:scale(1.8) rotate(-8deg)}18%{opacity:1;transform:scale(1) rotate(-6deg)}80%{opacity:1;transform:scale(1) rotate(-6deg)}100%{opacity:0;transform:scale(.9) rotate(-6deg)}}
 
 /* up to $3,100 */
-.rf-max{margin-bottom:2.6rem;padding:1.6rem 1.6rem 1.4rem;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border:1px solid rgba(252,194,0,.2)}
+.rf-max{margin-bottom:2.6rem;padding:1.6rem 1.6rem 1.4rem;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border:1px solid rgba(169,102,255,.2)}
 .rf-max-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
 .rf-max-head small{display:block;font:700 .62rem var(--font-head);letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-.rf-max-head b{font:400 3.2rem/1 var(--font-display);letter-spacing:1px;color:var(--gold);text-shadow:0 0 24px rgba(252,194,0,.35);font-variant-numeric:tabular-nums}
+.rf-max-head b{font:400 3.2rem/1 var(--font-display);letter-spacing:1px;color:var(--gold);text-shadow:0 0 24px rgba(169,102,255,.35);font-variant-numeric:tabular-nums}
 .rf-max-head span{margin-left:.5rem;color:#fff;font-family:var(--font-head);font-weight:700}
 .rf-max-head span em{font-style:normal;color:var(--gold)}
 .rf-max-head p{margin:0;color:var(--muted);font-size:.88rem}
@@ -456,7 +454,7 @@
 .rf-max-bar i{display:block;width:0;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
 .rf-max.in .rf-max-bar i{width:var(--w)}
 .rf-max-bar i.m2{transition-delay:.35s}.rf-max-bar i.m3{transition-delay:.7s}
-.m1{background:linear-gradient(90deg,#c07828,#FCC200)}.m2{background:linear-gradient(90deg,#ff9a3a,#ff7a1a)}.m3{background:linear-gradient(90deg,#b06bff,#8b5cf6)}
+.m1{background:linear-gradient(90deg,#8b63de,#a966ff)}.m2{background:linear-gradient(90deg,#ff9a3a,#ff7a1a)}.m3{background:linear-gradient(90deg,#b06bff,#8b5cf6)}
 .rf-max-legend{display:grid;gap:.5rem;margin-top:1rem}
 .rf-max-legend div{display:flex;align-items:center;gap:.7rem;font-size:.88rem;color:var(--muted)}
 .rf-max-legend div i{width:12px;height:12px;border-radius:4px;flex:none}
@@ -468,17 +466,17 @@
 </style>
 <style id="rfc-css">
 /* ── December payout ladder: the referral climbs, every rank pays ── */
-.rfc{position:relative;margin:0 0 1rem;padding:1.6rem 1.6rem 1.2rem;border-radius:22px;overflow:hidden;border:1px solid rgba(252,194,0,.18);
+.rfc{position:relative;margin:0 0 1rem;padding:1.6rem 1.6rem 1.2rem;border-radius:22px;overflow:hidden;border:1px solid rgba(169,102,255,.18);
   background:radial-gradient(120% 90% at 100% 0%,rgba(150,90,255,.14),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(200,110,50,.12),transparent 60%),linear-gradient(180deg,rgba(18,24,36,.96),rgba(10,14,22,.98))}
 .rfc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
 .rfc-head p{margin:0;font-family:var(--font-head);font-size:.95rem;color:var(--muted)}
 .rfc-head p b{color:#fff}
 .rfc-total{text-align:right;line-height:1}
 .rfc-total span{display:block;font-family:var(--font-head);font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
-.rfc-total b{display:block;font-family:var(--font-display);font-size:3rem;letter-spacing:1px;color:var(--gold);text-shadow:0 0 28px rgba(252,194,0,.45);font-variant-numeric:tabular-nums;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+.rfc-total b{display:block;font-family:var(--font-display);font-size:3rem;letter-spacing:1px;color:var(--gold);text-shadow:0 0 28px rgba(169,102,255,.45);font-variant-numeric:tabular-nums;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
 .rfc-total b.bump{transform:scale(1.14)}
 .rfc-total small{font-family:var(--font-head);font-size:.68rem;color:rgba(255,255,255,.45)}
-.rfc-stairs{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem;align-items:end;height:370px;padding-top:44px}
+.rfc-stairs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,220px));justify-content:center;gap:.6rem;align-items:end;height:370px;padding-top:44px}
 .rfc-step{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:100%}
 .rfc-card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.55rem .3rem .5rem;margin-bottom:.45rem;border-radius:14px;
   background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);transition:background .4s,border-color .4s,box-shadow .4s,transform .4s cubic-bezier(.2,1.4,.4,1)}
@@ -488,7 +486,7 @@
 .rfc-amt{font-family:var(--font-display);font-size:1.55rem;letter-spacing:.5px;line-height:1;margin-top:.35rem;color:rgba(255,255,255,.5);transition:color .4s,text-shadow .4s}
 .rfc-rank{font-family:var(--font-head);font-size:.58rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:.25rem;white-space:nowrap}
 .rfc-block{display:block;height:calc(18px + var(--k)*27px);border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.06);border-bottom:0;transition:background .45s,box-shadow .45s}
-.rfc-step{--c:252,194,0}
+.rfc-step{--c:169,102,255}
 .rfc-step.r-bronze{--c:226,140,70}.rfc-step.r-silver{--c:200,220,232}.rfc-step.r-gold{--c:252,194,0}.rfc-step.r-plat{--c:170,130,255}
 .rfc-step.paid .rfc-card{background:linear-gradient(180deg,rgba(var(--c),.2),rgba(var(--c),.05));border-color:rgba(var(--c),.55);box-shadow:0 14px 30px -14px rgba(var(--c),.7),0 0 0 1px rgba(var(--c),.15) inset;transform:translateY(-4px)}
 .rfc-step.paid .rfc-ico{filter:none;transform:scale(1.08)}
@@ -498,12 +496,12 @@
 .rfc-step.hit .rfc-card{animation:rfcHit .55s cubic-bezier(.2,1.6,.4,1)}
 @keyframes rfcHit{0%{transform:translateY(-4px) scale(1)}30%{transform:translateY(-10px) scale(1.1)}100%{transform:translateY(-4px) scale(1)}}
 .rfc-runner{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s}
-.rfc-runner i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#ffe27a 30%,#f5a400 70%,#a86400 100%);box-shadow:0 0 0 3px rgba(255,255,255,.15),0 0 22px 6px rgba(252,194,0,.55)}
+.rfc-runner i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#d3b0ff 30%,#9a59ff 70%,#4c00d7 100%);box-shadow:0 0 0 3px rgba(255,255,255,.15),0 0 22px 6px rgba(169,102,255,.55)}
 .rfc-tag{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font:700 .56rem/1 var(--font-head);letter-spacing:1.2px;text-transform:uppercase;color:#0b0f17;background:var(--gold);padding:.28rem .45rem;border-radius:6px}
 .rfc-tag::after{content:'';position:absolute;left:50%;top:100%;margin-left:-4px;border:4px solid transparent;border-top-color:var(--gold)}
-.rfc-pop{position:absolute;z-index:4;pointer-events:none;font-family:var(--font-display);font-size:1.6rem;color:var(--gold);text-shadow:0 0 14px rgba(252,194,0,.8),0 2px 0 #000;white-space:nowrap}
+.rfc-pop{position:absolute;z-index:4;pointer-events:none;font-family:var(--font-display);font-size:1.6rem;color:var(--gold);text-shadow:0 0 14px rgba(169,102,255,.8),0 2px 0 #000;white-space:nowrap}
 .rfc-done{position:absolute;left:50%;top:46%;z-index:5;transform:translate(-50%,-50%) rotate(-6deg) scale(1.6);opacity:0;pointer-events:none;white-space:nowrap;
-  font-family:var(--font-display);font-size:clamp(1.8rem,4.6vw,3.2rem);letter-spacing:1px;color:#fff;padding:.25rem 1rem;border:3px solid var(--gold);border-radius:12px;background:rgba(10,14,22,.82);box-shadow:0 0 40px rgba(252,194,0,.35)}
+  font-family:var(--font-display);font-size:clamp(1.8rem,4.6vw,3.2rem);letter-spacing:1px;color:#fff;padding:.25rem 1rem;border:3px solid var(--gold);border-radius:12px;background:rgba(10,14,22,.82);box-shadow:0 0 40px rgba(169,102,255,.35)}
 .rfc-done b{color:var(--gold)}
 .rfc-done.on{animation:rfcStamp 2.6s cubic-bezier(.2,1.3,.4,1) forwards}
 @keyframes rfcStamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(1.8)}14%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}82%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(.94)}}
@@ -519,9 +517,95 @@
 }
 @media (prefers-reduced-motion:reduce){.rfc-step .rfc-card,.rfc-step .rfc-ico{transition:none}}
 </style>
+<style>
+/* two-step payout: bigger cards */
+.rfc-stairs{gap:1.4rem}
+.rfc-ico{width:76px;height:76px;display:grid;place-items:center}.rfc-emo{font-size:3.4rem;line-height:1}
+.rfc-amt{font-size:2.4rem}.rfc-rank{font-size:.68rem}.rfc-card{padding:1rem .6rem .9rem}
+@media (max-width:640px){.rfc-stairs{height:330px;gap:.8rem}.rfc-ico{width:56px;height:56px}.rfc-emo{font-size:2.6rem}.rfc-amt{font-size:1.9rem}.rfc-rank{font-size:.6rem;white-space:normal;letter-spacing:.8px}.rfc-rank::after{content:none}}
+</style>
+<style>
+/* two-column page top: text left, art right */
+.page-hero.ph2{display:grid;grid-template-columns:minmax(0,560px) minmax(0,470px);justify-content:center;align-items:center;gap:3.5rem;text-align:left;padding-top:120px}
+.ph2 .ph-txt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start}
+.ph2 p{margin-left:0;margin-right:0}.ph2 .pg-strip,.ph2 .pg-code{margin-left:0;margin-right:0}.ph2 .lx-btns{justify-content:flex-start}
+.ph-art{position:relative;z-index:1}
+@media (max-width:960px){.page-hero.ph2{grid-template-columns:minmax(0,560px);gap:1.6rem;text-align:center}.ph2 .ph-txt{align-items:center}.ph2 .lx-btns{justify-content:center}.ph2 .ph-art{justify-self:center}}
+.ph2 h1{white-space:nowrap}
+.hs{width:min(430px,86vw);aspect-ratio:1;margin-left:auto;perspective:900px}
+.hs-main{position:absolute;left:14%;top:14%;width:72%;filter:drop-shadow(0 30px 34px rgba(0,0,0,.6)) drop-shadow(0 0 44px rgba(170,100,255,.45));animation:hsShake 4.6s ease-in-out infinite}
+@keyframes hsShake{0%,46%,100%{transform:none}52%{transform:translateY(13px)}58%{transform:translateY(-11px)}64%{transform:translateY(9px)}70%{transform:translateY(-6px)}76%{transform:none}}
+.hs-r{position:absolute;inset:3%;border-radius:50%;border:2px solid rgba(176,107,255,.5);box-shadow:0 0 40px rgba(150,80,255,.35),inset 0 0 40px rgba(150,80,255,.25);animation:hsRing 4.6s ease-out infinite}
+.hs-r.r2{animation-delay:-2.3s}
+@keyframes hsRing{0%{transform:scale(.55);opacity:0}30%{opacity:1}100%{transform:scale(1.08);opacity:0}}
+.hs-o{position:absolute;left:50%;top:50%;width:0;height:0;animation:hsOrb 15s linear infinite}.hs-o.o2{animation-delay:-5s}.hs-o.o3{animation-delay:-10s}
+.hs-o img{position:absolute;width:86px;left:-43px;top:-43px;max-width:none;filter:drop-shadow(0 12px 14px rgba(0,0,0,.6))}.hs-o.o3 img{width:74px}
+@keyframes hsOrb{from{transform:rotate(0) translateX(var(--or,min(190px,37vw))) rotate(0)}to{transform:rotate(360deg) translateX(var(--or,min(190px,37vw))) rotate(-360deg)}}
+@media (max-width:960px){.hs{width:min(320px,80vw);margin:1.4rem auto 0;--or:min(150px,34vw)}.hs-o img{width:62px;left:-31px;top:-31px}.hs-o.o3 img{width:54px}}
+/* the referral journey */
+.rj{position:relative;height:440px;margin:0 0 1rem;border-radius:22px;overflow:hidden;background:radial-gradient(70% 90% at 80% 0,rgba(130,70,255,.26),transparent),linear-gradient(180deg,#15102a,#0c0a16);border:1px solid rgba(176,107,255,.35)}
+.rj svg#rjS{position:absolute;inset:0;width:100%;height:100%}
+.rj-bg,.rj-fg{fill:none;stroke-width:12;stroke-linecap:round}.rj-bg{stroke:rgba(255,255,255,.08)}.rj-fg{filter:drop-shadow(0 0 10px rgba(176,107,255,.8))}
+.rj-stop{position:absolute;width:190px;margin-left:-95px;text-align:center;transform:translateY(-64px);transition:opacity .4s,filter .4s;opacity:.42;filter:saturate(.35)}
+.rj-stop.on{opacity:1;filter:none}
+.rj-stop img,.rj-inv{width:104px;height:104px;object-fit:contain;display:block;margin:0 auto 2px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.55))}
+.rj-inv{display:grid;place-items:center;font:400 1.8rem var(--font-display);letter-spacing:2px;color:#fff;border-radius:50%;background:linear-gradient(140deg,#c493ff,#6a2be0);width:88px;height:88px;margin:8px auto}
+.rj-stop.pop img,.rj-stop.pop .rj-inv{animation:rjPop .75s cubic-bezier(.2,1.9,.4,1)}
+@keyframes rjPop{0%{transform:scale(.7)}40%{transform:scale(1.32) rotate(-8deg)}100%{transform:none}}
+.rj-stop b{display:block;font:700 1.1rem/1.25 var(--font-body);color:#fff}.rj-stop span{font-size:.9rem;color:var(--text2)}
+.rj-friend{position:absolute;left:0;top:0;width:48px;height:48px;margin:-24px;border-radius:50%;padding:9px;background:linear-gradient(140deg,#ff9ad5,#a14bff);box-shadow:0 0 0 4px rgba(255,255,255,.9),0 0 30px rgba(200,120,255,.9);opacity:0;z-index:3}
+.rj-wallet{position:absolute;left:26px;top:22px;padding:.9rem 1.5rem;border-radius:16px;background:rgba(10,8,20,.75);border:1px solid rgba(252,194,0,.45);z-index:4;min-width:170px}
+.rj-wallet span{display:block;font-size:.92rem;color:var(--text2)}.rj-wallet b{display:block;font:400 3rem/1 var(--font-display);color:#ffd23f;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.rj-wallet.got{animation:rjGot .5s}@keyframes rjGot{40%{transform:scale(1.1);box-shadow:0 0 44px rgba(252,194,0,.55)}}
+.rj-coin{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#fcc200 55%,#a87400);box-shadow:0 0 12px rgba(252,194,0,.7);z-index:5}
+@media (max-width:760px){.rj{height:640px}.rj-stop{width:150px;margin-left:-75px}.rj-stop img{width:84px;height:84px}.rj-inv{width:72px;height:72px;font-size:1.4rem}.rj-stop b{font-size:1rem}.rj-stop span{font-size:.82rem}.rj-stop b,.rj-stop span{display:table;margin:0 auto;padding:0 .5rem;background:#17102c;border-radius:6px}.rj-wallet{left:auto;right:14px;top:14px;padding:.7rem 1.1rem;min-width:140px}.rj-wallet b{font-size:2.3rem}}
+@media (prefers-reduced-motion:reduce){.hs *{animation:none!important}}
+</style>
+<style>
+.rc-sum{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.8rem;margin:0 0 1.2rem;padding:1.1rem 1.6rem;border-radius:22px;background:linear-gradient(100deg,#241446,#160e2c 60%,#2b1552);border:1px solid rgba(176,107,255,.4)}
+.rc-sum div{display:flex;align-items:center;gap:.9rem}.rc-sum img{width:84px;height:84px;flex:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+.rc-sum p{margin:0;color:#d6cbe9;font-size:1rem;line-height:1.3}.rc-sum b{display:block;font:400 2.5rem/1 var(--font-display);color:#fff;letter-spacing:.5px}
+.rc-sum>i{font:400 2.4rem/1 var(--font-display);color:#b88cff}.rc-sum .tot{justify-content:center}.rc-sum .tot b{font-size:3.6rem;color:#ffd23f;text-shadow:0 0 30px rgba(252,194,0,.4)}
+.rc-two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:0 0 2.6rem}
+.rc-card{position:relative;overflow:hidden;border-radius:24px;padding:2rem;min-height:330px}
+.rc-card h2{margin:0 0 .8rem;font:400 2.5rem/1 var(--font-display);letter-spacing:.6px;color:#fff}
+.rc-a{background:radial-gradient(80% 90% at 90% 100%,rgba(200,140,255,.55),transparent 70%),linear-gradient(150deg,#5a24b8,#2a1160)}
+.rc-a p{margin:0;color:#ece2ff;font-size:1.06rem;line-height:1.55;max-width:40ch}.rc-a p b{color:#fff}
+.rc-a img{position:absolute;right:-14px;bottom:-30px;width:250px;height:250px;filter:drop-shadow(0 20px 24px rgba(0,0,0,.5));transition:transform .5s cubic-bezier(.2,1.4,.4,1)}.rc-a:hover img{transform:translateY(-10px) rotate(-4deg) scale(1.05)}
+.rc-live{position:absolute;left:2rem;bottom:2rem;display:flex;align-items:center;gap:.55rem;padding:.65rem 1.05rem;border-radius:12px;background:#0f0a1e;color:#fff;font-weight:600;font-size:.98rem}
+.rc-live::before{content:"";width:10px;height:10px;border-radius:50%;background:#2ee59d;animation:rcP 1.8s infinite}@keyframes rcP{0%{box-shadow:0 0 0 0 rgba(46,229,157,.7)}80%,100%{box-shadow:0 0 0 11px rgba(46,229,157,0)}}
+.rc-b{background:#141022;border:1px solid rgba(176,107,255,.3)}
+.rc-b ul{list-style:none;margin:0;padding:0}.rc-b li{position:relative;padding:.85rem 0 .85rem 3rem;color:#c3b8d8;line-height:1.45;font-size:.98rem}.rc-b li+li{border-top:1px solid rgba(255,255,255,.08)}
+.rc-b li b{display:block;color:#fff;font-size:1.08rem}
+.rc-b li::before{content:"";position:absolute;left:0;top:1rem;width:32px;height:32px;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4 8-9'/%3E%3C/svg%3E") center/22px no-repeat,linear-gradient(140deg,#b679ff,#7430e8)}
+.rc-gets{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:0 0 2.6rem}
+.rc-gets div{display:flex;align-items:center;gap:1.3rem;padding:1rem 1.6rem;border-radius:22px;background:linear-gradient(120deg,#1a1430,#100d1c);border:1px solid rgba(176,107,255,.28)}
+.rc-gets img{width:112px;height:112px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.55));transition:transform .45s cubic-bezier(.2,1.6,.4,1)}.rc-gets div:hover img{transform:scale(1.1) rotate(-5deg)}
+.rc-gets p{margin:0;font-size:1.06rem;color:#c3b8d8}.rc-gets b{display:block;font:400 2.5rem/1.05 var(--font-display);color:#fff;letter-spacing:.5px}
+.ac{margin:0 0 2.6rem;border-radius:22px;background:#120f1e;border:1px solid rgba(176,107,255,.3);overflow:hidden}
+.ac-i+.ac-i{border-top:1px solid rgba(255,255,255,.09)}
+.ac button{width:100%;display:flex;align-items:center;gap:1.1rem;padding:1.15rem 1.5rem;background:none;border:0;color:#fff;font:600 1.12rem/1.3 var(--font-body);text-align:left;cursor:pointer;transition:background .2s}.ac button:hover{background:rgba(176,107,255,.09)}
+.ac button:focus-visible{outline:2px solid #c9a0ff;outline-offset:-3px}
+.ac-n{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font:400 1.5rem/1 var(--font-display);background:rgba(176,107,255,.18);color:#d9bcff;transition:background .3s,color .3s}.open .ac-n{background:linear-gradient(140deg,#b679ff,#7430e8);color:#fff}
+.ac button i{margin-left:auto;flex:none;width:12px;height:12px;border:solid #c9a0ff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .35s}.open button i{transform:rotate(225deg) translate(-3px,-3px)}
+.ac-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.2,.8,.2,1)}.ac-b>div{overflow:hidden;visibility:hidden;transition:visibility .38s}.open .ac-b{grid-template-rows:1fr}.open .ac-b>div{visibility:visible}
+.ac-b p{margin:0;padding:0 1.5rem 1.4rem 4.55rem;color:#c9bfdc;font-size:1.04rem;line-height:1.6;max-width:75ch}
+.rc-gets{grid-template-columns:repeat(3,minmax(0,1fr))}.rj-stop span,.rc-gets p{text-wrap:balance}
+@media (min-width:801px){.rc-gets div{flex-direction:column;text-align:center;gap:.7rem;padding:1.4rem 1.2rem 1.5rem}}
+@media (max-width:800px){.rc-two,.rc-gets{grid-template-columns:1fr}.rc-sum{grid-template-columns:1fr;gap:.2rem;padding:1.1rem 1.3rem}.rc-sum>i{padding-left:30px;font-size:1.8rem}.rc-sum img{width:68px;height:68px}.rc-sum .tot{justify-content:flex-start}.rc-card{padding:1.5rem;min-height:0}.rc-a{min-height:350px}.rc-a img{width:190px;height:190px}.rc-live{left:1.5rem;bottom:1.5rem}.rc-gets img{width:88px;height:88px}.rc-gets div{padding:.8rem 1.1rem}.ac button{padding:1rem 1.1rem;font-size:1.03rem}.ac-b p{padding:0 1.1rem 1.2rem 4.35rem}}
+.rc-live{z-index:2}@media (max-width:400px){.rc-live{left:1.2rem;bottom:1.2rem;font-size:.86rem;padding:.55rem .8rem}.rc-a img{width:150px!important;height:auto!important}}
+</style>
 </head>
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
+<script>/* page transition: the old page closed into a roulette wheel, this one opens out of it (see motion.css / motion.js) */
+(function(d,w){var r=d.documentElement.classList,v=d.getElementById('jm-veil'),T;
+w.jmWheel={build:function(){var D=Math.hypot(innerWidth,innerHeight),S=Math.min(D,1200),c=v.style;c.setProperty('--s',S+'px');c.setProperty('--k0',.22*D/S);c.setProperty('--k1',1.36*D/S);c.setProperty('--h0',.0022*D);c.setProperty('--h1',.0136*D);if(!v.firstChild)v.innerHTML='<b></b><u><i><img src="wheel-hub.webp" alt="" decoding="sync"></i><img src="wheel-rotor-m.webp" alt="" decoding="sync"></u>';},
+open:function(){r.remove('jm-close','jm-shut');r.add('jm-w','jm-open');clearTimeout(T);T=setTimeout(function(){r.add('jm-vd');r.remove('jm-w','jm-open');},480);},
+close:function(){w.jmWheel.build();clearTimeout(T);r.remove('jm-vd','jm-open');r.add('jm-w','jm-close');}};
+try{var s=sessionStorage,t=+s.getItem('jmTr');s.removeItem('jmTr');
+if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=function(){if(!o){o=1;requestAnimationFrame(function(){requestAnimationFrame(w.jmWheel.open);});setTimeout(function(){if(r.contains('jm-shut'))w.jmWheel.open();},200);}};d.addEventListener('DOMContentLoaded',go);setTimeout(go,700);}}catch(e){}
+})(document,window);</script>
 <div id="scroll-bar"></div>
 <nav class="nav">
   <a href="index.html" class="nav-logo">
@@ -552,118 +636,76 @@
   <a href="https://discord.com/invite/jakethedegen" target="_blank" rel="noopener" style="--i:7"><span>Contact (Discord)</span></a>
 </div>
 
-<div class="page-hero">
-  <div class="section-tag">Community Program · December</div>
+<div class="page-hero ph2">
+  <div class="ph-txt">
+  <div class="section-tag">Community Program</div>
   <h1>REFER A FRIEND</h1>
   <p>Bring your friends, family, or anyone into Jake's community and stack up some serious rewards.</p>
   <div class="pg-strip">
     <div class="pg-stat"><b>$2,000</b><span>Per referral, up to</span></div><i></i>
-    <div class="pg-stat"><b>100%</b><span>First deposit match for them, up to $50</span></div>
+    <div class="pg-stat"><b>$25</b><span>Welcome bonus for them</span></div>
   </div>
   <a class="pg-code pg-code-link" href="https://discord.com/invite/jakethedegen" target="_blank" rel="noopener"><span class="pg-code-k">Start in</span><b>DISCORD</b><span class="pg-code-c">Join now →</span></a>
+  </div>
+  <div class="ph-art hs" aria-hidden="true"><i class="hs-r r1"></i><i class="hs-r r2"></i><img class="hs-main" src="art-handshake.webp" alt="">
+    <span class="hs-o o1"><img src="art-gift.webp" alt=""></span><span class="hs-o o2"><img src="art-cash.webp" alt=""></span><span class="hs-o o3"><img src="rank-gold.webp" alt=""></span></div>
 </div>
 
 <div class="refer-wrap">
 
   <!-- Update Banner -->
-  <div class="refer-update-banner">
-    <span><strong>December 2026 Program</strong> · Get paid <strong>every time your referral ranks up</strong>, from <strong>$25 at Bronze</strong> to <strong>$1,000 at Platinum 4</strong>. That&#39;s up to <strong>$2,000</strong> per referral.</span>
+  <div class="rc-sum">
+    <div><img src="rank-gold.webp" alt="" width="84" height="84"><p><b>$500</b>when they hit Gold</p></div><i>+</i>
+    <div><img src="art-cash.webp" alt="" width="84" height="84"><p><b>$1,500</b>High Roller Bounty</p></div><i>=</i>
+    <div class="tot"><p><b>$2,000</b>max per referral</p></div>
   </div>
-
-  <!-- Hero Cards -->
-  <div class="refer-hero">
-    <div class="refer-hero-card">
-      <h3>Community Reward</h3>
-      <span class="rh-icon">🎉</span>
-      <div class="rh-title">BRING ANYONE IN</div>
-      <p class="rh-desc">Bring your <strong>friends, family, or anyone</strong> into Jake's Discord server and stack up serious rewards. Every referral counts.</p>
-      <div class="rh-badge">Active Now · December 2026</div>
-    </div>
-    <div class="refer-hero-card purple">
-      <h3>Requirements</h3>
-      <span class="rh-icon">⚠️</span>
-      <div class="rh-title">ELIGIBILITY</div>
-      <p class="rh-desc">Only <strong>Code Jake Role</strong> holders are eligible to refer. Referred players must mention their referral in their <strong>initial support ticket</strong>. Payouts cannot exceed <strong>20% of commission</strong> generated by referred player.</p>
-    </div>
+  <div class="rc-two">
+    <article class="rc-card rc-a">
+      <h2>Bring anyone in</h2>
+      <p>Bring your <b>friends, family, or anyone</b> into Jake's Discord server and stack up serious rewards. Every referral counts.</p>
+      <span class="rc-live">Active now</span>
+      <img src="art-handshake.webp" alt="" width="250" height="250" loading="lazy">
+    </article>
+    <article class="rc-card rc-b">
+      <h2>Who can refer</h2>
+      <ul>
+        <li><b>Code Jake Role holders</b>Only role holders are eligible to refer.</li>
+        <li><b>Mentioned in the first ticket</b>Referred players must mention their referral in their initial support ticket.</li>
+        <li><b>20% of commission limit</b>Payouts cannot exceed 20% of commission generated by the referred player.</li>
+      </ul>
+    </article>
   </div>
-
-  <!-- What Your Referral Gets -->
-  <!-- Live flow: how a referral turns into a payout (same 4 steps as "How it works" below) -->
-  <div class="rf-flow" aria-label="How a referral pays out">
-    <div class="rf-track"><i class="rf-packet"></i><i class="rf-packet p2"></i></div>
-    <div class="rf-node" style="--n:0"><span class="rf-ico">🏷️</span><b>Code Jake Role</b><small>You hold the role</small></div>
-    <div class="rf-node" style="--n:1"><span class="rf-ico">🤝</span><b>Friend joins</b><small>Through your invite</small></div>
-    <div class="rf-node" style="--n:2"><span class="rf-ico">🎫</span><b>They mention you</b><small>In their first ticket</small></div>
-    <div class="rf-node" style="--n:3"><span class="rf-ico">💰</span><b>You get paid</b><small>At every rank they hit</small></div>
-  </div>
-
   <div class="refer-section-label">What your referral receives</div>
-  <div class="referral-gets">
-    <div class="rg-card">
-      <span class="rg-icon">🎁</span>
-      <div class="rg-text">
-        <div class="rg-label">First-Time Deposit Match</div>
-        <div class="rg-val">100% up to $50</div>
-      </div>
-    </div>
-    <div class="rg-card">
-      <span class="rg-icon">🔒</span>
-      <div class="rg-text">
-        <div class="rg-label">Access</div>
-        <div class="rg-val">Safe access to Stake.com</div>
-      </div>
-    </div>
+  <div class="rc-gets">
+    <div><img src="art-gift.webp" alt="" width="112" height="112" loading="lazy"><p><b>$25</b>Welcome bonus</p></div>
+    <div><img src="art-safe.webp" alt="" width="112" height="112" loading="lazy"><p><b>Safe access</b>to Stake.com</p></div>
+    <div><img src="rank-bronze.webp" alt="" width="112" height="112" loading="lazy"><p><b>$50 at Bronze</b>Double our usual $25 rank-up reward</p></div>
   </div>
+  <p class="rf-note" style="margin-top:-1.4rem">They get these when they open a ticket in the Discord. The Bronze reward is paid when they reach Bronze.</p>
 
-  <!-- What You Receive (December 2026): a payout at every rank the referral reaches -->
-  <div class="refer-section-label">What you receive · every time your referral ranks up</div>
-  <div class="rfc" id="rfc" aria-label="Payouts per rank: Bronze $25, Silver $50, Gold $75, Platinum 1 $150, Platinum 2 $200, Platinum 3 $500, Platinum 4 $1,000. Up to $2,000 per referral.">
-    <div class="rfc-head">
-      <p>Your referral climbs. <b>You get paid at every rank.</b></p>
-      <div class="rfc-total"><span>You&#39;ve earned</span><b id="rfcTotal">$0</b><small>of up to $2,000</small></div>
-    </div>
-    <div class="rfc-stairs" id="rfcStairs">
-      <div class="rfc-step r-bronze" style="--k:0" data-v="25"><div class="rfc-card"><span class="rfc-ico"><img src="rank-bronze.webp" alt="" width="64" height="64" loading="lazy"></span><b class="rfc-amt">$25</b><span class="rfc-rank" data-s="Bronze">Bronze</span></div><i class="rfc-block"></i></div><div class="rfc-step r-silver" style="--k:1" data-v="50"><div class="rfc-card"><span class="rfc-ico"><img src="rank-silver.webp" alt="" width="64" height="64" loading="lazy"></span><b class="rfc-amt">$50</b><span class="rfc-rank" data-s="Silver">Silver</span></div><i class="rfc-block"></i></div><div class="rfc-step r-gold" style="--k:2" data-v="75"><div class="rfc-card"><span class="rfc-ico"><img src="rank-gold.webp" alt="" width="64" height="64" loading="lazy"></span><b class="rfc-amt">$75</b><span class="rfc-rank" data-s="Gold">Gold</span></div><i class="rfc-block"></i></div><div class="rfc-step r-plat" style="--k:3" data-v="150"><div class="rfc-card"><span class="rfc-ico"><img src="rank-plat.webp" alt="" width="64" height="64" loading="lazy"><em>1</em></span><b class="rfc-amt">$150</b><span class="rfc-rank" data-s="Plat 1">Platinum 1</span></div><i class="rfc-block"></i></div><div class="rfc-step r-plat" style="--k:4" data-v="200"><div class="rfc-card"><span class="rfc-ico"><img src="rank-plat.webp" alt="" width="64" height="64" loading="lazy"><em>2</em></span><b class="rfc-amt">$200</b><span class="rfc-rank" data-s="Plat 2">Platinum 2</span></div><i class="rfc-block"></i></div><div class="rfc-step r-plat" style="--k:5" data-v="500"><div class="rfc-card"><span class="rfc-ico"><img src="rank-plat.webp" alt="" width="64" height="64" loading="lazy"><em>3</em></span><b class="rfc-amt">$500</b><span class="rfc-rank" data-s="Plat 3">Platinum 3</span></div><i class="rfc-block"></i></div><div class="rfc-step r-plat" style="--k:6" data-v="1000"><div class="rfc-card"><span class="rfc-ico"><img src="rank-plat.webp" alt="" width="64" height="64" loading="lazy"><em>4</em></span><b class="rfc-amt">$1,000</b><span class="rfc-rank" data-s="Plat 4">Platinum 4</span></div><i class="rfc-block"></i></div>
-      <div class="rfc-runner" id="rfcRunner" aria-hidden="true"><span class="rfc-tag">Your referral</span><i></i></div>
-    </div>
-    <div class="rfc-done" id="rfcDone" aria-hidden="true">Up to <b>$2,000</b> per referral</div>
+  <!-- What you receive: $500 at Gold + the $1,500 High Roller Bounty -->
+  <div class="refer-section-label">What you receive</div>
+  <div class="rj" id="rj" role="img" aria-label="Your friend joins and gets $25. When they hit Gold you get $500. If they wager $500,000 in any calendar month within 6 months of being referred, the High Roller Bounty pays you $1,500. Up to $2,000 per referral.">
+    <div class="rj-wallet" id="rjW"><span>You earn</span><b id="rjT">$2,000</b></div>
+    <svg id="rjS" aria-hidden="true"><defs><linearGradient id="rjG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3dff"/><stop offset="1" stop-color="#e0b8ff"/></linearGradient></defs><path class="rj-bg"/><path class="rj-fg" stroke="url(#rjG)"/></svg>
+    <div class="rj-stop s0" aria-hidden="true"><i class="rj-inv">JAKE</i><b>Your friend joins</b><span>with your invite</span></div>
+    <div class="rj-stop s1" aria-hidden="true"><img src="art-gift.webp" alt=""><b>They get $25</b><span>welcome bonus</span></div>
+    <div class="rj-stop s2" aria-hidden="true"><img src="rank-gold.webp" alt=""><b>You get $500</b><span>when they hit Gold</span></div>
+    <div class="rj-stop s3" aria-hidden="true"><img src="art-cash.webp" alt=""><b>You get $1,500</b><span>when they wager $500K in a month</span></div>
+    <div class="rj-friend" id="rjF" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.2" r="4.2"/><path d="M3.8 21c.7-4.6 4-7 8.2-7s7.500 2.400 8.200 7z"/></svg></div>
   </div>
-  <p class="rf-note">Paid on top of anything your referral earns themselves.</p>
+  <p class="rf-note"><b>High Roller Bounty:</b> your referral must wager $500,000 in any calendar month within 6 months of being referred. Your payouts are on top of anything they earn themselves.</p>
 
 
 
 
   <!-- How It Works -->
   <div class="refer-section-label">How it works</div>
-  <div class="ref-steps">
-    <div class="ref-step">
-      <div class="ref-step-num">1</div>
-      <div class="ref-step-text">
-        <div class="hs-title">Make sure you have the Code Jake Role</div>
-        <div class="hs-desc">Only verified Code Jake Role holders in the Discord are eligible to refer. Join the server and verify your status first.</div>
-      </div>
-    </div>
-    <div class="ref-step">
-      <div class="ref-step-num">2</div>
-      <div class="ref-step-text">
-        <div class="hs-title">Bring your referral into the Discord</div>
-        <div class="hs-desc">Invite your friend, family member, or anyone to Jake's Discord community. They must join through your invite.</div>
-      </div>
-    </div>
-    <div class="ref-step">
-      <div class="ref-step-num">3</div>
-      <div class="ref-step-text">
-        <div class="hs-title">They mention you in their first support ticket</div>
-        <div class="hs-desc">Your referral must mention your name in their initial support ticket — this is how the referral gets tracked and credited to you.</div>
-      </div>
-    </div>
-    <div class="ref-step">
-      <div class="ref-step-num">4</div>
-      <div class="ref-step-text">
-        <div class="hs-title">Get paid every time they rank up</div>
-        <div class="hs-desc">Bronze $25, Silver $50, Gold $75, Platinum 1 $150, Platinum 2 $200, Platinum 3 $500 and Platinum 4 $1,000.</div>
-      </div>
-    </div>
+  <div class="ac">
+    <div class="ac-i open"><button type="button" aria-expanded="true" aria-controls="ac0"><span class="ac-n">1</span><span>Make sure you have the Code Jake Role</span><i aria-hidden="true"></i></button><div class="ac-b" id="ac0"><div><p>Only verified Code Jake Role holders in the Discord are eligible to refer. Join the server and verify your status first.</p></div></div></div>
+    <div class="ac-i"><button type="button" aria-expanded="false" aria-controls="ac1"><span class="ac-n">2</span><span>Bring your referral into the Discord</span><i aria-hidden="true"></i></button><div class="ac-b" id="ac1"><div><p>Invite your friend, family member, or anyone to Jake's Discord community. They must join through your invite.</p></div></div></div>
+    <div class="ac-i"><button type="button" aria-expanded="false" aria-controls="ac2"><span class="ac-n">3</span><span>They mention you in their first support ticket</span><i aria-hidden="true"></i></button><div class="ac-b" id="ac2"><div><p>Your referral must mention your name in their initial support ticket, because this is how the referral gets tracked and credited to you.</p></div></div></div>
+    <div class="ac-i"><button type="button" aria-expanded="false" aria-controls="ac3"><span class="ac-n">4</span><span>Get paid</span><i aria-hidden="true"></i></button><div class="ac-b" id="ac3"><div><p>You get $500 when your referral hits Gold, plus the $1,500 High Roller Bounty if they wager $500,000 in any calendar month within 6 months of being referred.</p></div></div></div>
   </div>
 
   <!-- CTA -->
@@ -678,14 +720,14 @@
 
   <!-- Fine Print -->
   <div class="refer-fine">
-    <strong>Terms:</strong> Referred players must mention their referral in their initial ticket. Only Code Jake Role holders are eligible to refer. Payouts cannot exceed 20% of commission generated by referred player.
+    <strong>Terms:</strong> The High Roller Bounty is paid if your referral wagers $500,000 in any calendar month within 6 months of being referred. Referred players must mention their referral in their initial ticket. Only Code Jake Role holders are eligible to refer. Payouts cannot exceed 20% of commission generated by referred player.
   </div>
 
 </div>
 
 <aside class="jr-deny" role="note">
   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6L12 3z"/><path d="M12 8.5v4.2"/><circle cx="12" cy="16" r=".6" fill="currentColor"/></svg>
-  <p><b>Fair play.</b>We retain the right to deny anyone we believe to be abusing the system.</p>
+  <p><b>Fair play</b>We retain the right to deny anyone we believe to be abusing the system.</p>
 </aside>
 <footer class="footer">
   <div class="footer-inner">
@@ -703,12 +745,12 @@
     </div>
     <div class="footer-col"><h4>Platform</h4><a href="index.html">Home</a><a href="leaderboard.html">Leaderboard</a><a href="rankrewards.html">Rank-Up Rewards</a><a href="lossback.html">Lossback</a><a href="free100.html">Free $100</a><a href="refer.html">Refer-a-Friend</a><a href="giveaway.html">Daily Giveaway</a><a href="bonuses.html">Bonuses</a><a href="rewards.html">Rewards Hub</a></div>
     <div class="footer-col"><h4>Legal</h4><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
-    <div class="footer-responsible"><div class="responsible-badge">⚠️ GambleAware</div><p>Please gamble responsibly. Visit <a href="https://www.begambleaware.org/" target="_blank">BeGambleAware.org</a></p></div>
+    <div class="footer-responsible"><div class="responsible-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 22.500 21h-21z" fill="#a966ff" stroke="#a966ff" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5.500M12 17.800v.200" stroke="#12051f" stroke-width="2.400" stroke-linecap="round"/></svg> GambleAware</div><p>Please gamble responsibly. Visit <a href="https://www.begambleaware.org/" target="_blank">BeGambleAware.org</a></p></div>
   </div>
   <div class="footer-disclaimer-wrap">
     <div class="footer-disclaimer">We retain the right to deny anyone we believe is abusing the system. Alting, wager manipulating, or self exclusion may render you ineligible to receive payouts. MUST be in the Discord to receive all payouts, may be required to create a ticket at the end of the month.</div>
   </div>
-  <div class="footer-bottom">© 2026 JakeRewards — All rights reserved.</div>
+  <div class="footer-bottom">© 2027 JakeRewards — All rights reserved.</div>
 </footer>
 
 <script>
@@ -723,7 +765,7 @@ function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('
   var ctx=cv.getContext('2d'),W,H,stars=[];
   function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}resize();
   window.addEventListener('resize',resize);
-  var COLS=['rgba(252,194,0,','rgba(176,107,255,','rgba(255,255,255,'];
+  var COLS=['rgba(169,102,255,','rgba(176,107,255,','rgba(255,255,255,'];
   function spawn(){if(stars.length>45)return;stars.push({x:Math.random()*W,y:Math.random()*H,r:.7+Math.random()*1.2,vx:(Math.random()-.5)*.3,vy:-.12-Math.random()*.3,a:.5+Math.random()*.5,col:COLS[(Math.random()*COLS.length)|0],fade:0});}
   var t=0;
   (function draw(){ctx.clearRect(0,0,W,H);t++;if(t%20===0)spawn();
@@ -855,52 +897,45 @@ function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('
 })();
 </script>
 <script>
-/* December payout ladder: the referral hops up the ranks, each rank lights up and its payout flies into the total */
+/* The referral journey: the friend travels the path, each stop pays out, coins fly to your total */
 (function(){
-  var root = document.getElementById('rfc'); if(!root) return;
-  var stairs = document.getElementById('rfcStairs'), runner = document.getElementById('rfcRunner'), totalEl = document.getElementById('rfcTotal'), done = document.getElementById('rfcDone');
-  var steps = [].slice.call(stairs.querySelectorAll('.rfc-step'));
-  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fmt = function(n){ return '$' + Math.round(n).toLocaleString('en-US'); };
-  if(RM){ steps.forEach(function(st){ st.classList.add('paid'); }); totalEl.textContent = '$2,000'; return; }
-  var total = 0, shown = 0, timer = null, playing = false, idx = -1, alive = true;
-  function spot(st){ var c = st.querySelector('.rfc-card'), a = stairs.getBoundingClientRect(), r = c.getBoundingClientRect(); return {x:r.left - a.left + r.width/2, y:r.top - a.top - 14}; }
-  function place(p){ runner.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; }
-  function count(to){ var from = shown, t0 = performance.now(), d = 600;
-    (function f(now){ var k = Math.min(1, (now - t0)/d), e = 1 - Math.pow(1 - k, 3); shown = from + (to - from)*e; totalEl.textContent = fmt(shown); if(k < 1) requestAnimationFrame(f); })(t0);
-    totalEl.classList.remove('bump'); void totalEl.offsetWidth; totalEl.classList.add('bump'); setTimeout(function(){ totalEl.classList.remove('bump'); }, 260); }
-  function pop(st){ var p = spot(st), el = document.createElement('div'); el.className = 'rfc-pop'; el.textContent = '+' + fmt(+st.dataset.v);
-    stairs.appendChild(el); var tr = totalEl.getBoundingClientRect(), a = stairs.getBoundingClientRect();
-    el.style.left = (p.x - 20) + 'px'; el.style.top = (p.y - 34) + 'px';
-    var dx = tr.left - a.left + tr.width/2 - p.x - 10, dy = tr.top - a.top + tr.height/2 - p.y + 20;
-    el.animate([{transform:'translate(0,0) scale(.6)', opacity:0}, {transform:'translate(0,-26px) scale(1.15)', opacity:1, offset:.3}, {transform:'translate(' + dx + 'px,' + dy + 'px) scale(.5)', opacity:.2}],
-      {duration:900, easing:'cubic-bezier(.5,0,.6,1)'}).onfinish = function(){ el.remove(); total += +st.dataset.v; count(total); };
-    if(window.xmPuff){ var r = st.querySelector('.rfc-card').getBoundingClientRect(); window.xmPuff(r.left + r.width/2, r.top + 4, r.width*.8, 10); } }
-  function hop(i){
-    if(!alive) return;
-    if(i >= steps.length){ done.classList.remove('on'); void done.offsetWidth; done.classList.add('on'); timer = setTimeout(reset, 3000); return; }
-    var st = steps[i], from = idx < 0 ? {x:spot(steps[0]).x - 60, y:stairs.clientHeight - 20} : spot(steps[idx]), to = spot(st), mid = {x:(from.x + to.x)/2, y:Math.min(from.y, to.y) - 46};
-    idx = i;
-    runner.animate([{transform:'translate(' + from.x + 'px,' + from.y + 'px)'}, {transform:'translate(' + mid.x + 'px,' + mid.y + 'px)', offset:.5, easing:'cubic-bezier(.3,0,.7,1)'}, {transform:'translate(' + to.x + 'px,' + to.y + 'px)'}],
-      {duration:520, easing:'cubic-bezier(.4,0,.6,1)'}).onfinish = function(){
-        place(to); st.classList.add('paid', 'hit'); setTimeout(function(){ st.classList.remove('hit'); }, 560); pop(st);
-        timer = setTimeout(function(){ hop(i + 1); }, i < 3 ? 650 : 900);
-      };
-    place(to);
+  var R=document.getElementById('rj'); if(!R) return;
+  var svg=document.getElementById('rjS'), bg=svg.querySelector('.rj-bg'), fg=svg.querySelector('.rj-fg'), F=document.getElementById('rjF'), T=document.getElementById('rjT'), Wl=document.getElementById('rjW');
+  var S=[].slice.call(R.querySelectorAll('.rj-stop')), PAY=[0,0,500,1500], AT, PT, len, W, H, RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function lay(){
+    W=R.clientWidth; H=R.clientHeight; var P = W<700 ? [[.24,.15],[.70,.36],[.28,.60],[.70,.82]] : [[.12,.66],[.37,.74],[.63,.52],[.86,.30]];
+    P=P.map(function(p){ return [p[0]*W,p[1]*H]; }); var d='M'+P[0];
+    for(var i=1;i<4;i++){ var a=P[i-1], b=P[i]; d += W<700 ? 'C'+a[0]+' '+(a[1]+(b[1]-a[1])*.75)+' '+b[0]+' '+(b[1]-(b[1]-a[1])*.75)+' '+b[0]+' '+b[1] : 'C'+(a[0]+(b[0]-a[0])*.5)+' '+a[1]+' '+(a[0]+(b[0]-a[0])*.5)+' '+b[1]+' '+b[0]+' '+b[1]; }
+    bg.setAttribute('d',d); fg.setAttribute('d',d); len=fg.getTotalLength(); fg.style.strokeDasharray=len; PT=[]; lastL=-1; for(var n=0;n<=len+4;n+=4){ var q0=fg.getPointAtLength(Math.min(len,n)); PT.push({x:q0.x,y:q0.y}); } /* read the path once, not on every frame */
+    AT=P.map(function(p,i){ if(!i) return 0; var best=0,bd=1e9; for(var l=0;l<=len;l+=4){ var q=fg.getPointAtLength(l), z=Math.hypot(q.x-p[0],q.y-p[1]); if(z<bd){ bd=z; best=l; } } return best; });
+    S.forEach(function(s,i){ s.style.left=P[i][0]+'px'; s.style.top=P[i][1]+'px'; });
   }
-  function reset(){ steps.forEach(function(st){ st.classList.remove('paid'); }); total = 0; shown = 0; totalEl.textContent = '$0'; idx = -1; runner.style.opacity = 0;
-    timer = setTimeout(start, 700); }
-  function start(){ if(!alive) return; runner.style.opacity = 1; hop(0); }
-  function stop(){ alive = false; clearTimeout(timer); }
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ var vis = es[0].isIntersecting;
-      if(vis && !playing){ playing = true; alive = true; reset(); }
-      else if(!vis && playing){ playing = false; stop(); steps.forEach(function(st){ st.classList.add('paid'); }); totalEl.textContent = '$2,000'; runner.style.opacity = 0; } }, {threshold:.35}).observe(root);
-  } else start();
-  addEventListener('resize', function(){ if(idx >= 0) place(spot(steps[idx])); });
+  lay();
+  if(RM){ S.forEach(function(s){ s.classList.add('on'); }); return; }
+  var total=0, shown=0;
+  function count(v){ var a=shown, t0=performance.now(); total=v; (function f(t){ var k=Math.min(1,Math.max(0,(t-t0)/600)); shown=a+(v-a)*(1-Math.pow(1-k,3)); T.textContent='$'+Math.round(shown).toLocaleString('en-US'); if(k<1&&total===v) requestAnimationFrame(f); })(t0); }
+  function coins(x,y,tx,ty,n,done){ for(var i=0;i<n;i++) (function(i){ var c=document.createElement('i'); c.className='rj-coin'; R.appendChild(c); var mx=(x+tx)/2+(Math.random()-.5)*140, my=Math.min(y,ty)-30-Math.random()*70, K=[];
+      for(var k=0;k<=10;k++){ var u=k/10, a=(1-u)*(1-u), b=2*u*(1-u), g=u*u; K.push({transform:'translate('+(a*x+b*mx+g*tx)+'px,'+(a*y+b*my+g*ty)+'px) rotateY('+k*72+'deg) scale('+(u<.15?.4+u*4:1-.35*u)+')',opacity:u>.92?.2:1}); }
+      c.animate(K,{duration:820,delay:i*65,easing:'cubic-bezier(.4,0,.6,1)',fill:'both'}).onfinish=function(){ c.remove(); if(i===n-1&&done) done(); }; })(i); }
+  function stop(i){ S[i].classList.add('on'); S[i].classList.remove('pop'); void S[i].offsetWidth; S[i].classList.add('pop');
+    var q=fg.getPointAtLength(AT[i]), run=me;
+    if(i===1) coins(q.x,q.y-60,q.x,q.y,5);
+    if(PAY[i]) coins(q.x,q.y-40,Wl.offsetLeft+Wl.offsetWidth/2,Wl.offsetTop+Wl.offsetHeight/2,i===3?16:8,function(){ if(run!==me) return; count(total+PAY[i]); Wl.classList.remove('got'); void Wl.offsetWidth; Wl.classList.add('got'); }); }
+  var me=0, raf=0, on=false;
+  function play(){ var id=++me, i=0, t0=0, phase=0, from=0; S.forEach(function(s){ s.classList.remove('on','pop'); }); total=shown=0; T.textContent='$0'; lastL=-1; fg.style.strokeDashoffset=len; F.style.opacity=0;
+    stop(0);
+    (function go(t){ if(id!==me) return; if(!t0) t0=t; var e=t-t0, MOVE=1050, HOLD=[700,900,1300,3600];
+      if(phase===0){ F.style.opacity=Math.min(1,e/300); put(AT[i]); if(e>HOLD[i]){ if(i===3){ play(); return; } phase=1; t0=t; from=AT[i]; i++; } }
+      else{ var k=Math.min(1,e/MOVE), z=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; put(from+(AT[i]-from)*z); if(k>=1){ stop(i); phase=0; t0=t; } }
+      raf=requestAnimationFrame(go); })(0); }
+  var lastL=-1; function put(l){ if(l===lastL) return; lastL=l; var j=Math.min(PT.length-1,l/4), a=PT[j|0], b=PT[Math.min(PT.length-1,(j|0)+1)], z=j-(j|0), q={x:a.x+(b.x-a.x)*z,y:a.y+(b.y-a.y)*z}; F.style.transform='translate('+q.x+'px,'+q.y+'px)'; fg.style.strokeDashoffset=len-l; }
+  new IntersectionObserver(function(es){ var v=es[0].isIntersecting; if(v&&!on){ on=true; play(); } else if(!v&&on){ on=false; me++; [].forEach.call(R.querySelectorAll('.rj-coin'),function(c){ c.remove(); }); } },{threshold:.3}).observe(R);
+  var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ if(R.clientWidth!==W){ lay(); if(on) play(); } },200); });
 })();
 </script>
-<script src="motion.js?v=11"></script>
-<script src="christmas.js?v=8"></script>
+<script src="motion.js?v=21"></script>
+<script>
+document.querySelectorAll('.ac button').forEach(function(b){ b.addEventListener('click',function(){ var it=b.parentNode, was=it.classList.contains('open'); document.querySelectorAll('.ac-i').forEach(function(x){ x.classList.remove('open'); x.firstChild.setAttribute('aria-expanded','false'); }); if(!was){ it.classList.add('open'); b.setAttribute('aria-expanded','true'); } }); });
+</script>
 </body>
 </html>

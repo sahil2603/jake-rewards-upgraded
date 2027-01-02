@@ -4,7 +4,7 @@
 /* =====================================================================
    JakeRewards motion layer (site-wide) — see motion.css
    1. Smooth scrolling (Lenis, inlined above; mouse wheel only, phones keep native scroll)
-   2. Soft fade between pages
+   2. Roulette wheel between pages (soft fade on weak devices)
    3. Scroll reveals + word-by-word heading reveals
    4. Nav tightens on scroll, hides going down, returns going up
    5. Desktop only: card tilt + magnetic buttons (no cursor glow)
@@ -46,6 +46,11 @@
   /* ---------- 2. page transitions ---------- */
   var veil = document.getElementById('jm-veil');
   if(veil && !RM){
+    /* the wheel picture is fetched quietly once the page is done; until it is ready (or on weak devices) the simple fade is used */
+    var wheelPic = null, hubPic = null, leaving = 0, W = window.jmWheel;
+    var lite = function(){ try{ return root.classList.contains('jm-lite') || sessionStorage.getItem('jmLite') === '1'; }catch(e){ return true; } };
+    var getPic = function(){ setTimeout(function(){ if(lite()) return; wheelPic = new Image(); wheelPic.src = 'wheel-rotor-m.webp'; hubPic = new Image(); hubPic.src = 'wheel-hub.webp'; }, 600); };
+    if(document.readyState === 'complete') getPic(); else window.addEventListener('load', getPic);
     document.addEventListener('click', function(e){
       if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var a = e.target.closest && e.target.closest('a[href]');
@@ -56,10 +61,15 @@
       if(url.origin !== location.origin) return;
       if(url.pathname === location.pathname && url.hash) return;
       e.preventDefault();
-      root.classList.add('jm-leaving');
-      setTimeout(function(){ location.href = url.href; }, 280);
+      if(leaving) return; leaving = 1;
+      var wheel = W && !lite() && wheelPic && wheelPic.complete && wheelPic.naturalWidth && hubPic.complete && hubPic.naturalWidth;
+      if(wheel){ try{ sessionStorage.setItem('jmTr', Date.now()); }catch(err){ wheel = false; } }
+      if(wheel) W.close(); else { root.classList.remove('jm-vd'); root.classList.add('jm-leaving'); }
+      setTimeout(function(){ location.href = url.href; }, wheel ? 370 : 280);
+      setTimeout(back, 9000); /* the page never came (download, lost connection): give this one back */
     });
-    window.addEventListener('pageshow', function(e){ if(e.persisted) root.classList.remove('jm-leaving'); });
+    var back = function(){ if(!leaving) return; leaving = 0; root.classList.remove('jm-leaving'); try{ sessionStorage.removeItem('jmTr'); }catch(e){} if(root.classList.contains('jm-close')) W.open(); };
+    window.addEventListener('pageshow', function(e){ if(e.persisted) back(); });
   }
 
   /* entrance animations step aside once finished, so the site's own looping animations resume */
@@ -140,6 +150,7 @@
       else{ c.classList.add('jm-hin'); c.style.setProperty('--jm-d', d + 's'); if(c.classList.contains('section-tag')) c.classList.add('jm-sweep'); }
       d += 0.12;
     });
+    var hh = ph.querySelector('h1'); if(hh) setTimeout(function(){ hh.classList.add('jm-in'); }, 30);
     au.setAttribute('data-jm-par', '0.35');
   });
 
@@ -160,7 +171,7 @@
     /* crossing gold marquee bands, between the rewards grid and "how it works" */
     var how = document.querySelector('.how-section');
     if(how){
-      var items = ['Code <b>JAKE</b>', '$75,000 Monthly Leaderboard', 'Xmas Golden Ticket Daily', 'Rank-Up Rewards', 'Lossback', 'Refer a Friend', 'Over $1,000,000 Given Away'];
+      var items = ['Code <b>JAKE</b>', '$85,000 Monthly Leaderboard', '$500 Daily Giveaway', 'Double Rank Up Rewards', 'Lossback', 'Refer a Friend', 'Over $1,000,000 Given Away'];
       var row = items.map(function(t){ return '<span>' + t.replace(/<\/?b>/g, '') + '</span><i>✦</i>'; }).join('');
       var wrap = document.createElement('div'); wrap.className = 'jm-bands'; wrap.setAttribute('aria-hidden', 'true');
       wrap.innerHTML = '<div class="jm-band b"><div class="jm-mq-track"><div class="jm-mq-row">' + row + '</div><div class="jm-mq-row">' + row + '</div><div class="jm-mq-row">' + row + '</div></div></div>'
@@ -218,7 +229,7 @@
     var out = [];
     for(var k = 0; k < n; k++){
       var x = Math.round(Math.random() * w), y = Math.round(Math.random() * h), a = (0.18 + Math.random() * 0.45).toFixed(2), sp = Math.random() < 0.3 ? 1 : 0;
-      var col = Math.random() < 0.8 ? 'rgba(252,194,0,' + a + ')' : 'rgba(255,240,200,' + a + ')';
+      var col = Math.random() < 0.8 ? 'rgba(169,102,255,' + a + ')' : 'rgba(236,222,255,' + a + ')';
       out.push(x + 'px ' + y + 'px 0 ' + sp + 'px ' + col, x + 'px ' + (y + h) + 'px 0 ' + sp + 'px ' + col);
     }
     return out.join(',');
@@ -248,7 +259,7 @@
 
   /* reading progress bar on pages that didn't have one */
   var sbar = document.getElementById('scroll-bar');
-  if(!sbar){ sbar = document.createElement('div'); sbar.id = 'scroll-bar'; sbar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#FCC200,#ff9d2f,#00d4ff);z-index:9999;box-shadow:0 0 10px rgba(252,194,0,.6);pointer-events:none'; document.body.appendChild(sbar); sbar._jm = 1; }
+  if(!sbar){ sbar = document.createElement('div'); sbar.id = 'scroll-bar'; sbar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#a966ff,#ac84ff,#00d4ff);z-index:9999;box-shadow:0 0 10px rgba(169,102,255,.6);pointer-events:none'; document.body.appendChild(sbar); sbar._jm = 1; }
 
   /* ---------- 4 + 6. one scroll/animation loop ---------- */
   var nav = document.querySelector('.nav');
@@ -283,12 +294,13 @@
       }
     }
     if(bands.length && bands[0].w){
-      var br = bands.wrap.getBoundingClientRect();
-      if(br.bottom > -40 && br.top < vh + 40){
+      if(bands.on === undefined){ bands.on = true; if('IntersectionObserver' in window) new IntersectionObserver(function(e){ bands.on = e[0].isIntersecting; }, { rootMargin: '40px' }).observe(bands.wrap); }
+      var fr = Math.min(3, (t - (bands.t || t)) / 16.7) || 0; bands.t = t; /* same speed on 60 and 120 Hz screens */
+      if(bands.on){
         var sp = 0.6 + Math.min(Math.abs(vel) * 0.3, 12);
         skew += ((Math.max(-7, Math.min(7, -vel * 0.3))) - skew) * 0.12;
         bands.forEach(function(b){
-          b.x += sp * b.dir;
+          b.x += sp * b.dir * fr;
           if(b.x <= -b.w) b.x += b.w; if(b.x > 0) b.x -= b.w;
           b.el.style.transform = 'translate3d(' + b.x.toFixed(2) + 'px,0,0) skewX(' + skew.toFixed(2) + 'deg)';
         });
@@ -349,6 +361,62 @@
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm); else arm();
   window.addEventListener('load', arm);
+})();
+
+/* ── Performance 2: looping animations only run while they can be seen ──
+   Checks every loop on the page (also ones outside the sections above) and pauses those out of view. */
+(function(){
+  if(!document.getAnimations || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var held = typeof WeakSet === 'function' ? new WeakSet() : null, q = 0; if(!held) return;
+  function sweep(){
+    q = 0; if(document.hidden) return; var vh = innerHeight, seen = new Map();
+    document.getAnimations().forEach(function(a){
+      var ef = a.effect, el = ef && ef.target; if(!el || !a.animationName) return;
+      if(ef.getTiming().iterations !== Infinity) return;
+      var on = seen.get(el); if(on === undefined){ var r = el.getBoundingClientRect(); on = r.bottom > -260 && r.top < vh + 260; seen.set(el, on); }
+      if(!on && a.playState === 'running'){ a.pause(); held.add(a); }
+      else if(on && held.has(a)){ held.delete(a); a.play(); }
+    });
+  }
+  function ask(){ if(!q) q = setTimeout(sweep, 160); }
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', function(){ setTimeout(sweep, 1500); }); setInterval(function(){ if(!document.hidden) ask(); }, 3000);
+})();
+
+/* ── Weak devices only: if the page stays under about 34 frames a second, the slow background drift
+   (galaxy, dust, soft light) stands still. Everything stays on screen; all other motion carries on. ── */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var n = 0, t0 = 0, low = 0, tries = 0;
+  function f(t){
+    if(document.hidden){ t0 = 0; return requestAnimationFrame(f); }
+    if(!t0 || t - t0 > 4000){ t0 = t; n = 0; }
+    n++;
+    if(t - t0 >= 1500){ low = n / (t - t0) * 1000 < 34 ? low + 1 : 0; tries++; t0 = 0; if(low >= 2){ document.documentElement.classList.add('jm-lite'); try{ sessionStorage.setItem('jmLite', '1'); }catch(e){} return; } if(tries > 60) return; }
+    requestAnimationFrame(f);
+  }
+  addEventListener('load', function(){ setTimeout(function(){ requestAnimationFrame(f); }, 2500); });
+})();
+
+/* ── Safety net: a very quick flick on a slow phone can jump past a block before it is told to appear.
+   Shortly after each scroll, everything at or above the bottom of the screen is shown. ── */
+(function(){
+  var SEL = '.jm-rv:not(.jm-in),.jm-split:not(.jm-in)', OWN = '.rh-card,.reward-card,.social-card,.how-step,.faq-item,.hub-card,.tier-card,.bonus-card,.refer-hero-card', q = 0;
+  function show(){
+    q = 0; var b = innerHeight * 0.92;
+    document.querySelectorAll(SEL).forEach(function(e){ if(e.getBoundingClientRect().top < b){ e.classList.add('jm-in'); var h = e.querySelector('.jm-split'); if(h) h.classList.add('jm-in'); if(e.classList.contains('jm-rv')) setTimeout(function(){ e.classList.remove('jm-rv', 'jm-rv-l', 'jm-rv-r', 'jm-in'); }, 1500); } });
+    document.querySelectorAll(OWN).forEach(function(e){ if(e.getBoundingClientRect().top < b){ var c = e.classList.contains('rh-card') ? 'rh-in' : 'visible'; if(!e.classList.contains(c)) e.classList.add(c); } });
+  }
+  addEventListener('scroll', function(){ clearTimeout(q); q = setTimeout(show, 220); }, { passive: true });
+})();
+
+/* ── Copy code: browsers inside apps (Discord, Telegram, Instagram) often block copying. Then use the old way, which they allow. ── */
+(function(){
+  function old(t){ return new Promise(function(ok){ var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); try{ document.execCommand('copy'); }catch(e){} a.remove(); ok(); }); }
+  try{
+    var c = navigator.clipboard;
+    if(c && c.writeText){ var w = c.writeText.bind(c); c.writeText = function(t){ return w(t).catch(function(){ return old(t); }); }; }
+    else Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: old } });
+  }catch(e){}
 })();
 
 /* Telegram: every [data-tg] link (footer note + icon) opens Jake's Telegram */
